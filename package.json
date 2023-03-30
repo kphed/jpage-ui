@@ -11,6 +11,8 @@
     "prepare": "husky install"
   },
   "dependencies": {
+    "@0x/protocol-utils": "^11.18.1",
+    "@0x/utils": "^7.0.0",
     "@headlessui/react": "^1.7.2",
     "@hookform/resolvers": "^2.9.8",
     "@next/font": "^13.1.1",
