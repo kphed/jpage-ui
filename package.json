@@ -31,7 +31,7 @@
     "framer-motion": "^7.3.6",
     "jotai": "^1.8.4",
     "js-cookie": "^3.0.1",
-    "json5": "^1.0.2",
+    "json5": "^2.2.2",
     "little-state-machine": "^4.7.0",
     "loader-utils": "^2.0.4",
     "lodash": "^4.17.21",
