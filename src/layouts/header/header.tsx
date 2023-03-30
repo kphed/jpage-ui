@@ -8,8 +8,8 @@ import ActiveLink from '@/components/ui/links/active-link';
 import SearchButton from '@/components/search/button';
 import { useIsMounted } from '@/lib/hooks/use-is-mounted';
 import { useDrawer } from '@/components/drawer-views/context';
-import WalletConnect from '@/components/nft/wallet-connect';
 import routes from '@/config/routes';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
 
 function NotificationButton() {
   return (
@@ -26,7 +26,7 @@ function HeaderRightArea() {
   return (
     <div className="relative order-last flex shrink-0 items-center gap-4 sm:gap-6 lg:gap-8">
       <NotificationButton />
-      <WalletConnect />
+      <ConnectButton />
     </div>
   );
 }
@@ -40,7 +40,7 @@ export default function Header({ className }: { className?: string }) {
     <nav
       className={cn(
         'sticky top-0 z-30 h-16 w-full transition-all duration-300 ltr:right-0 rtl:left-0 sm:h-20 3xl:h-24',
-        (isMounted && windowScroll.y) > 2
+        (isMounted ? windowScroll.y : 0) > 2
           ? 'bg-gradient-to-b from-white to-white/80 shadow-card backdrop-blur dark:from-dark dark:to-dark/80'
           : '',
         className
