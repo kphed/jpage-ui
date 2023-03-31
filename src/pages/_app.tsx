@@ -11,9 +11,6 @@ import Head from 'next/head';
 import { ThemeProvider } from 'next-themes';
 import ModalsContainer from '@/components/modal-views/container';
 import DrawersContainer from '@/components/drawer-views/container';
-import SettingsButton from '@/components/settings/settings-button';
-import SettingsDrawer from '@/components/settings/settings-drawer';
-import { WalletProvider } from '@/lib/hooks/use-connect';
 
 import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 import { configureChains, createClient, WagmiConfig } from 'wagmi';
@@ -51,7 +48,6 @@ function CustomApp({ Component, pageProps }: AppPropsWithLayout) {
     <WagmiConfig client={wagmiClient}>
       <RainbowKitProvider chains={chains}>
         <Head>
-          {/* maximum-scale 1 meta tag need to prevent ios input focus auto zooming */}
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1 maximum-scale=1"
@@ -61,11 +57,11 @@ function CustomApp({ Component, pageProps }: AppPropsWithLayout) {
         <ThemeProvider
           attribute="class"
           enableSystem={false}
-          defaultTheme="light"
+          defaultTheme="dark"
         >
           {getLayout(<Component {...pageProps} />)}
-          <SettingsButton />
-          <SettingsDrawer />
+          {/* <SettingsButton />
+          <SettingsDrawer /> */}
           <ModalsContainer />
           <DrawersContainer />
         </ThemeProvider>

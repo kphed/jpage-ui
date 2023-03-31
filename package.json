@@ -1,6 +1,6 @@
 {
-  "name": "Criptic",
-  "version": "1.6.0",
+  "name": "moonbase-ui",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "clean": "rimraf \"{node_modules,.next,out.cache}\"",
