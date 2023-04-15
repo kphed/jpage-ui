@@ -1,3 +1,5 @@
+import { ConnectButton } from '@rainbow-me/rainbowkit';
+
 // @mui
 import { useTheme } from '@mui/material/styles';
 import { Stack, AppBar, Toolbar, IconButton } from '@mui/material';
@@ -64,6 +66,7 @@ export default function Header({ onOpenNav }: Props) {
         <ContactsPopover />
 
         <AccountPopover />
+        <ConnectButton />
       </Stack>
     </>
   );

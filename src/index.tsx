@@ -1,14 +1,59 @@
+import '@rainbow-me/rainbowkit/styles.css';
+
 import ReactDOM from 'react-dom/client';
-//
+import {
+  metaMaskWallet,
+  coinbaseWallet,
+  walletConnectWallet,
+  rainbowWallet,
+} from '@rainbow-me/rainbowkit/wallets';
+import { connectorsForWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import { configureChains, createClient, WagmiConfig } from 'wagmi';
+import { mainnet } from 'wagmi/chains';
+import { jsonRpcProvider } from 'wagmi/providers/jsonRpc';
+
 import App from './App';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 import reportWebVitals from './reportWebVitals';
 
-// ----------------------------------------------------------------------
+const { chains, provider } = configureChains(
+  [mainnet],
+  [
+    jsonRpcProvider({
+      rpc: () => ({
+        http: 'http://44.205.193.176:8545',
+      }),
+    }),
+  ]
+);
+
+const connectors = connectorsForWallets([
+  {
+    groupName: 'Moonbase',
+    wallets: [
+      metaMaskWallet({ chains }),
+      coinbaseWallet({ appName: 'Moonbase', chains }),
+      walletConnectWallet({ chains }),
+      rainbowWallet({ chains }),
+    ],
+  },
+]);
+
+const wagmiClient = createClient({
+  autoConnect: true,
+  connectors,
+  provider,
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
-root.render(<App />);
+root.render(
+  <WagmiConfig client={wagmiClient}>
+    <RainbowKitProvider chains={chains}>
+      <App />
+    </RainbowKitProvider>
+  </WagmiConfig>
+);
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.
