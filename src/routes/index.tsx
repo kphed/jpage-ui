@@ -1,23 +1,11 @@
 import { Navigate, useRoutes } from 'react-router-dom';
-// auth
-import AuthGuard from '../auth/AuthGuard';
-import GuestGuard from '../auth/GuestGuard';
 // layouts
 import CompactLayout from '../layouts/compact';
 import DashboardLayout from '../layouts/dashboard';
 // config
 import { PATH_AFTER_LOGIN } from '../config-global';
 //
-import {
-  Page404,
-  PageOne,
-  PageTwo,
-  PageSix,
-  PageFour,
-  PageFive,
-  LoginPage,
-  PageThree,
-} from './elements';
+import { Page404, PageOne, PageTwo, PageSix, PageFour, PageFive, PageThree } from './elements';
 
 // ----------------------------------------------------------------------
 
@@ -25,25 +13,11 @@ export default function Router() {
   return useRoutes([
     {
       path: '/',
-      children: [
-        { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
-        {
-          path: 'login',
-          element: (
-            <GuestGuard>
-              <LoginPage />
-            </GuestGuard>
-          ),
-        },
-      ],
+      children: [{ element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true }],
     },
     {
       path: '/dashboard',
-      element: (
-        <AuthGuard>
-          <DashboardLayout />
-        </AuthGuard>
-      ),
+      element: <DashboardLayout />,
       children: [
         { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
         { path: 'one', element: <PageOne /> },

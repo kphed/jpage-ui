@@ -12,8 +12,6 @@ import Scrollbar from '../../../components/scrollbar';
 import { NavSectionVertical } from '../../../components/nav-section';
 //
 import navConfig from './config-navigation';
-import NavDocs from './NavDocs';
-import NavAccount from './NavAccount';
 import NavToggleButton from './NavToggleButton';
 
 // ----------------------------------------------------------------------
@@ -25,8 +23,6 @@ type Props = {
 
 export default function NavVertical({ openNav, onCloseNav }: Props) {
   const { pathname } = useLocation();
-
-  const isDesktop = useResponsive('up', 'lg');
 
   useEffect(() => {
     if (openNav) {
@@ -56,15 +52,13 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
         }}
       >
         <Logo />
-
-        <NavAccount />
       </Stack>
 
       <NavSectionVertical data={navConfig} />
 
       <Box sx={{ flexGrow: 1 }} />
 
-      <NavDocs />
+      {/* <NavDocs /> */}
     </Scrollbar>
   );
 
@@ -77,8 +71,22 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
       }}
     >
       <NavToggleButton />
+      <Drawer
+        open={openNav}
+        onClose={onCloseNav}
+        ModalProps={{
+          keepMounted: true,
+        }}
+        PaperProps={{
+          sx: {
+            width: NAV.W_DASHBOARD,
+          },
+        }}
+      >
+        {renderContent}
+      </Drawer>
 
-      {isDesktop ? (
+      {/* {isDesktop ? (
         <Drawer
           open
           variant="permanent"
@@ -108,7 +116,7 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
         >
           {renderContent}
         </Drawer>
-      )}
+      )} */}
     </Box>
   );
 }

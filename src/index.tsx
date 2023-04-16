@@ -7,7 +7,7 @@ import {
   walletConnectWallet,
   rainbowWallet,
 } from '@rainbow-me/rainbowkit/wallets';
-import { connectorsForWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import { connectorsForWallets, RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit';
 import { configureChains, createClient, WagmiConfig } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
 import { jsonRpcProvider } from 'wagmi/providers/jsonRpc';
@@ -49,7 +49,16 @@ const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement)
 
 root.render(
   <WagmiConfig client={wagmiClient}>
-    <RainbowKitProvider chains={chains}>
+    <RainbowKitProvider
+      chains={chains}
+      theme={darkTheme({
+        accentColor: '#00AB55',
+        accentColorForeground: 'white',
+        borderRadius: 'large',
+        fontStack: 'system',
+        overlayBlur: 'small',
+      })}
+    >
       <App />
     </RainbowKitProvider>
   </WagmiConfig>
