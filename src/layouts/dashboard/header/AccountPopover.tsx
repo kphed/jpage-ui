@@ -3,9 +3,6 @@ import { useNavigate } from 'react-router-dom';
 // @mui
 import { alpha } from '@mui/material/styles';
 import { Box, Divider, Typography, Stack, MenuItem } from '@mui/material';
-// routes
-import { PATH_AUTH } from '../../../routes/paths';
-// components
 import { CustomAvatar } from '../../../components/custom-avatar';
 import { useSnackbar } from '../../../components/snackbar';
 import MenuPopover from '../../../components/menu-popover';
@@ -47,7 +44,6 @@ export default function AccountPopover() {
 
   const handleLogout = async () => {
     try {
-      navigate(PATH_AUTH.login, { replace: true });
       handleClosePopover();
     } catch (error) {
       console.error(error);
