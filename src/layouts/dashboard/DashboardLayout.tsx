@@ -8,7 +8,7 @@ import NavVertical from './nav/NavVertical';
 // ----------------------------------------------------------------------
 
 export default function DashboardLayout() {
-  const isDesktop = useResponsive('up', 'lg');
+  const isDesktop = useResponsive('up', 'sm');
 
   const [open, setOpen] = useState(false);
 

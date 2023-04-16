@@ -18,7 +18,7 @@ export default function NavToggleButton({ sx, ...other }: IconButtonProps) {
 
   const { themeLayout, onToggleLayout } = useSettingsContext();
 
-  const isDesktop = useResponsive('up', 'lg');
+  const isDesktop = useResponsive('up', 'sm');
 
   if (!isDesktop) {
     return null;

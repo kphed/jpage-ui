@@ -21,7 +21,7 @@ type Props = {
 
 export default function Header({ onOpenNav }: Props) {
   const theme = useTheme();
-  const isDesktop = useResponsive('up', 'lg');
+  const isDesktop = useResponsive('up', 'sm');
 
   const renderContent = (
     <>

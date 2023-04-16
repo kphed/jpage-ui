@@ -32,7 +32,7 @@ const StyledRoot = styled('div')(({ theme }) => ({
 export default function LoadingScreen() {
   const { pathname } = useLocation();
 
-  const isDesktop = useResponsive('up', 'lg');
+  const isDesktop = useResponsive('up', 'sm');
 
   const { themeLayout } = useSettingsContext();
 
