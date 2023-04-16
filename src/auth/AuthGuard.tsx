@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useState, ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 // components
 import LoadingScreen from '../components/loading-screen';
 //
-import Login from '../pages/auth/LoginPage';
+import Login from '../pages/LoginPage';
 import { useAuthContext } from './useAuthContext';
 
 // ----------------------------------------------------------------------
 
 type AuthGuardProps = {
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export default function AuthGuard({ children }: AuthGuardProps) {

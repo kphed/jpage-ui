@@ -1,4 +1,4 @@
-import { createContext, useEffect, useContext, useMemo, useCallback } from 'react';
+import { ReactNode, createContext, useEffect, useContext, useMemo, useCallback } from 'react';
 // hooks
 import useLocalStorage from '../../hooks/useLocalStorage';
 // utils
@@ -50,7 +50,7 @@ export const useSettingsContext = () => {
 // ----------------------------------------------------------------------
 
 type SettingsProviderProps = {
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export function SettingsProvider({ children }: SettingsProviderProps) {

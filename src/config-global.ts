@@ -29,7 +29,7 @@ export const AUTH0_API = {
 export const MAP_API = process.env.REACT_APP_MAPBOX_API;
 
 // ROOT PATH AFTER LOGIN SUCCESSFUL
-export const PATH_AFTER_LOGIN = PATH_DASHBOARD.general.app; // as '/dashboard/app'
+export const PATH_AFTER_LOGIN = PATH_DASHBOARD.one;
 
 // LAYOUT
 // ----------------------------------------------------------------------
@@ -43,6 +43,7 @@ export const HEADER = {
 
 export const NAV = {
   W_BASE: 260,
+  W_LARGE: 320,
   W_DASHBOARD: 280,
   W_DASHBOARD_MINI: 88,
   //

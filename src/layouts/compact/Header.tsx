@@ -1,4 +1,3 @@
-import { Link as RouterLink } from 'react-router-dom';
 // @mui
 import { useTheme } from '@mui/material/styles';
 import { AppBar, Toolbar, Box, BoxProps, Link } from '@mui/material';
@@ -6,8 +5,6 @@ import { AppBar, Toolbar, Box, BoxProps, Link } from '@mui/material';
 import { HEADER } from '../../config-global';
 // utils
 import { bgBlur } from '../../utils/cssStyles';
-// routes
-import { PATH_PAGE } from '../../routes/paths';
 // components
 import Logo from '../../components/logo';
 
@@ -43,7 +40,7 @@ export default function Header({ isOffset }: Props) {
       >
         <Logo />
 
-        <Link to={PATH_PAGE.faqs} component={RouterLink} variant="subtitle2" color="inherit">
+        <Link variant="subtitle2" color="inherit">
           Need Help?
         </Link>
       </Toolbar>
