@@ -20,12 +20,8 @@ const navConfig = [
   // GENERAL
   // ----------------------------------------------------------------------
   {
-    subheader: 'general v4.3.0',
-    items: [
-      { title: 'One', path: PATH_DASHBOARD.one, icon: ICONS.dashboard },
-      { title: 'Two', path: PATH_DASHBOARD.two, icon: ICONS.ecommerce },
-      { title: 'Three', path: PATH_DASHBOARD.three, icon: ICONS.analytics },
-    ],
+    subheader: 'Main',
+    items: [{ title: 'Collections', path: PATH_DASHBOARD.collections, icon: ICONS.dashboard }],
   },
 
   // MANAGEMENT

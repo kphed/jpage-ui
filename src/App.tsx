@@ -11,6 +11,9 @@ import 'react-lazy-load-image-component/src/effects/blur.css';
 
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { Provider as ReduxProvider } from 'react-redux';
+import { PersistGate } from 'redux-persist/lib/integration/react';
+import { store, persistor } from './redux/store';
 // routes
 import Router from './routes';
 // theme
@@ -28,22 +31,26 @@ import { ThemeSettings, SettingsProvider } from './components/settings';
 export default function App() {
   return (
     <HelmetProvider>
-      <SettingsProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <MotionLazyContainer>
-            <ThemeProvider>
-              <ThemeSettings>
-                <ThemeLocalization>
-                  <SnackbarProvider>
-                    <Router />
-                  </SnackbarProvider>
-                </ThemeLocalization>
-              </ThemeSettings>
-            </ThemeProvider>
-          </MotionLazyContainer>
-        </BrowserRouter>
-      </SettingsProvider>
+      <ReduxProvider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <SettingsProvider>
+            <BrowserRouter>
+              <ScrollToTop />
+              <MotionLazyContainer>
+                <ThemeProvider>
+                  <ThemeSettings>
+                    <ThemeLocalization>
+                      <SnackbarProvider>
+                        <Router />
+                      </SnackbarProvider>
+                    </ThemeLocalization>
+                  </ThemeSettings>
+                </ThemeProvider>
+              </MotionLazyContainer>
+            </BrowserRouter>
+          </SettingsProvider>
+        </PersistGate>
+      </ReduxProvider>
     </HelmetProvider>
   );
 }

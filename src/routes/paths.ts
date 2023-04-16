@@ -23,4 +23,5 @@ export const PATH_DASHBOARD = {
     five: path(ROOTS_DASHBOARD, '/user/five'),
     six: path(ROOTS_DASHBOARD, '/user/six'),
   },
+  collections: path(ROOTS_DASHBOARD, '/collections'),
 };
