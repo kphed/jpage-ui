@@ -9,7 +9,7 @@ import { HEADER } from '../../config-global';
 
 const SPACING = 8;
 
-export default function Main({ children, sx, ...other }: BoxProps) {
+export default function Main({ children }: BoxProps) {
   const isDesktop = useResponsive('up', 'sm');
 
   return (
@@ -20,7 +20,8 @@ export default function Main({ children, sx, ...other }: BoxProps) {
         pb: `${HEADER.H_MOBILE + SPACING}px`,
         ...(isDesktop && {
           px: 2,
-          pt: `${HEADER.H_DASHBOARD_DESKTOP + 80}px`,
+          // pt: `${HEADER.H_DASHBOARD_DESKTOP + 80}px`,
+          pt: '120px',
           pb: `${HEADER.H_DASHBOARD_DESKTOP + SPACING}px`,
         }),
       }}
