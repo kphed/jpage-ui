@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import InfiniteLoader from 'react-window-infinite-loader';
 import AutoSizer from 'react-virtualized-auto-sizer';
 import { FixedSizeGrid as Grid } from 'react-window';
@@ -78,26 +78,47 @@ const styles = {
   },
 };
 
-const ProductGrid = ({ data, children }: any) => (
+const ProductGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children }: any) => (
   <div style={styles.gridContainer}>
     <AutoSizer>
       {({ height, width }: any) => {
         const columnCount = calculateGridColumnCount(width);
-        const marshalledData = marshallGridData(data, columnCount);
+        const marshalledData = marshallGridData(items, columnCount);
 
         return (
-          <Grid
-            className="Grid"
-            itemData={marshalledData}
-            height={height}
-            width={width}
-            columnCount={columnCount}
-            columnWidth={width / columnCount}
-            rowHeight={calculateGridRowHeight(width)}
-            rowCount={data.length}
+          <InfiniteLoader
+            isItemLoaded={areItemsLoaded}
+            itemCount={itemCount}
+            loadMoreItems={loadMoreItems}
           >
-            {children}
-          </Grid>
+            {({ onItemsRendered, ref }: any) => (
+              <Grid
+                ref={ref}
+                onItemsRendered={(props) =>
+                  onItemsRendered({
+                    overscanStartIndex:
+                      props.overscanRowStartIndex * columnCount + props.overscanColumnStartIndex,
+                    overscanStopIndex:
+                      props.overscanRowStopIndex * columnCount + props.overscanColumnStopIndex,
+                    visibleStartIndex:
+                      props.visibleRowStartIndex * columnCount + props.visibleColumnStartIndex,
+                    visibleStopIndex:
+                      props.visibleRowStopIndex * columnCount + props.visibleColumnStopIndex,
+                  })
+                }
+                className="Grid"
+                itemData={marshalledData}
+                height={height}
+                width={width}
+                columnCount={columnCount}
+                columnWidth={width / columnCount}
+                rowHeight={calculateGridRowHeight(width)}
+                rowCount={items.length}
+              >
+                {children}
+              </Grid>
+            )}
+          </InfiniteLoader>
         );
       }}
     </AutoSizer>
@@ -106,53 +127,58 @@ const ProductGrid = ({ data, children }: any) => (
 
 const ShopProductList = () => {
   const [items, setItems]: any = useState([]);
-  const [itemsLoaded, setItemsLoaded] = useState(false);
   const areItemsLoaded = (index: number) => {
     return !!items[index];
   };
+  const loadMoreItems: any = useCallback(
+    async (startIndex: number, stopIndex: number) => {
+      try {
+        const response = await fetch(
+          `http://localhost:3001/collections/1/0xe127cE638293FA123Be79C25782a5652581Db234/${startIndex}-${stopIndex}`
+        );
+        const data = (await response.json()).map((d: any) => {
+          const nft = JSON.parse(d);
+
+          return {
+            id: nft.tokenId,
+            ...nft.metadata,
+          };
+        });
+
+        setItems([...items, ...data]);
+      } catch (err) {
+        console.error(err);
+      }
+    },
+    [items]
+  );
 
   useEffect(() => {
     if (!items.length) {
-      (async () => {
-        try {
-          const response = await fetch(
-            'http://localhost:3001/collections/1/0xe127cE638293FA123Be79C25782a5652581Db234/0-8'
-          );
-          const data = (await response.json()).map((d: any) => {
-            const nft = JSON.parse(d);
-
-            return {
-              id: nft.tokenId,
-              ...nft.metadata,
-            };
-          });
-
-          setItems([...items, ...data]);
-        } catch (err) {
-          console.error(err);
-        }
-      })();
+      loadMoreItems(0, 100);
     }
-  }, [items, setItems]);
+  }, [items, setItems, loadMoreItems]);
 
   return (
-    <InfiniteLoader isItemLoaded={areItemsLoaded} itemCount={items.length} loadMoreItems={() => {}}>
-      {({ onItemsRendered, ref }) => (
-        <ProductGrid data={items}>
-          {({ columnIndex, rowIndex, style, data }: any) => {
-            const productRow = data[rowIndex];
-            const product = productRow && productRow[columnIndex];
-            const showSkeleton = !items.length || !product;
+    <ProductGrid
+      areItemsLoaded={areItemsLoaded}
+      items={items}
+      // Fetch collection item total
+      itemCount={10000}
+      loadMoreItems={loadMoreItems}
+    >
+      {({ columnIndex, rowIndex, style, data }: any) => {
+        const productRow = data[rowIndex];
+        const product = productRow && productRow[columnIndex];
+        const showSkeleton = !items.length || !product;
 
-            return (
-              <div style={{ ...style, padding: 12 }}>
-                {showSkeleton ? <SkeletonProductItem /> : <ShopProductCard product={product} />}
-              </div>
-            );
-          }}
-        </ProductGrid>
-      )}
-    </InfiniteLoader>
+        return (
+          <div style={{ ...style, padding: 12 }}>
+            {showSkeleton ? <SkeletonProductItem /> : <ShopProductCard product={product} />}
+          </div>
+        );
+      }}
+    </ProductGrid>
   );
 };
 
