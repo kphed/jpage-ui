@@ -20,11 +20,10 @@ import { ColorPreview } from '../../../../components/color-utils';
 // ----------------------------------------------------------------------
 
 type Props = {
-  style: any;
   product: IProduct;
 };
 
-export default function ShopProductCard({ style, product }: Props) {
+export default function ShopProductCard({ product }: Props) {
   const { id, name, cover, price, colors, status, available, sizes, priceSale } = product;
 
   const dispatch = useDispatch();
@@ -51,7 +50,6 @@ export default function ShopProductCard({ style, product }: Props) {
 
   return (
     <Card
-      style={style}
       sx={{
         '&:hover .add-cart-btn': {
           opacity: 1,
