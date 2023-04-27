@@ -75,49 +75,44 @@ const EcommerceShopPage = () => {
   };
 
   return (
-    <>
-      <Helmet>
-        <title> Ecommerce: Shop | Minimal UI</title>
-      </Helmet>
-      <FormProvider methods={methods}>
-        <Container maxWidth={themeStretch ? false : 'lg'}>
-          <Stack
-            spacing={2}
-            direction={{ xs: 'column', sm: 'row' }}
-            alignItems={{ sm: 'center' }}
-            justifyContent="space-between"
-            sx={{ mb: 2 }}
-          >
-            <ShopProductSearch />
-            <Stack direction="row" spacing={1} flexShrink={0} sx={{ my: 1 }}>
-              <ShopFilterDrawer
-                isDefault={isDefault}
-                open={openFilter}
-                onOpen={handleOpenFilter}
-                onClose={handleCloseFilter}
-                onResetFilter={handleResetFilter}
-              />
-              <ShopProductSort />
-            </Stack>
+    <FormProvider methods={methods}>
+      <Container maxWidth={themeStretch ? false : 'lg'}>
+        <Stack
+          spacing={2}
+          direction={{ xs: 'column', sm: 'row' }}
+          alignItems={{ sm: 'center' }}
+          justifyContent="space-between"
+          sx={{ mb: 2 }}
+        >
+          <ShopProductSearch />
+          <Stack direction="row" spacing={1} flexShrink={0} sx={{ my: 1 }}>
+            <ShopFilterDrawer
+              isDefault={isDefault}
+              open={openFilter}
+              onOpen={handleOpenFilter}
+              onClose={handleCloseFilter}
+              onResetFilter={handleResetFilter}
+            />
+            <ShopProductSort />
           </Stack>
+        </Stack>
 
-          <Stack sx={{ mb: 3 }}>
-            {!isDefault && (
-              <>
-                <Typography variant="body2" gutterBottom>
-                  <strong>{dataFiltered.length}</strong>
-                  &nbsp;Products found
-                </Typography>
+        <Stack sx={{ mb: 3 }}>
+          {!isDefault && (
+            <>
+              <Typography variant="body2" gutterBottom>
+                <strong>{dataFiltered.length}</strong>
+                &nbsp;Products found
+              </Typography>
 
-                <ShopTagFiltered isFiltered={!isDefault} onResetFilter={handleResetFilter} />
-              </>
-            )}
-          </Stack>
+              <ShopTagFiltered isFiltered={!isDefault} onResetFilter={handleResetFilter} />
+            </>
+          )}
+        </Stack>
 
-          <ShopProductList />
-        </Container>
-      </FormProvider>
-    </>
+        <ShopProductList />
+      </Container>
+    </FormProvider>
   );
 };
 

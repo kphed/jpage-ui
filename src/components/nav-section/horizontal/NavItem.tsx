@@ -26,6 +26,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
         depth={depth}
         active={active}
         disabled={disabled}
+        style={{ padding: 14, height: 42 }}
         {...other}
       >
         {icon && <StyledIcon>{icon}</StyledIcon>}

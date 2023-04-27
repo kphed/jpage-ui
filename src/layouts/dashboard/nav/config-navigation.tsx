@@ -1,3 +1,4 @@
+import ColorLens from '@mui/icons-material/ColorLens';
 import { PATH_DASHBOARD } from '../../../routes/paths';
 import SvgColor from '../../../components/svg-color';
 
@@ -15,7 +16,7 @@ const ICONS = {
 const navConfig = [
   {
     subheader: 'Main',
-    items: [{ title: 'Collections', path: PATH_DASHBOARD.collections, icon: ICONS.dashboard }],
+    items: [{ title: 'Collections', path: PATH_DASHBOARD.collections, icon: <ColorLens /> }],
   },
 ];
 
