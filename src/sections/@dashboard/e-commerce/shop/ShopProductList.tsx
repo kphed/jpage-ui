@@ -14,6 +14,27 @@ interface Props extends BoxProps {
   loading: boolean;
 }
 
+const LoadingProductList = ({ productCount }: any) => (
+  <>
+    {[...Array(productCount)].map((product, index) =>
+      product ? (
+        <ShopProductCard key={product.id} product={product} />
+      ) : (
+        <SkeletonProductItem key={index} />
+      )
+    )}
+  </>
+);
+
+const ProductList = ({ products }: any) =>
+  products.map((product: any, index: any) =>
+    product ? (
+      <ShopProductCard key={product.id} product={product} />
+    ) : (
+      <SkeletonProductItem key={index} />
+    )
+  );
+
 export default function ShopProductList({ products, loading, ...other }: Props) {
   return (
     <Box
@@ -27,13 +48,7 @@ export default function ShopProductList({ products, loading, ...other }: Props) 
       }}
       {...other}
     >
-      {(loading ? [...Array(12)] : products).map((product, index) =>
-        product ? (
-          <ShopProductCard key={product.id} product={product} />
-        ) : (
-          <SkeletonProductItem key={index} />
-        )
-      )}
+      {loading ? <LoadingProductList productCount={12} /> : <ProductList products={products} />}
     </Box>
   );
 }
