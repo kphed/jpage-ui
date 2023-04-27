@@ -1,24 +1,38 @@
-// @mui
 import { Box, BoxProps } from '@mui/material';
-// @type
+import AutoSizer from 'react-virtualized-auto-sizer';
+import { FixedSizeGrid as Grid } from 'react-window';
 import { IProduct } from '../../../../@types/product';
-// components
 import { SkeletonProductItem } from '../../../../components/skeleton';
-//
 import ShopProductCard from './ShopProductCard';
-
-// ----------------------------------------------------------------------
 
 interface Props extends BoxProps {
   products: IProduct[];
   loading: boolean;
 }
 
+const ProductGrid = ({ data, children }: any) => {
+  <AutoSizer>
+    {({ height, width }: any) => (
+      <Grid
+        itemData={data}
+        height={height}
+        width={width}
+        columnWidth={0}
+        rowHeight={0}
+        columnCount={4}
+        rowCount={2}
+      >
+        {children}
+      </Grid>
+    )}
+  </AutoSizer>;
+};
+
 const LoadingProductList = ({ productCount }: any) => (
   <>
     {[...Array(productCount)].map((product, index) =>
       product ? (
-        <ShopProductCard key={product.id} product={product} />
+        <ShopProductCard key={product.id} style={{}} product={product} />
       ) : (
         <SkeletonProductItem key={index} />
       )
@@ -29,7 +43,7 @@ const LoadingProductList = ({ productCount }: any) => (
 const ProductList = ({ products }: any) =>
   products.map((product: any, index: any) =>
     product ? (
-      <ShopProductCard key={product.id} product={product} />
+      <ShopProductCard key={product.id} style={{}} product={product} />
     ) : (
       <SkeletonProductItem key={index} />
     )
