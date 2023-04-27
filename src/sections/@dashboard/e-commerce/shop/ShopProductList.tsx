@@ -85,6 +85,7 @@ const ProductGrid = ({ data, children }: any) => (
 
         return (
           <Grid
+            className="Grid"
             itemData={marshalledData}
             height={height}
             width={width}
@@ -104,8 +105,9 @@ const ProductGrid = ({ data, children }: any) => (
 const ShopProductList = ({ products, loading }: any) => (
   <ProductGrid data={products}>
     {({ columnIndex, rowIndex, style, data }: any) => {
-      const product = data[rowIndex][columnIndex];
-      const showSkeleton = loading && !product;
+      const productRow = data[rowIndex];
+      const product = productRow && productRow[columnIndex];
+      const showSkeleton = loading || !product;
 
       return (
         <div style={{ ...style, padding: 12 }}>
