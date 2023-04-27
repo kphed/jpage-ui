@@ -17,36 +17,30 @@ import Label from '../../../../components/label';
 import Image from '../../../../components/image';
 import { ColorPreview } from '../../../../components/color-utils';
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  product: IProduct;
-};
-
-export default function ShopProductCard({ product }: Props) {
-  const { id, name, cover, price, colors, status, available, sizes, priceSale } = product;
+export default function ShopProductCard({ product }: any) {
+  const { id, name, image } = product;
 
   const dispatch = useDispatch();
 
   const linkTo = PATH_DASHBOARD.collections;
 
-  const handleAddCart = async () => {
-    const newProduct = {
-      id,
-      name,
-      cover,
-      available,
-      price,
-      colors: [colors[0]],
-      size: sizes[0],
-      quantity: 1,
-    };
-    try {
-      dispatch(addToCart(newProduct));
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  // const handleAddCart = async () => {
+  //   const newProduct = {
+  //     id,
+  //     name,
+  //     cover,
+  //     available,
+  //     price,
+  //     colors: [colors[0]],
+  //     size: sizes[0],
+  //     quantity: 1,
+  //   };
+  //   try {
+  //     dispatch(addToCart(newProduct));
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
   return (
     <Card
@@ -57,10 +51,10 @@ export default function ShopProductCard({ product }: Props) {
       }}
     >
       <Box sx={{ position: 'relative', p: 1 }}>
-        {status && (
+        {/* {status && (
           <Label
             variant="filled"
-            color={(status === 'sale' && 'error') || 'info'}
+            color="info"
             sx={{
               top: 16,
               right: 16,
@@ -71,13 +65,13 @@ export default function ShopProductCard({ product }: Props) {
           >
             {status}
           </Label>
-        )}
+        )} */}
 
         <Fab
           color="warning"
           size="medium"
           className="add-cart-btn"
-          onClick={handleAddCart}
+          onClick={() => {}}
           sx={{
             right: 16,
             bottom: 16,
@@ -94,7 +88,7 @@ export default function ShopProductCard({ product }: Props) {
           <Iconify icon="ic:round-add-shopping-cart" />
         </Fab>
 
-        <Image alt={name} src={cover} ratio="1/1" sx={{ borderRadius: 1.5 }} />
+        <Image alt={name} src={image} ratio="1/1" sx={{ borderRadius: 1.5 }} />
       </Box>
 
       <Stack spacing={2.5} sx={{ p: 3 }}>
@@ -103,16 +97,16 @@ export default function ShopProductCard({ product }: Props) {
         </Link>
 
         <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <ColorPreview colors={colors} />
+          {/* <ColorPreview colors={colors} /> */}
 
           <Stack direction="row" spacing={0.5} sx={{ typography: 'subtitle1' }}>
-            {priceSale && (
+            {/* {priceSale && (
               <Box component="span" sx={{ color: 'text.disabled', textDecoration: 'line-through' }}>
                 {fCurrency(priceSale)}
               </Box>
-            )}
+            )} */}
 
-            <Box component="span">{fCurrency(price)}</Box>
+            <Box component="span">{fCurrency(1)}</Box>
           </Stack>
         </Stack>
       </Stack>

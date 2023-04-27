@@ -114,7 +114,7 @@ const EcommerceShopPage = () => {
             )}
           </Stack>
 
-          <ShopProductList products={dataFiltered} loading={!products.length && isDefault} />
+          <ShopProductList />
         </Container>
       </FormProvider>
     </>

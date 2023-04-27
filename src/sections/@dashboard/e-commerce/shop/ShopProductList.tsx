@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react';
+import InfiniteLoader from 'react-window-infinite-loader';
 import AutoSizer from 'react-virtualized-auto-sizer';
 import { FixedSizeGrid as Grid } from 'react-window';
 import { SkeletonProductItem } from '../../../../components/skeleton';
@@ -102,20 +104,56 @@ const ProductGrid = ({ data, children }: any) => (
   </div>
 );
 
-const ShopProductList = ({ products, loading }: any) => (
-  <ProductGrid data={products}>
-    {({ columnIndex, rowIndex, style, data }: any) => {
-      const productRow = data[rowIndex];
-      const product = productRow && productRow[columnIndex];
-      const showSkeleton = loading || !product;
+const ShopProductList = () => {
+  const [items, setItems]: any = useState([]);
+  const [itemsLoaded, setItemsLoaded] = useState(false);
+  const areItemsLoaded = (index: number) => {
+    return !!items[index];
+  };
 
-      return (
-        <div style={{ ...style, padding: 12 }}>
-          {showSkeleton ? <SkeletonProductItem /> : <ShopProductCard product={product} />}
-        </div>
-      );
-    }}
-  </ProductGrid>
-);
+  useEffect(() => {
+    if (!items.length) {
+      (async () => {
+        try {
+          const response = await fetch(
+            'http://localhost:3001/collections/1/0xe127cE638293FA123Be79C25782a5652581Db234/0-8'
+          );
+          const data = (await response.json()).map((d: any) => {
+            const nft = JSON.parse(d);
+
+            return {
+              id: nft.tokenId,
+              ...nft.metadata,
+            };
+          });
+
+          setItems([...items, ...data]);
+        } catch (err) {
+          console.error(err);
+        }
+      })();
+    }
+  }, [items, setItems]);
+
+  return (
+    <InfiniteLoader isItemLoaded={areItemsLoaded} itemCount={items.length} loadMoreItems={() => {}}>
+      {({ onItemsRendered, ref }) => (
+        <ProductGrid data={items}>
+          {({ columnIndex, rowIndex, style, data }: any) => {
+            const productRow = data[rowIndex];
+            const product = productRow && productRow[columnIndex];
+            const showSkeleton = !items.length || !product;
+
+            return (
+              <div style={{ ...style, padding: 12 }}>
+                {showSkeleton ? <SkeletonProductItem /> : <ShopProductCard product={product} />}
+              </div>
+            );
+          }}
+        </ProductGrid>
+      )}
+    </InfiniteLoader>
+  );
+};
 
 export default ShopProductList;
