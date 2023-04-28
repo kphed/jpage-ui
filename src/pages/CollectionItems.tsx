@@ -1,7 +1,7 @@
-import { Helmet } from 'react-helmet-async';
 import { useState, useEffect } from 'react';
 import orderBy from 'lodash/orderBy';
 import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { Container, Typography, Stack } from '@mui/material';
 import { useDispatch, useSelector } from '../redux/store';
 import { getProducts } from '../redux/slices/product';
@@ -15,13 +15,16 @@ import {
   ShopFilterDrawer,
   ShopProductSearch,
 } from '../sections/@dashboard/e-commerce/shop';
+import collections from '../constants/collections';
 
 const EcommerceShopPage = () => {
+  const { collectionAddress } = useParams();
+
   const { themeStretch } = useSettingsContext();
 
   const dispatch = useDispatch();
 
-  const { products, checkout } = useSelector((state) => state.product);
+  const { products } = useSelector((state) => state.product);
 
   const [openFilter, setOpenFilter] = useState(false);
 
@@ -110,7 +113,7 @@ const EcommerceShopPage = () => {
           )}
         </Stack>
 
-        <ShopProductList />
+        <ShopProductList collectionAddress={collectionAddress || collections[0].address} />
       </Container>
     </FormProvider>
   );

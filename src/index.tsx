@@ -21,7 +21,7 @@ const { chains, provider } = configureChains(
   [
     jsonRpcProvider({
       rpc: () => ({
-        http: 'http://44.205.193.176:8545',
+        http: 'https://eth-mainnet.g.alchemy.com/v2/XnkzWqO3JbuJmw5n0rvsc0dftWOerxOk',
       }),
     }),
   ]

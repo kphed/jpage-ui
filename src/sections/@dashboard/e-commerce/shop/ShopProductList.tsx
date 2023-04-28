@@ -125,32 +125,51 @@ const ProductGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children
   </div>
 );
 
-const ShopProductList = () => {
+const ShopProductList = ({ collectionAddress }: any) => {
   const [items, setItems]: any = useState([]);
   const areItemsLoaded = (index: number) => {
     return !!items[index];
   };
+
+  console.log('\n');
+  console.log('collectionAddress', collectionAddress);
+  console.log('items', items);
+  console.log('areItemsLoaded', areItemsLoaded);
+  console.log('\n');
+
   const loadMoreItems: any = useCallback(
     async (startIndex: number, stopIndex: number) => {
       try {
         const response = await fetch(
-          `http://localhost:3001/collections/1/0xe127cE638293FA123Be79C25782a5652581Db234/${startIndex}-${stopIndex}`
+          `http://localhost:3001/collections/1/${collectionAddress}/${startIndex}-${stopIndex}`
         );
         const data = (await response.json()).map((d: any) => {
-          const nft = JSON.parse(d);
+          const nft = { ...d };
+
+          if (!nft.metadata) {
+            return null;
+          }
+
+          // Replace ipfs protocol with cloudflare ipfs gateway
+          if (nft.metadata.image.match('ipfs://')) {
+            nft.metadata.image = `https://cloudflare-ipfs.com/ipfs/${
+              nft.metadata.image.split('ipfs://')[1]
+            }`;
+          }
 
           return {
             id: nft.tokenId,
             ...nft.metadata,
           };
         });
+        const filteredData = data.filter((d: any) => d);
 
-        setItems([...items, ...data]);
+        setItems([...items, ...filteredData]);
       } catch (err) {
         console.error(err);
       }
     },
-    [items]
+    [collectionAddress, items]
   );
 
   useEffect(() => {

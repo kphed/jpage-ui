@@ -2,15 +2,7 @@ import { useState } from 'react';
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
 import { useNavigate } from 'react-router-dom';
-// @mui
 import { Link, Typography, Autocomplete, InputAdornment } from '@mui/material';
-// utils
-import axios from '../../../../utils/axios';
-// routes
-import { PATH_DASHBOARD } from '../../../../routes/paths';
-// @types
-import { IProduct } from '../../../../@types/product';
-// components
 import Image from '../../../../components/image';
 import Iconify from '../../../../components/iconify';
 import { CustomTextField } from '../../../../components/custom-input';
@@ -98,7 +90,7 @@ export default function ShopProductSearch() {
         />
       )}
       renderOption={(props, product, { inputValue }) => {
-        const { name, cover, address } = product;
+        const { name, cover } = product;
         const matches = match(name, inputValue);
         const parts = parse(name, matches);
 
