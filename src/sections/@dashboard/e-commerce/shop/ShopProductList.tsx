@@ -126,16 +126,22 @@ const ProductGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children
 );
 
 const ShopProductList = ({ collectionAddress }: any) => {
+  const [currentCollection, setCurrentCollection] = useState('');
   const [items, setItems]: any = useState([]);
   const areItemsLoaded = (index: number) => {
     return !!items[index];
   };
 
-  console.log('\n');
-  console.log('collectionAddress', collectionAddress);
-  console.log('items', items);
-  console.log('areItemsLoaded', areItemsLoaded);
-  console.log('\n');
+  useEffect(() => {
+    if (!currentCollection && collectionAddress) {
+      setCurrentCollection(collectionAddress);
+    }
+
+    if (currentCollection && currentCollection !== collectionAddress) {
+      setCurrentCollection(collectionAddress);
+      setItems([]);
+    }
+  }, [currentCollection, setCurrentCollection, collectionAddress]);
 
   const loadMoreItems: any = useCallback(
     async (startIndex: number, stopIndex: number) => {

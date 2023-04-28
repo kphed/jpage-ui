@@ -19,76 +19,63 @@ import collections from '../constants/collections';
 
 const EcommerceShopPage = () => {
   const { collectionAddress } = useParams();
-
   const { themeStretch } = useSettingsContext();
+  // const { products } = useSelector((state) => state.product);
+  // const [openFilter, setOpenFilter] = useState(false);
+  // const defaultValues = {
+  //   gender: [],
+  //   category: 'All',
+  //   colors: [],
+  //   priceRange: [0, 200],
+  //   rating: '',
+  //   sortBy: 'featured',
+  // };
+  // const methods = useForm<IProductFilter>({
+  //   defaultValues,
+  // });
+  // const {
+  //   reset,
+  //   watch,
+  //   formState: { dirtyFields },
+  // } = methods;
 
-  const dispatch = useDispatch();
+  // const isDefault =
+  //   (!dirtyFields.gender &&
+  //     !dirtyFields.category &&
+  //     !dirtyFields.colors &&
+  //     !dirtyFields.priceRange &&
+  //     !dirtyFields.rating) ||
+  //   false;
 
-  const { products } = useSelector((state) => state.product);
+  // const values = watch();
 
-  const [openFilter, setOpenFilter] = useState(false);
+  // const dataFiltered = applyFilter(products, values);
 
-  const defaultValues = {
-    gender: [],
-    category: 'All',
-    colors: [],
-    priceRange: [0, 200],
-    rating: '',
-    sortBy: 'featured',
-  };
+  // const handleResetFilter = () => {
+  //   reset();
+  // };
 
-  const methods = useForm<IProductFilter>({
-    defaultValues,
-  });
+  // const handleOpenFilter = () => {
+  //   setOpenFilter(true);
+  // };
 
-  const {
-    reset,
-    watch,
-    formState: { dirtyFields },
-  } = methods;
-
-  const isDefault =
-    (!dirtyFields.gender &&
-      !dirtyFields.category &&
-      !dirtyFields.colors &&
-      !dirtyFields.priceRange &&
-      !dirtyFields.rating) ||
-    false;
-
-  const values = watch();
-
-  const dataFiltered = applyFilter(products, values);
-
-  useEffect(() => {
-    const dispatchProducts: any = getProducts();
-
-    dispatch(dispatchProducts);
-  }, [dispatch]);
-
-  const handleResetFilter = () => {
-    reset();
-  };
-
-  const handleOpenFilter = () => {
-    setOpenFilter(true);
-  };
-
-  const handleCloseFilter = () => {
-    setOpenFilter(false);
-  };
+  // const handleCloseFilter = () => {
+  //   setOpenFilter(false);
+  // };
 
   return (
-    <FormProvider methods={methods}>
-      <Container maxWidth={themeStretch ? false : 'lg'}>
-        <Stack
-          spacing={2}
-          direction={{ xs: 'column', sm: 'row' }}
-          alignItems={{ sm: 'center' }}
-          justifyContent="space-between"
-          sx={{ mb: 2 }}
-        >
-          <ShopProductSearch />
-          <Stack direction="row" spacing={1} flexShrink={0} sx={{ my: 1 }}>
+    // <FormProvider methods={methods}>
+    //       </FormProvider>
+    <Container maxWidth={themeStretch ? false : 'lg'}>
+      <Stack
+        spacing={2}
+        direction={{ xs: 'column', sm: 'row' }}
+        alignItems={{ sm: 'center' }}
+        justifyContent="space-between"
+        sx={{ mb: 2 }}
+      >
+        <ShopProductSearch />
+        {/* <Stack direction="row" spacing={1} flexShrink={0} sx={{ my: 1 }}>
             <ShopFilterDrawer
               isDefault={isDefault}
               open={openFilter}
@@ -97,82 +84,81 @@ const EcommerceShopPage = () => {
               onResetFilter={handleResetFilter}
             />
             <ShopProductSort />
-          </Stack>
-        </Stack>
+          </Stack> */}
+      </Stack>
 
-        <Stack sx={{ mb: 3 }}>
-          {!isDefault && (
-            <>
-              <Typography variant="body2" gutterBottom>
-                <strong>{dataFiltered.length}</strong>
-                &nbsp;Products found
-              </Typography>
+      {/* <Stack sx={{ mb: 3 }}>
+        {!isDefault && (
+          <>
+            <Typography variant="body2" gutterBottom>
+              <strong>{dataFiltered.length}</strong>
+              &nbsp;Products found
+            </Typography>
 
-              <ShopTagFiltered isFiltered={!isDefault} onResetFilter={handleResetFilter} />
-            </>
-          )}
-        </Stack>
+            <ShopTagFiltered isFiltered={!isDefault} onResetFilter={handleResetFilter} />
+          </>
+        )}
+      </Stack> */}
 
-        <ShopProductList collectionAddress={collectionAddress || collections[0].address} />
-      </Container>
-    </FormProvider>
+      <ShopProductList collectionAddress={collectionAddress || collections[0].address} />
+    </Container>
   );
 };
 
-function applyFilter(products: IProduct[], filters: IProductFilter) {
-  const { gender, category, colors, priceRange, rating, sortBy } = filters;
+// function applyFilter(products: IProduct[], filters: IProductFilter) {
+//   const { gender, category, colors, priceRange, rating, sortBy } = filters;
 
-  const min = priceRange[0];
+//   const min = priceRange[0];
 
-  const max = priceRange[1];
+//   const max = priceRange[1];
 
-  // SORT BY
-  if (sortBy === 'featured') {
-    products = orderBy(products, ['sold'], ['desc']);
-  }
+//   // SORT BY
+//   if (sortBy === 'featured') {
+//     products = orderBy(products, ['sold'], ['desc']);
+//   }
 
-  if (sortBy === 'newest') {
-    products = orderBy(products, ['createdAt'], ['desc']);
-  }
+//   if (sortBy === 'newest') {
+//     products = orderBy(products, ['createdAt'], ['desc']);
+//   }
 
-  if (sortBy === 'priceDesc') {
-    products = orderBy(products, ['price'], ['desc']);
-  }
+//   if (sortBy === 'priceDesc') {
+//     products = orderBy(products, ['price'], ['desc']);
+//   }
 
-  if (sortBy === 'priceAsc') {
-    products = orderBy(products, ['price'], ['asc']);
-  }
+//   if (sortBy === 'priceAsc') {
+//     products = orderBy(products, ['price'], ['asc']);
+//   }
 
-  // FILTER PRODUCTS
-  if (gender.length) {
-    products = products.filter((product) => gender.includes(product.gender));
-  }
+//   // FILTER PRODUCTS
+//   if (gender.length) {
+//     products = products.filter((product) => gender.includes(product.gender));
+//   }
 
-  if (category !== 'All') {
-    products = products.filter((product) => product.category === category);
-  }
+//   if (category !== 'All') {
+//     products = products.filter((product) => product.category === category);
+//   }
 
-  if (colors.length) {
-    products = products.filter((product) => product.colors.some((color) => colors.includes(color)));
-  }
+//   if (colors.length) {
+//     products = products.filter((product) => product.colors.some((color) => colors.includes(color)));
+//   }
 
-  if (min !== 0 || max !== 200) {
-    products = products.filter((product) => product.price >= min && product.price <= max);
-  }
+//   if (min !== 0 || max !== 200) {
+//     products = products.filter((product) => product.price >= min && product.price <= max);
+//   }
 
-  if (rating) {
-    products = products.filter((product) => {
-      const convertRating = (value: string) => {
-        if (value === 'up4Star') return 4;
-        if (value === 'up3Star') return 3;
-        if (value === 'up2Star') return 2;
-        return 1;
-      };
-      return product.totalRating > convertRating(rating);
-    });
-  }
+//   if (rating) {
+//     products = products.filter((product) => {
+//       const convertRating = (value: string) => {
+//         if (value === 'up4Star') return 4;
+//         if (value === 'up3Star') return 3;
+//         if (value === 'up2Star') return 2;
+//         return 1;
+//       };
+//       return product.totalRating > convertRating(rating);
+//     });
+//   }
 
-  return products;
-}
+//   return products;
+// }
 
 export default EcommerceShopPage;

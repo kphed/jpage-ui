@@ -93,7 +93,7 @@ export default function ShopProductCard({ product }: any) {
 
       <Stack spacing={2.5} sx={{ p: 3 }}>
         <Link component={RouterLink} to={linkTo} color="inherit" variant="subtitle2" noWrap>
-          {name}
+          {name || `#${id}`}
         </Link>
 
         <Stack direction="row" alignItems="center" justifyContent="space-between">
@@ -106,7 +106,7 @@ export default function ShopProductCard({ product }: any) {
               </Box>
             )} */}
 
-            <Box component="span">{fCurrency(1)}</Box>
+            {/* <Box component="span">{fCurrency(1)}</Box> */}
           </Stack>
         </Stack>
       </Stack>
