@@ -1,27 +1,11 @@
 import { Link as RouterLink } from 'react-router-dom';
-// @mui
 import { Box, Tooltip, Link, ListItemText } from '@mui/material';
-// locales
-import { useLocales } from '../../../locales';
-//
 import Iconify from '../../iconify';
-//
 import { NavItemProps } from '../types';
 import { StyledItem, StyledIcon, StyledDotIcon } from './styles';
 
-// ----------------------------------------------------------------------
-
-export default function NavItem({
-  item,
-  depth,
-  open,
-  active,
-  isExternalLink,
-  ...other
-}: NavItemProps) {
-  const { translate } = useLocales();
-
-  const { title, path, icon, info, children, disabled, caption, roles } = item;
+const NavItem = ({ item, depth, open, active, isExternalLink, ...other }: NavItemProps) => {
+  const { title, path, icon, info, children, disabled, caption } = item;
 
   const subItem = depth !== 1;
 
@@ -36,11 +20,11 @@ export default function NavItem({
       )}
 
       <ListItemText
-        primary={`${translate(title)}`}
+        primary={title}
         secondary={
           caption && (
-            <Tooltip title={`${translate(caption)}`} placement="top-start">
-              <span>{`${translate(caption)}`}</span>
+            <Tooltip title={caption} placement="top-start">
+              <span>{caption}</span>
             </Tooltip>
           )
         }
@@ -94,4 +78,6 @@ export default function NavItem({
   };
 
   return renderItem();
-}
+};
+
+export default NavItem;

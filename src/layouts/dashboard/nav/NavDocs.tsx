@@ -1,38 +1,31 @@
-// @mui
 import { Stack, Button, Typography, Box } from '@mui/material';
-// locales
-import { useLocales } from '../../../locales';
 
-// ----------------------------------------------------------------------
+const NavDocs = () => (
+  <Stack
+    spacing={3}
+    sx={{
+      px: 5,
+      pb: 5,
+      mt: 10,
+      width: 1,
+      display: 'block',
+      textAlign: 'center',
+    }}
+  >
+    <Box component="img" src="/assets/illustrations/illustration_docs.svg" />
 
-export default function NavDocs() {
-  const { translate } = useLocales();
+    <div>
+      <Typography gutterBottom variant="subtitle1">
+        , Display Name
+      </Typography>
 
-  return (
-    <Stack
-      spacing={3}
-      sx={{
-        px: 5,
-        pb: 5,
-        mt: 10,
-        width: 1,
-        display: 'block',
-        textAlign: 'center',
-      }}
-    >
-      <Box component="img" src="/assets/illustrations/illustration_docs.svg" />
+      <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'pre-line' }}>
+        docs.description
+      </Typography>
+    </div>
 
-      <div>
-        <Typography gutterBottom variant="subtitle1">
-          {`${translate('docs.hi')}, Display Name`}
-        </Typography>
+    <Button variant="contained">docs.documentation</Button>
+  </Stack>
+);
 
-        <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'pre-line' }}>
-          {`${translate('docs.description')}`}
-        </Typography>
-      </div>
-
-      <Button variant="contained">{`${translate('docs.documentation')}`}</Button>
-    </Stack>
-  );
-}
+export default NavDocs;

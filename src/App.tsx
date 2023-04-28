@@ -1,50 +1,35 @@
-// i18n
-import './locales/i18n';
-
-// scroll bar
 import 'simplebar-react/dist/simplebar.min.css';
-
-// lazy image
 import 'react-lazy-load-image-component/src/effects/blur.css';
-
-// ----------------------------------------------------------------------
-
 import { BrowserRouter } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
 import { Provider as ReduxProvider } from 'react-redux';
 import { PersistGate } from 'redux-persist/lib/integration/react';
 import { store, persistor } from './redux/store';
 import Router from './routes';
 import ThemeProvider from './theme';
-import ThemeLocalization from './locales';
 import SnackbarProvider from './components/snackbar';
 import ScrollToTop from './components/scroll-to-top';
 import { MotionLazyContainer } from './components/animate';
 import { ThemeSettings, SettingsProvider } from './components/settings';
 
 const App = () => (
-  <HelmetProvider>
-    <ReduxProvider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <SettingsProvider>
-          <BrowserRouter>
-            <ScrollToTop />
-            <MotionLazyContainer>
-              <ThemeProvider>
-                <ThemeSettings>
-                  <ThemeLocalization>
-                    <SnackbarProvider>
-                      <Router />
-                    </SnackbarProvider>
-                  </ThemeLocalization>
-                </ThemeSettings>
-              </ThemeProvider>
-            </MotionLazyContainer>
-          </BrowserRouter>
-        </SettingsProvider>
-      </PersistGate>
-    </ReduxProvider>
-  </HelmetProvider>
+  <ReduxProvider store={store}>
+    <PersistGate loading={null} persistor={persistor}>
+      <SettingsProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <MotionLazyContainer>
+            <ThemeProvider>
+              <ThemeSettings>
+                <SnackbarProvider>
+                  <Router />
+                </SnackbarProvider>
+              </ThemeSettings>
+            </ThemeProvider>
+          </MotionLazyContainer>
+        </BrowserRouter>
+      </SettingsProvider>
+    </PersistGate>
+  </ReduxProvider>
 );
 
 export default App;

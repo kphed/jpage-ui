@@ -1,20 +1,12 @@
 import { forwardRef } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-// @mui
 import { Box, Tooltip, ListItemText, Link } from '@mui/material';
-// locales
-import { useLocales } from '../../../locales';
-//
 import Iconify from '../../iconify';
 import { NavItemProps } from '../types';
 import { StyledItem, StyledIcon } from './styles';
 
-// ----------------------------------------------------------------------
-
 const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
   ({ item, depth, open, active, isExternalLink, ...other }, ref) => {
-    const { translate } = useLocales();
-
     const { title, path, icon, info, children, disabled, caption } = item;
 
     const subItem = depth !== 1;
@@ -32,7 +24,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
         {icon && <StyledIcon>{icon}</StyledIcon>}
 
         <ListItemText
-          primary={`${translate(title)}`}
+          primary={title}
           primaryTypographyProps={{
             noWrap: true,
             component: 'span',
@@ -47,7 +39,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
         )}
 
         {caption && (
-          <Tooltip title={`${translate(caption)}`} arrow>
+          <Tooltip title={caption} arrow>
             <Box component="span" sx={{ ml: 0.5, lineHeight: 0 }}>
               <Iconify icon="eva:info-outline" width={16} />
             </Box>
