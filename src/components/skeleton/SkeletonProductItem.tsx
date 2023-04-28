@@ -3,7 +3,7 @@ import { Card, Skeleton, Stack, CardProps } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
-export default function SkeletonProductItem({ ...other }: CardProps) {
+const SkeletonProductItem = ({ ...other }: any) => {
   return (
     <Card {...other}>
       <Skeleton variant="rectangular" sx={{ paddingTop: '100%' }} />
@@ -21,3 +21,5 @@ export default function SkeletonProductItem({ ...other }: CardProps) {
     </Card>
   );
 }
+
+export default SkeletonProductItem;

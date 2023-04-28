@@ -20,9 +20,6 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
 
     const PRIMARY_DARK = theme.palette.primary.dark;
 
-    console.log('DARK', PRIMARY_DARK);
-    console.log('MAIN', PRIMARY_MAIN);
-
     // OR using local (public folder)
     // -------------------------------------------------------
     // const logo = (
