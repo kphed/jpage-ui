@@ -14,12 +14,9 @@ export default function Router() {
       children: [{ element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true }],
     },
     {
-      path: '/dashboard',
+      path: '/collections',
       element: <DashboardLayout />,
-      children: [
-        { element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true },
-        { path: 'collections', element: <Collections /> },
-      ],
+      children: [{ path: ':collectionAddress', element: <Collections /> }],
     },
     // { path: '*', element: <Navigate to="/404" replace /> },
   ]);

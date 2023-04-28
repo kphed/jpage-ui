@@ -15,33 +15,33 @@ import Image from '../../../../components/image';
 import Iconify from '../../../../components/iconify';
 import { CustomTextField } from '../../../../components/custom-input';
 import SearchNotFound from '../../../../components/search-not-found';
+import collections from '../../../../constants/collections';
 
-// ----------------------------------------------------------------------
+const initialSearchResults = [...collections.slice(0, 4), { name: '...', cover: '' }];
 
 export default function ShopProductSearch() {
   const navigate = useNavigate();
 
   const [searchProducts, setSearchProducts] = useState('');
 
-  const [searchResults, setSearchResults] = useState([]);
+  const [searchResults, setSearchResults]: any = useState(initialSearchResults);
 
   const handleChangeSearch = async (value: string) => {
     try {
       setSearchProducts(value);
-      if (value) {
-        const response = await axios.get('/api/products/search', {
-          params: { query: value },
-        });
 
-        setSearchResults(response.data.results);
+      if (value) {
+        const results: any = collections.filter(({ name }) => name.match(value));
+
+        setSearchResults(results);
       }
     } catch (error) {
       console.error(error);
     }
   };
 
-  const handleGotoProduct = (name: string) => {
-    // navigate(PATH_DASHBOARD.eCommerce.view(paramCase(name)));
+  const handleGotoProduct = (address: string) => {
+    navigate(`/collections/${address}`);
   };
 
   const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -56,10 +56,17 @@ export default function ShopProductSearch() {
       autoHighlight
       popupIcon={null}
       options={searchResults}
-      onInputChange={(event, value) => handleChangeSearch(value)}
-      getOptionLabel={(product: IProduct) => product.name}
+      onInputChange={(_, value) => handleChangeSearch(value)}
+      getOptionLabel={(product: any) => product.name}
       noOptionsText={<SearchNotFound query={searchProducts} />}
       isOptionEqualToValue={(option, value) => option.id === value.id}
+      onChange={(_, value) => {
+        if (!value) {
+          return setSearchResults(initialSearchResults);
+        }
+
+        return handleGotoProduct(value.address);
+      }}
       componentsProps={{
         popper: {
           sx: {
@@ -91,7 +98,7 @@ export default function ShopProductSearch() {
         />
       )}
       renderOption={(props, product, { inputValue }) => {
-        const { name, cover } = product;
+        const { name, cover, address } = product;
         const matches = match(name, inputValue);
         const parts = parse(name, matches);
 
@@ -103,7 +110,7 @@ export default function ShopProductSearch() {
               sx={{ width: 48, height: 48, borderRadius: 1, flexShrink: 0, mr: 1.5 }}
             />
 
-            <Link underline="none" onClick={() => handleGotoProduct(name)}>
+            <Link underline="none">
               {parts.map((part, index) => (
                 <Typography
                   key={index}
