@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
 import { useSettingsContext } from '../components/settings';
-import { ShopProductSearch } from '../sections/@dashboard/e-commerce/shop';
+import ShopProductSearch from './ShopProductSearch';
 import ShopProductList from './ShopProductList';
 import collections from '../constants/collections';
 
