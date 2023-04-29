@@ -5,7 +5,7 @@ import AutoSizer from 'react-virtualized-auto-sizer';
 import { FixedSizeGrid as Grid } from 'react-window';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { Icon } from '@iconify/react';
-import { Box, Card, Link, Stack, Fab, Skeleton } from '@mui/material';
+import { Box, Card, Stack, Fab, Skeleton, Typography } from '@mui/material';
 
 const marshallGridData = (data: any[], columnCount: any) => {
   const marshalledData = [];
@@ -157,10 +157,6 @@ const Image = forwardRef<HTMLSpanElement, any>(
   }
 );
 
-const Iconify = forwardRef<SVGElement, any>(({ icon, width = 20, sx, ...other }, ref) => (
-  <Box ref={ref} component={Icon} icon={icon} sx={{ width, height: width, ...sx }} {...other} />
-));
-
 const SkeletonProductItem = ({ ...other }: any) => (
   <Card {...other}>
     <Skeleton variant="rectangular" sx={{ paddingTop: '100%' }} />
@@ -178,46 +174,60 @@ const SkeletonProductItem = ({ ...other }: any) => (
   </Card>
 );
 
-const ShopProductCard = ({ id, name, image }: any) => (
-  <Card
-    sx={{
-      '&:hover .add-cart-btn': {
-        opacity: 1,
-      },
-    }}
-  >
-    <Box sx={{ position: 'relative', p: 1 }}>
-      <Fab
-        color="warning"
-        size="medium"
-        className="add-cart-btn"
-        onClick={() => {}}
+const Iconify = forwardRef<SVGElement, any>(({ icon, width = 20, sx, ...other }, ref) => (
+  <Box ref={ref} component={Icon} icon={icon} sx={{ width, height: width, ...sx }} {...other} />
+));
+
+const ShopProductCard = ({ id, name, image, collectionAddress }: any) => (
+  <RouterLink to={`/collections/${collectionAddress}/${id}`}>
+    <Card
+      sx={{
+        '&:hover': {
+          boxShadow: 20,
+        },
+        '&:hover .add-cart-btn': {
+          opacity: 1,
+        },
+      }}
+    >
+      <Box
         sx={{
-          right: 16,
-          bottom: 16,
-          zIndex: 9,
-          opacity: 0,
-          position: 'absolute',
-          transition: (theme) =>
-            theme.transitions.create('all', {
-              easing: theme.transitions.easing.easeInOut,
-              duration: theme.transitions.duration.shorter,
-            }),
+          position: 'relative',
+          p: 1,
         }}
       >
-        <Iconify icon="ic:round-add-shopping-cart" />
-      </Fab>
-      <Image alt={name} src={image} ratio="1/1" sx={{ borderRadius: 1.5 }} />
-    </Box>
-    <Stack spacing={2.5} sx={{ p: 3 }}>
-      <Link component={RouterLink} to="/" color="inherit" variant="subtitle2" noWrap>
-        {name || `#${id}`}
-      </Link>
-      <Stack direction="row" alignItems="center" justifyContent="space-between">
-        <Stack direction="row" spacing={0.5} sx={{ typography: 'subtitle1' }} />
+        <Fab
+          color="warning"
+          size="medium"
+          className="add-cart-btn"
+          onClick={() => {}}
+          sx={{
+            right: 16,
+            bottom: 16,
+            zIndex: 9,
+            opacity: 0,
+            position: 'absolute',
+            transition: (theme) =>
+              theme.transitions.create('all', {
+                easing: theme.transitions.easing.easeInOut,
+                duration: theme.transitions.duration.shorter,
+              }),
+          }}
+        >
+          <Iconify icon="ic:round-add-shopping-cart" />
+        </Fab>
+        <Image alt={name} src={image} ratio="1/1" sx={{ borderRadius: 1.5 }} />
+      </Box>
+      <Stack spacing={2.5} sx={{ p: 3 }}>
+        <Typography color="inherit" variant="subtitle2" noWrap>
+          {name || `#${id}`}
+        </Typography>
+        <Stack direction="row" alignItems="center" justifyContent="space-between">
+          <Stack direction="row" spacing={0.5} sx={{ typography: 'subtitle1' }} />
+        </Stack>
       </Stack>
-    </Stack>
-  </Card>
+    </Card>
+  </RouterLink>
 );
 
 const ProductGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children }: any) => (
@@ -352,7 +362,12 @@ const ShopProductList = ({ collectionAddress }: any) => {
             {showSkeleton ? (
               <SkeletonProductItem />
             ) : (
-              <ShopProductCard id={product.id} name={product.name} image={product.image} />
+              <ShopProductCard
+                id={product.id}
+                name={product.name}
+                image={product.image}
+                collectionAddress={collectionAddress}
+              />
             )}
           </div>
         );

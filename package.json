@@ -62,6 +62,7 @@
     "react-hook-form": "^7.43.1",
     "react-i18next": "^12.1.5",
     "react-lazy-load-image-component": "^1.5.6",
+    "react-markdown": "^8.0.7",
     "react-redux": "^8.0.5",
     "react-router": "^6.8.1",
     "react-router-dom": "^6.8.1",
@@ -76,6 +77,7 @@
     "stylis-plugin-rtl": "^2.1.1",
     "wagmi": "^0.12.10",
     "web-vitals": "^3.1.1",
+    "yet-another-react-lightbox": "^3.5.3",
     "yup": "^1.0.0"
   },
   "devDependencies": {

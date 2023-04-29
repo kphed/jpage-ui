@@ -1,7 +1,7 @@
 import { Navigate, useRoutes } from 'react-router-dom';
 import DashboardLayout from '../layouts/dashboard';
 import { PATH_AFTER_LOGIN } from '../config-global';
-import { Collections } from './elements';
+import { Collections, CollectionItem } from './elements';
 
 export default function Router() {
   return useRoutes([
@@ -15,6 +15,7 @@ export default function Router() {
       children: [
         { path: '', element: <Collections /> },
         { path: ':collectionAddress', element: <Collections /> },
+        { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
       ],
     },
   ]);

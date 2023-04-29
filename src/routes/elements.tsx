@@ -9,3 +9,5 @@ const Loadable = (Component: ElementType) => (props: any) =>
   );
 
 export const Collections = Loadable(lazy(() => import('../pages/Collections')));
+
+export const CollectionItem = Loadable(lazy(() => import('../pages/CollectionItem')));
