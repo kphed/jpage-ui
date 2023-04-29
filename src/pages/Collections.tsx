@@ -5,7 +5,7 @@ import ShopProductSearch from './ShopProductSearch';
 import ShopProductList from './ShopProductList';
 import collections from '../constants/collections';
 
-const CollectionItems = () => {
+const Collections = () => {
   const { collectionAddress } = useParams();
   const { themeStretch } = useSettingsContext();
 
@@ -25,4 +25,4 @@ const CollectionItems = () => {
   );
 };
 
-export default CollectionItems;
+export default Collections;

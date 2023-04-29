@@ -8,4 +8,4 @@ const Loadable = (Component: ElementType) => (props: any) =>
     </Suspense>
   );
 
-export const Collections = Loadable(lazy(() => import('../pages/CollectionItems')));
+export const Collections = Loadable(lazy(() => import('../pages/Collections')));
