@@ -268,30 +268,39 @@ const ProductGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children
 );
 
 const ShopProductList = ({ collectionAddress }: any) => {
-  const [currentCollection, setCurrentCollection] = useState('');
+  const [collection, setCollection]: any = useState({});
   const [items, setItems]: any = useState([]);
   const areItemsLoaded = (index: number) => {
     return !!items[index];
   };
 
   useEffect(() => {
-    if (!currentCollection && collectionAddress) {
-      setCurrentCollection(collectionAddress);
-    }
+    const collectionAccountLowerCase = collection.account ? collection.account.toLowerCase() : '';
+    const collectionAddressLowerCase = collectionAddress ? collectionAddress.toLowerCase() : '';
 
-    if (currentCollection && currentCollection !== collectionAddress) {
-      setCurrentCollection(collectionAddress);
+    if (collectionAccountLowerCase !== collectionAddressLowerCase && items.length) {
+      setCollection({});
       setItems([]);
     }
-  }, [currentCollection, setCurrentCollection, collectionAddress]);
+  }, [collection, collectionAddress, items, setCollection, setItems]);
 
   const loadMoreItems: any = useCallback(
-    async (startIndex: number, stopIndex: number) => {
+    async (startIndex: number) => {
+      if (startIndex === collection.total) {
+        return;
+      }
+
       try {
         const response = await fetch(
-          `http://localhost:3001/collections/1/${collectionAddress}/${startIndex}-${stopIndex}`
+          `http://localhost:3001/tokens/1/${collectionAddress}${
+            collection.cursor ? `/${collection.cursor}` : ''
+          }`
         );
-        const data = (await response.json()).map((d: any) => {
+        const { assets, ...other } = await response.json();
+
+        setCollection({ ...collection, ...other });
+
+        const data = assets.map((d: any) => {
           const nft = { ...d };
 
           if (!nft.metadata) {
@@ -317,12 +326,12 @@ const ShopProductList = ({ collectionAddress }: any) => {
         console.error(err);
       }
     },
-    [collectionAddress, items]
+    [collection, collectionAddress, items]
   );
 
   useEffect(() => {
     if (!items.length) {
-      loadMoreItems(0, 100);
+      loadMoreItems(0);
     }
   }, [items, setItems, loadMoreItems]);
 
@@ -330,22 +339,20 @@ const ShopProductList = ({ collectionAddress }: any) => {
     <ProductGrid
       areItemsLoaded={areItemsLoaded}
       items={items}
-      // Fetch collection item total
-      itemCount={10000}
+      itemCount={collection.total || 1000}
       loadMoreItems={loadMoreItems}
     >
       {({ columnIndex, rowIndex, style, data }: any) => {
         const productRow = data[rowIndex];
         const product = productRow && productRow[columnIndex];
         const showSkeleton = !items.length || !product;
-        const { id, name, image } = product;
 
         return (
           <div style={{ ...style, padding: 12 }}>
             {showSkeleton ? (
               <SkeletonProductItem />
             ) : (
-              <ShopProductCard id={id} name={name} image={image} />
+              <ShopProductCard id={product.id} name={product.name} image={product.image} />
             )}
           </div>
         );
