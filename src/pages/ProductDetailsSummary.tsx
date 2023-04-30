@@ -2,7 +2,7 @@ import { Stack, Button, Divider, Typography } from '@mui/material';
 import Label from '../components/label';
 import Image from '../components/image';
 
-const ProductDetailsSummary = ({ name, description, attributes }: any) => {
+const ProductDetailsSummary = ({ owner, name, description, attributes }: any) => {
   return (
     <Stack
       spacing={3}
@@ -16,7 +16,7 @@ const ProductDetailsSummary = ({ name, description, attributes }: any) => {
         <Stack>
           <Typography variant="h3">{name}</Typography>
           <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
-            Owned by 0x1234...5678
+            Owned by {owner.slice(0, 6)}...{owner.slice(owner.length - 6)}
           </Typography>
         </Stack>
 
