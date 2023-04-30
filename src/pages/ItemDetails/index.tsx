@@ -1,0 +1,38 @@
+import { useAccount } from 'wagmi';
+import { Stack, Divider, Typography } from '@mui/material';
+import Header from './Header';
+import Buttons from './Buttons';
+import Attributes from './Attributes';
+
+const ItemDetails = ({ id, collectionAddress, owner, name, description, attributes }: any) => {
+  const { address }: any = useAccount();
+  const userIsOwner = address.toLowerCase() === owner.toLowerCase();
+
+  return (
+    <Stack
+      spacing={3}
+      sx={{
+        p: (theme) => ({
+          md: theme.spacing(0, 5, 0, 2),
+        }),
+      }}
+    >
+      <Header name={name} userIsOwner={userIsOwner} owner={owner} />
+      <Buttons
+        id={id}
+        owner={owner}
+        collectionAddress={collectionAddress}
+        userIsOwner={userIsOwner}
+      />
+      <Divider sx={{ borderStyle: 'dashed' }} />
+      <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+        DESCRIPTION
+      </Typography>
+      <Typography paragraph>{description}</Typography>
+      <Divider sx={{ borderStyle: 'dashed' }} />
+      <Attributes attributes={attributes} />
+    </Stack>
+  );
+};
+
+export default ItemDetails;

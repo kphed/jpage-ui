@@ -1,8 +1,8 @@
 import { useParams } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
 import { useSettingsContext } from '../components/settings';
-import ShopProductSearch from './ShopProductSearch';
-import ShopProductList from './ShopProductList';
+import Search from './Search';
+import Items from './Items';
 import collections from '../constants/collections';
 
 const Collections = () => {
@@ -18,9 +18,9 @@ const Collections = () => {
         justifyContent="space-between"
         sx={{ mb: 2 }}
       >
-        <ShopProductSearch />
+        <Search />
       </Stack>
-      <ShopProductList collectionAddress={collectionAddress || collections[0].address} />
+      <Items collectionAddress={collectionAddress || collections[0].address} />
     </Container>
   );
 };
