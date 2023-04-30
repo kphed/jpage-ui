@@ -5,11 +5,8 @@ import Main from './Main';
 import Header from './header';
 import NavVertical from './nav/NavVertical';
 
-// ----------------------------------------------------------------------
-
-export default function DashboardLayout() {
+const DashboardLayout = () => {
   const isDesktop = useResponsive('up', 'sm');
-
   const [open, setOpen] = useState(false);
 
   const handleOpen = () => {
@@ -25,12 +22,12 @@ export default function DashboardLayout() {
   return (
     <>
       <Header onOpenNav={handleOpen} />
-
       {isDesktop ? null : renderNavVertical}
-
       <Main>
         <Outlet />
       </Main>
     </>
   );
-}
+};
+
+export default DashboardLayout;

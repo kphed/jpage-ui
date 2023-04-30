@@ -1,5 +1,5 @@
 import { Navigate, useRoutes } from 'react-router-dom';
-import DashboardLayout from '../layouts/dashboard';
+import DashboardLayout from '../layouts';
 import { PATH_AFTER_LOGIN } from '../config-global';
 import { Collections, CollectionItem } from './elements';
 
