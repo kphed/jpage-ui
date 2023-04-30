@@ -21,6 +21,9 @@ import Iconify from '../components/iconify';
 import { IncrementerButton } from '../components/custom-input';
 import { ColorSinglePicker } from '../components/color-utils';
 import FormProvider, { RHFSelect } from '../components/hook-form';
+import Image from '../components/image';
+// import blurLogo from '/assets/logos/blur-logo.png';
+// import openseaLogo from '/assets/logos/opensea-logo.png';
 
 interface FormValuesProps extends Omit<ICheckoutCartItem, 'colors'> {
   colors: string;
@@ -101,138 +104,56 @@ export default function ProductDetailsSummary({ name, description, attributes }:
     // }
   };
 
+  console.log('attributes', attributes);
+
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
       <Stack
         spacing={3}
         sx={{
           p: (theme) => ({
-            md: theme.spacing(5, 5, 0, 2),
+            md: theme.spacing(0, 5, 0, 2),
           }),
         }}
-        // {...other}
       >
         <Stack spacing={2}>
-          <Label
-            variant="soft"
-            color="success"
-            // color={inventoryType === 'in_stock' ? 'success' : 'error'}
-            sx={{ textTransform: 'uppercase', mr: 'auto' }}
-          >
-            {/* {sentenceCase(inventoryType || '')} */}
-          </Label>
-
-          <Typography
-            variant="overline"
-            component="div"
-            sx={{
-              color: 'sale' ? 'error.main' : 'info.main',
-            }}
-          >
-            Status
-          </Typography>
-
-          <Typography variant="h5">{name}</Typography>
-
-          <Stack direction="row" alignItems="center" spacing={1}>
-            <Rating value={5} precision={0.1} readOnly />
-
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              5 reviews)
+          <Stack>
+            <Typography variant="h3">{name}</Typography>
+            <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
+              Owned by 0x1234...5678
             </Typography>
           </Stack>
 
-          <Typography variant="h4">
-            {true && (
-              <Box
-                component="span"
-                sx={{ color: 'text.disabled', textDecoration: 'line-through', mr: 0.5 }}
-              >
-                $100
-              </Box>
-            )}
-
-            {fCurrency(1)}
-          </Typography>
-        </Stack>
-
-        <Divider sx={{ borderStyle: 'dashed' }} />
-
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography variant="subtitle2">Color</Typography>
-
-          <Controller
-            name="colors"
-            control={control}
-            render={({ field }) => (
-              <ColorSinglePicker
-                colors={['blue']}
-                value={field.value}
-                onChange={field.onChange}
-                // sx={{
-                //   ...(colors.length > 4 && {
-                //     maxWidth: 144,
-                //     justifyContent: 'flex-end',
-                //   }),
-                // }}
-              />
-            )}
-          />
-        </Stack>
-
-        <Stack direction="row" justifyContent="space-between">
-          <Typography variant="subtitle2" sx={{ height: 40, lineHeight: '40px', flexGrow: 1 }}>
-            Size
-          </Typography>
-
-          <RHFSelect
-            name="size"
-            size="small"
-            helperText={
-              <Link underline="always" color="inherit">
-                Size Chart
-              </Link>
-            }
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
             sx={{
-              maxWidth: 96,
-              '& .MuiFormHelperText-root': {
-                mx: 0,
-                mt: 1,
-                textAlign: 'right',
-              },
+              paddingTop: '8px',
+              paddingBottom: '8px',
             }}
           >
-            <MenuItem value="lg">Large</MenuItem>
-          </RHFSelect>
-        </Stack>
-
-        <Stack direction="row" justifyContent="space-between">
-          <Typography variant="subtitle2" sx={{ height: 36, lineHeight: '36px' }}>
-            Quantity
-          </Typography>
-
-          <Stack spacing={1}>
-            <IncrementerButton
-              name="quantity"
-              quantity={values.quantity}
-              disabledDecrease={values.quantity <= 1}
-              disabledIncrease={false}
-              onIncrease={() => setValue('quantity', values.quantity + 1)}
-              onDecrease={() => setValue('quantity', values.quantity - 1)}
+            <Image
+              alt="Opensea Logo"
+              src="/assets/logos/jpage-logo.png"
+              sx={{ height: '24px', width: '24px' }}
             />
+            <Image
+              alt="Opensea Logo"
+              src="/assets/logos/opensea-logo.png"
+              sx={{ height: '24px', width: '24px', opacity: 0.25 }}
+            />
+            <Image
+              alt="Blur Logo"
+              src="/assets/logos/blur-logo.png"
+              sx={{ height: '24px', width: '24px', opacity: 0.25 }}
+            />
+          </Stack>
 
-            <Typography
-              variant="caption"
-              component="div"
-              sx={{ textAlign: 'right', color: 'text.secondary' }}
-            >
-              Available: Yes
-            </Typography>
+          <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Typography variant="h5">Price: 1.00 ETH</Typography>
           </Stack>
         </Stack>
-
-        <Divider sx={{ borderStyle: 'dashed' }} />
-
         <Stack direction="row" spacing={2}>
           <Button
             fullWidth
@@ -240,25 +161,42 @@ export default function ProductDetailsSummary({ name, description, attributes }:
             size="large"
             color="warning"
             variant="contained"
-            startIcon={<Iconify icon="ic:round-add-shopping-cart" />}
             onClick={handleAddCart}
             sx={{ whiteSpace: 'nowrap' }}
           >
-            Add to Cart
+            Offer
           </Button>
 
           <Button fullWidth size="large" type="submit" variant="contained">
-            Buy Now
+            Buy
           </Button>
         </Stack>
 
-        <Stack direction="row" alignItems="center" justifyContent="center">
-          {_socials.map((social) => (
-            <IconButton key={social.name}>
-              <Iconify icon={social.icon} />
-            </IconButton>
-          ))}
-        </Stack>
+        <Divider sx={{ borderStyle: 'dashed' }} />
+        <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          DESCRIPTION
+        </Typography>
+        <Typography paragraph>{description}</Typography>
+        <Divider sx={{ borderStyle: 'dashed' }} />
+        <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          ATTRIBUTES
+        </Typography>
+
+        {attributes.map(({ trait_type, value }: any) => (
+          <Stack
+            key={`${trait_type}: ${value}`}
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+          >
+            <Typography variant="subtitle2">{trait_type}</Typography>
+            <div>
+              <Label variant="soft" color="primary" sx={{ textTransform: 'uppercase', mr: 'auto' }}>
+                {value}
+              </Label>
+            </div>
+          </Stack>
+        ))}
       </Stack>
     </FormProvider>
   );

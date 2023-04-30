@@ -77,24 +77,10 @@ const EcommerceProductDetailsPage = () => {
     },
   ];
 
-  return (
-    <Container maxWidth={themeStretch ? false : 'lg'}>
-      <CustomBreadcrumbs
-        heading="Product Details"
-        links={[
-          { name: 'Dashboard', href: '' },
-          {
-            name: 'E-Commerce',
-            href: '',
-          },
-          {
-            name: 'Shop',
-            href: '',
-          },
-          { name: product?.name },
-        ]}
-      />
+  console.log('themeStretch', themeStretch);
 
+  return (
+    <Container maxWidth="lg">
       {product && (
         <>
           <Grid container spacing={3}>
