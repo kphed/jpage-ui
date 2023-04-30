@@ -2,8 +2,7 @@ import { combineReducers } from 'redux';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import productReducer from './slices/product';
-
-// ----------------------------------------------------------------------
+import snackbarReducer from './slices/snackbar';
 
 export const rootPersistConfig = {
   key: 'root',
@@ -21,6 +20,7 @@ export const productPersistConfig = {
 
 const rootReducer = combineReducers({
   product: persistReducer(productPersistConfig, productReducer),
+  snackbar: snackbarReducer,
 });
 
 export default rootReducer;
