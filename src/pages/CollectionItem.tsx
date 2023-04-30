@@ -51,6 +51,8 @@ const EcommerceProductDetailsPage = () => {
 
           <Grid item xs={12} md={6} lg={5}>
             <ProductDetailsSummary
+              id={tokenId}
+              collectionAddress={collectionAddress}
               owner={product.owner}
               name={product.name}
               description={product.description}
