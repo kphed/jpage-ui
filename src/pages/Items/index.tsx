@@ -28,7 +28,7 @@ const Items = ({ collectionAddress }: any) => {
 
       try {
         const response = await fetch(
-          `http://localhost:3001/tokens/1/${collectionAddress}${
+          `${process.env.REACT_APP_BACKEND_API}/tokens/1/${collectionAddress}${
             collection.cursor ? `/${collection.cursor}` : ''
           }`
         );

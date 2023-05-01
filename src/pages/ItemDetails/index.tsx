@@ -1,5 +1,5 @@
 import { useAccount } from 'wagmi';
-import { Stack, Divider, Typography } from '@mui/material';
+import { Stack, Divider, Typography, Button } from '@mui/material';
 import Header from './Header';
 import Buttons from './Buttons';
 import Attributes from './Attributes';
@@ -33,12 +33,15 @@ const ItemDetails = ({
         userIsOwner={userIsOwner}
         owner={owner}
       />
-      <Buttons
+      {/* <Buttons
         id={id}
         owner={owner}
         collectionAddress={collectionAddress}
         userIsOwner={userIsOwner}
-      />
+      /> */}
+      <Button fullWidth size="large" type="submit" variant="contained" disabled>
+        Coming Soon
+      </Button>
       <Divider sx={{ borderStyle: 'dashed' }} />
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION

@@ -37,7 +37,12 @@ const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owne
           Owned by {userIsOwner ? 'you' : truncatedAddress}
         </Typography>
       </Stack>
-      <MarketplaceIcons jpage={false} opensea={!price.isZero()} />
+      <MarketplaceIcons
+        jpage={false}
+        opensea={!price.isZero()}
+        id={id}
+        collectionAddress={collectionAddress}
+      />
       <Stack direction="row" alignItems="center" spacing={0.5}>
         <Typography variant="h5">Price: {formattedPrice} ETH</Typography>
       </Stack>

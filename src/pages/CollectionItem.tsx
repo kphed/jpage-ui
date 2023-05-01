@@ -25,7 +25,7 @@ const CollectionItem = () => {
       (async () => {
         try {
           const response = await fetch(
-            `http://localhost:3001/token/owner/1/${collectionAddress}/${tokenId}`
+            `${process.env.REACT_APP_BACKEND_API}/token/owner/1/${collectionAddress}/${tokenId}`
           );
           const { owners } = await response.json();
           const { ownerOf, metadata, name: collectionName } = owners[0];
