@@ -6,7 +6,7 @@ import Attributes from './Attributes';
 
 const ItemDetails = ({ id, collectionAddress, owner, name, description, attributes }: any) => {
   const { address }: any = useAccount();
-  const userIsOwner = address.toLowerCase() === owner.toLowerCase();
+  const userIsOwner = address && owner ? address.toLowerCase() === owner.toLowerCase() : false;
 
   return (
     <Stack
