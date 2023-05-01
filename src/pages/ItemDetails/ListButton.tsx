@@ -31,13 +31,6 @@ const ListButton = ({ id, price }: any) => {
   });
   const { data, isLoading, isSuccess, write } = useContractWrite(config);
 
-  console.log('\n\n\n');
-  console.log('list');
-  console.log('data', data);
-  console.log('isLoading', isLoading);
-  console.log('isSuccess', isSuccess);
-  console.log('\n\n\n');
-
   return (
     <Button fullWidth size="large" type="submit" variant="contained" onClick={() => write?.()}>
       List
