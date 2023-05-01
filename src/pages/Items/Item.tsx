@@ -4,7 +4,7 @@ import Image from '../Image';
 import Iconify from '../Iconify';
 
 const Item = ({ id, name, image, collectionAddress }: any) => (
-  <RouterLink to={`/collections/${collectionAddress}/${id}`}>
+  <RouterLink to={`/collections/${collectionAddress}/${id}`} style={{ textDecoration: 'none' }}>
     <Card
       sx={{
         '&:hover': {

@@ -1,8 +1,8 @@
 {
-  "name": "@minimal/material-kit-react",
-  "author": "Minimals UI",
-  "version": "4.3.0",
-  "description": "Simple Cra & Typescript",
+  "name": "kphed/moonbase-ui",
+  "author": "kphed",
+  "version": "1.0.0",
+  "description": "Moonbase UI",
   "private": true,
   "scripts": {
     "start": "react-scripts start",
