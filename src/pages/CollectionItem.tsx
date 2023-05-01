@@ -7,6 +7,7 @@ import ItemDetails from './ItemDetails';
 import Image from './Image';
 
 const CollectionItem = () => {
+  const { collectionAddress, tokenId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
   const [product, setProduct]: any = useState({
     owner: '',
@@ -15,7 +16,6 @@ const CollectionItem = () => {
     description: '',
     attributes: [],
   });
-  const { collectionAddress, tokenId } = useParams();
   const theme = useTheme();
 
   useEffect(() => {
@@ -24,13 +24,15 @@ const CollectionItem = () => {
 
       (async () => {
         try {
-          console.log('REUQS');
           const response = await fetch(
             `http://localhost:3001/token/owner/1/${collectionAddress}/${tokenId}`
           );
           const { owners } = await response.json();
-          const { ownerOf, metadata } = owners[0];
+          const { ownerOf, metadata, name: collectionName } = owners[0];
           const parsedMetadata = metadata ? JSON.parse(metadata) : {};
+          const parsedCollectionName = collectionName
+            ? collectionName.match(/[A-Z][a-z]+/g).join(' ')
+            : '';
 
           if (parsedMetadata.image && parsedMetadata.image.match('ipfs://')) {
             parsedMetadata.image = `https://maroon-elderly-locust-471.mypinata.cloud/ipfs/${
@@ -38,11 +40,12 @@ const CollectionItem = () => {
             }?pinataGatewayToken=Wf3p-wmhYTNNpZHvK5D0hZ7jH3KmvPq9JX4BRICTSVLRL425XPL5r42mIcARVgvH`;
           }
 
-          setIsLoading(false);
           setProduct({
             owner: ownerOf,
+            collectionName: parsedCollectionName,
             ...parsedMetadata,
           });
+          setIsLoading(false);
         } catch (err) {
           console.error(err);
         }
@@ -67,14 +70,7 @@ const CollectionItem = () => {
           </Grid>
 
           <Grid item xs={12} md={6} lg={5}>
-            <ItemDetails
-              id={tokenId}
-              collectionAddress={collectionAddress}
-              owner={product.owner}
-              name={product.name}
-              description={product.description}
-              attributes={product.attributes}
-            />
+            <ItemDetails id={tokenId} collectionAddress={collectionAddress} {...product} />
           </Grid>
         </Grid>
       )}

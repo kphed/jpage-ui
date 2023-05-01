@@ -4,7 +4,15 @@ import Header from './Header';
 import Buttons from './Buttons';
 import Attributes from './Attributes';
 
-const ItemDetails = ({ id, collectionAddress, owner, name, description, attributes }: any) => {
+const ItemDetails = ({
+  id,
+  collectionAddress,
+  owner,
+  collectionName,
+  name,
+  description,
+  attributes,
+}: any) => {
   const { address }: any = useAccount();
   const userIsOwner = address && owner ? address.toLowerCase() === owner.toLowerCase() : false;
 
@@ -17,7 +25,14 @@ const ItemDetails = ({ id, collectionAddress, owner, name, description, attribut
         }),
       }}
     >
-      <Header name={name} userIsOwner={userIsOwner} owner={owner} />
+      <Header
+        id={id}
+        collectionName={collectionName}
+        collectionAddress={collectionAddress}
+        name={name}
+        userIsOwner={userIsOwner}
+        owner={owner}
+      />
       <Buttons
         id={id}
         owner={owner}
