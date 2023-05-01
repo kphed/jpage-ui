@@ -10,7 +10,7 @@ const Collections = () => {
   const { themeStretch } = useSettingsContext();
 
   return (
-    <Container maxWidth={themeStretch ? false : 'lg'}>
+    <Container maxWidth={false}>
       <Stack
         spacing={2}
         direction={{ xs: 'column', sm: 'row' }}

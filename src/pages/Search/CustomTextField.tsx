@@ -10,17 +10,17 @@ const CustomTextField = styled(TextField, {
   '& .MuiOutlinedInput-root': {
     width,
     border: `solid 1px ${alpha(theme.palette.grey[500], 0.32)}`,
-    transition: theme.transitions.create(['box-shadow', 'width'], {
-      duration: theme.transitions.duration.shorter,
-    }),
-    '&.Mui-focused': {
-      boxShadow: theme.customShadows.z20,
-      ...(width && {
-        [theme.breakpoints.up('sm')]: {
-          width: width + 60,
-        },
-      }),
-    },
+    // transition: theme.transitions.create(['box-shadow', 'width'], {
+    //   duration: theme.transitions.duration.shorter,
+    // }),
+    // '&.Mui-focused': {
+    //   boxShadow: theme.customShadows.z20,
+    //   ...(width && {
+    //     [theme.breakpoints.up('sm')]: {
+    //       width: width + 60,
+    //     },
+    //   }),
+    // },
   },
 }));
 

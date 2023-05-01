@@ -9,7 +9,7 @@ import CustomTextField from './CustomTextField';
 import Image from '../Image';
 import Iconify from '../Iconify';
 
-const initialSearchResults = [...collections.slice(0, 4), { name: '...', cover: '' }];
+const initialSearchResults = [...collections.slice(0, 10)];
 
 const Search = () => {
   const navigate = useNavigate();
@@ -57,6 +57,9 @@ const Search = () => {
 
         return handleGotoProduct(value.address);
       }}
+      style={{
+        paddingLeft: '12px',
+      }}
       componentsProps={{
         popper: {
           sx: {
@@ -74,7 +77,7 @@ const Search = () => {
       renderInput={(params) => (
         <CustomTextField
           {...params}
-          width={220}
+          width={280}
           placeholder="Search..."
           onKeyUp={handleKeyUp}
           InputProps={{

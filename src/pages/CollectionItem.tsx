@@ -54,7 +54,7 @@ const CollectionItem = () => {
   }, [product, isLoading, setProduct, collectionAddress, tokenId]);
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth={false}>
       {product && (
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} lg={7}>
