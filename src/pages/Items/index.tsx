@@ -45,9 +45,9 @@ const Items = ({ collectionAddress }: any) => {
 
           // Replace ipfs protocol with cloudflare ipfs gateway
           if (nft.metadata.image.match('ipfs://')) {
-            nft.metadata.image = `https://cloudflare-ipfs.com/ipfs/${
+            nft.metadata.image = `https://maroon-elderly-locust-471.mypinata.cloud/ipfs/${
               nft.metadata.image.split('ipfs://')[1]
-            }`;
+            }?pinataGatewayToken=Wf3p-wmhYTNNpZHvK5D0hZ7jH3KmvPq9JX4BRICTSVLRL425XPL5r42mIcARVgvH`;
           }
 
           return {

@@ -19,28 +19,36 @@ const CollectionItem = () => {
   const theme = useTheme();
 
   useEffect(() => {
-    if (!product.name) {
+    if (!product.image && !isLoading) {
       setIsLoading(true);
 
       (async () => {
         try {
+          console.log('REUQS');
           const response = await fetch(
             `http://localhost:3001/token/owner/1/${collectionAddress}/${tokenId}`
           );
           const { owners } = await response.json();
           const { ownerOf, metadata } = owners[0];
+          const parsedMetadata = metadata ? JSON.parse(metadata) : {};
+
+          if (parsedMetadata.image && parsedMetadata.image.match('ipfs://')) {
+            parsedMetadata.image = `https://maroon-elderly-locust-471.mypinata.cloud/ipfs/${
+              parsedMetadata.image.split('ipfs://')[1]
+            }?pinataGatewayToken=Wf3p-wmhYTNNpZHvK5D0hZ7jH3KmvPq9JX4BRICTSVLRL425XPL5r42mIcARVgvH`;
+          }
 
           setIsLoading(false);
           setProduct({
             owner: ownerOf,
-            ...JSON.parse(metadata),
+            ...parsedMetadata,
           });
         } catch (err) {
           console.error(err);
         }
       })();
     }
-  }, [product, setProduct, collectionAddress, tokenId]);
+  }, [product, isLoading, setProduct, collectionAddress, tokenId]);
 
   return (
     <Container maxWidth="lg">
