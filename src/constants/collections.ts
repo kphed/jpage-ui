@@ -49,4 +49,49 @@ export default [
     cover: '/assets/collections/azuki.png',
     address: '0xed5af388653567af2f388e6224dc7c4b3241c544',
   },
+  {
+    name: 'Mutant Ape Yacht Club',
+    cover: '/assets/collections/mutant_ape_yacht_club.png',
+    address: '0x60e4d786628fea6478f785a6d7e704777c86a7c6',
+  },
+  {
+    name: 'Doodles',
+    cover: '/assets/collections/doodles.png',
+    address: '0x8a90cab2b38dba80c64b7734e58ee1db38b8992e',
+  },
+  {
+    name: 'The Captainz',
+    cover: '/assets/collections/the_captainz.png',
+    address: '0x769272677fab02575e84945f03eca517acc544cc',
+  },
+  {
+    name: 'Moonbirds',
+    cover: '/assets/collections/moonbirds.png',
+    address: '0x23581767a106ae21c074b2276d25e5c3e136a68b',
+  },
+  {
+    name: 'Nakamigos',
+    cover: '/assets/collections/nakamigos.png',
+    address: '0xd774557b647330c91bf44cfeab205095f7e6c367',
+  },
+  {
+    name: 'Otherside Koda',
+    cover: '/assets/collections/otherside_koda.png',
+    address: '0xe012baf811cf9c05c408e879c399960d1f305903',
+  },
+  {
+    name: 'Otherdeed Expanded',
+    cover: '/assets/collections/otherside_koda.png',
+    address: '0x790b2cf29ed4f310bf7641f013c65d4560d28371',
+  },
+  {
+    name: 'Redacted Remilio Babies',
+    cover: '/assets/collections/redacted_remilio_babies.png',
+    address: '0xd3d9ddd0cf0a5f0bfb8f7fceae075df687eaebab',
+  },
+  {
+    name: 'Otherdeed for Otherside',
+    cover: '/assets/collections/otherdeed_for_otherside.png',
+    address: '0x34d85c9cdeb23fa97cb08333b511ac86e1c4e258',
+  },
 ];
