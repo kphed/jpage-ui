@@ -15,7 +15,11 @@ const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owne
       setIsLoading(true);
 
       (async () => {
-        const response = await fetch(`http://localhost:3001/listings/1/${collectionAddress}/${id}`);
+        const response = await fetch(
+          `${
+            process.env.REACT_APP_BACKEND_API || 'http://localhost:3001'
+          }/listings/1/${collectionAddress}/${id}`
+        );
         const { orders } = await response.json();
 
         setPrice(new BigNumber(orders[0].current_price));
