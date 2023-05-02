@@ -22,7 +22,7 @@ export default [
   {
     name: 'Wrapped Cryptopunks',
     cover: '/assets/collections/wrapped_cryptopunks.png',
-    address: '',
+    address: '0xb7f7f6c52f2e2fdb1963eab30438024864c313f6',
   },
   {
     name: 'Milady Maker',
@@ -33,11 +33,6 @@ export default [
     name: 'Pudgy Penguins',
     cover: '/assets/collections/pudgy_penguins.png',
     address: '0xbd3531da5cf5857e7cfaa92426877b022e612cf8',
-  },
-  {
-    name: 'Pixelmon',
-    cover: '/assets/collections/pixelmon.png',
-    address: '0x32973908faee0bf825a343000fe412ebe56f802a',
   },
   {
     name: 'CryptoTrunks',

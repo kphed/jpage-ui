@@ -1,58 +1,50 @@
-import { useState } from 'react';
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
 import { useNavigate } from 'react-router-dom';
 import { Link, Typography, Autocomplete, InputAdornment } from '@mui/material';
+import { useSelector, useDispatch } from 'react-redux';
+import { setQuery, setResults } from '../../redux/slices/collectionSearch';
 import collections from '../../constants/collections';
-import SearchNotFound from './SearchNotFound';
-import CustomTextField from './CustomTextField';
+import SearchNotFound from './CollectionNotFound';
+import CollectionSearchInput from './CollectionSearchInput';
 import Image from '../Image';
 import Iconify from '../Iconify';
 
-const initialSearchResults = [...collections.slice(0, 10)];
-
-const Search = () => {
+const CollectionSearch = () => {
   const navigate = useNavigate();
-  const [searchProducts, setSearchProducts] = useState('');
-  const [searchResults, setSearchResults]: any = useState(initialSearchResults);
+  const { query, results } = useSelector(({ collectionSearch }: any) => collectionSearch);
+  const dispatch = useDispatch();
 
-  const handleChangeSearch = async (value: string) => {
-    try {
-      setSearchProducts(value);
+  const handleChangeSearch = (value: string) => {
+    dispatch(setQuery(value));
 
-      if (value) {
-        const results: any = collections.filter(({ name }) => name.match(value));
+    if (value) {
+      const _results: any = collections.filter(({ name }) => {
+        const _name = name.toLowerCase();
+        const _value = value.toLowerCase();
 
-        setSearchResults(results);
-      }
-    } catch (error) {
-      console.error(error);
+        return _name.match(_value);
+      });
+
+      dispatch(setResults(_results));
     }
   };
 
-  const handleGotoProduct = (address: string) => {
-    navigate(`/collections/${address}`);
-  };
-
-  const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      handleGotoProduct(searchProducts);
-    }
-  };
+  const handleGotoProduct = (address: string) => navigate(`/collections/${address}`);
 
   return (
     <Autocomplete
       size="small"
       autoHighlight
       popupIcon={null}
-      options={searchResults}
+      options={results}
       onInputChange={(_, value) => handleChangeSearch(value)}
       getOptionLabel={(product: any) => product.name}
-      noOptionsText={<SearchNotFound query={searchProducts} />}
+      noOptionsText={<SearchNotFound query={query} />}
       isOptionEqualToValue={(option, value) => option.id === value.id}
       onChange={(_, value) => {
         if (!value) {
-          return setSearchResults(initialSearchResults);
+          return null;
         }
 
         return handleGotoProduct(value.address);
@@ -75,11 +67,10 @@ const Search = () => {
         },
       }}
       renderInput={(params) => (
-        <CustomTextField
+        <CollectionSearchInput
           {...params}
           width={280}
           placeholder="Search..."
-          onKeyUp={handleKeyUp}
           InputProps={{
             ...params.InputProps,
             startAdornment: (
@@ -122,4 +113,4 @@ const Search = () => {
   );
 };
 
-export default Search;
+export default CollectionSearch;

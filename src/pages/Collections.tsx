@@ -1,13 +1,11 @@
 import { useParams } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
-import { useSettingsContext } from '../components/settings';
-import Search from './Search';
+import CollectionSearch from './CollectionSearch';
 import Items from './Items';
 import collections from '../constants/collections';
 
 const Collections = () => {
   const { collectionAddress } = useParams();
-  const { themeStretch } = useSettingsContext();
 
   return (
     <Container maxWidth={false}>
@@ -18,7 +16,7 @@ const Collections = () => {
         justifyContent="space-between"
         sx={{ mb: 2 }}
       >
-        <Search />
+        <CollectionSearch />
       </Stack>
       <Items collectionAddress={collectionAddress || collections[0].address} />
     </Container>

@@ -1,6 +1,6 @@
 import { Typography, Paper } from '@mui/material';
 
-const SearchNotFound = ({ query, sx, ...other }: any) => {
+const CollectionNotFound = ({ query, sx, ...other }: any) => {
   return query ? (
     <Paper
       sx={{
@@ -10,7 +10,7 @@ const SearchNotFound = ({ query, sx, ...other }: any) => {
       {...other}
     >
       <Typography variant="h6" paragraph>
-        Not found
+        Collection Not Found
       </Typography>
 
       <Typography variant="body2">
@@ -26,4 +26,4 @@ const SearchNotFound = ({ query, sx, ...other }: any) => {
   );
 };
 
-export default SearchNotFound;
+export default CollectionNotFound;
