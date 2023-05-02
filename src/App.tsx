@@ -8,25 +8,20 @@ import { store, persistor } from './redux/store';
 import Router from './routes';
 import ThemeProvider from './theme';
 import SnackbarProvider from './components/snackbar';
-import { MotionLazyContainer } from './components/animate';
-import { ThemeSettings, SettingsProvider } from './components/settings';
+import { ThemeSettings } from './components/settings';
 
 const App = () => (
   <ReduxProvider store={store}>
     <PersistGate loading={null} persistor={persistor}>
-      <SettingsProvider>
-        <BrowserRouter>
-          <MotionLazyContainer>
-            <ThemeProvider>
-              <ThemeSettings>
-                <SnackbarProvider>
-                  <Router />
-                </SnackbarProvider>
-              </ThemeSettings>
-            </ThemeProvider>
-          </MotionLazyContainer>
-        </BrowserRouter>
-      </SettingsProvider>
+      <BrowserRouter>
+        <ThemeProvider>
+          <ThemeSettings>
+            <SnackbarProvider>
+              <Router />
+            </SnackbarProvider>
+          </ThemeSettings>
+        </ThemeProvider>
+      </BrowserRouter>
     </PersistGate>
   </ReduxProvider>
 );
