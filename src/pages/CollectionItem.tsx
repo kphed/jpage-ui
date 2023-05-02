@@ -1,26 +1,31 @@
-import { memo, useState, useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
 import { Grid, Container, Box } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { setItem } from '../redux/slices/collectionItem';
+import { setInfo, clearSnackbar, setError } from '../redux/slices/snackbar';
 import PlaceholderItemDetails from './PlaceholderItemDetails';
 import ItemDetails from './ItemDetails';
 import Image from './Image';
 
 const CollectionItem = () => {
   const { collectionAddress, tokenId } = useParams();
-  const [isLoading, setIsLoading] = useState(false);
-  const [product, setProduct]: any = useState({
-    owner: '',
-    name: '',
-    image: '',
-    description: '',
-    attributes: [],
-  });
-  const theme = useTheme();
+  const {
+    text: loadingText,
+    owner,
+    name,
+    image,
+    description,
+    attributes,
+  } = useSelector(({ snackbar, collectionItem }: any) => ({
+    ...snackbar,
+    ...collectionItem,
+  }));
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if (!product.image && !isLoading) {
-      setIsLoading(true);
+    if (!image && !loadingText) {
+      dispatch(setInfo('Loading'));
 
       (async () => {
         try {
@@ -42,42 +47,54 @@ const CollectionItem = () => {
             }?pinataGatewayToken=Wf3p-wmhYTNNpZHvK5D0hZ7jH3KmvPq9JX4BRICTSVLRL425XPL5r42mIcARVgvH`;
           }
 
-          setProduct({
-            owner: ownerOf,
-            collectionName: parsedCollectionName,
-            ...parsedMetadata,
-          });
-          setIsLoading(false);
+          dispatch(
+            setItem({
+              owner: ownerOf,
+              collectionName: parsedCollectionName,
+              ...parsedMetadata,
+            })
+          );
+
+          setTimeout(() => dispatch(clearSnackbar()), 1500);
         } catch (err) {
-          console.error(err);
+          dispatch(setError(err.message));
+
+          throw err;
         }
       })();
     }
-  }, [product, isLoading, setProduct, collectionAddress, tokenId]);
+  }, [collectionAddress, dispatch, image, tokenId, loadingText]);
 
   return (
     <Container maxWidth={false}>
-      {product && (
+      {name && (
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} lg={7}>
             <Box
               sx={{
                 '& .slick-slide': {
-                  float: theme.direction === 'rtl' ? 'right' : 'left',
+                  float: 'left',
                 },
               }}
             >
-              <Image alt="product" src={product.image} ratio="1/1" sx={{ cursor: 'zoom-in' }} />
+              <Image alt="product" src={image} ratio="1/1" sx={{ cursor: 'zoom-in' }} />
             </Box>
           </Grid>
-
           <Grid item xs={12} md={6} lg={5}>
-            <ItemDetails id={tokenId} collectionAddress={collectionAddress} {...product} />
+            <ItemDetails
+              id={tokenId}
+              collectionAddress={collectionAddress}
+              owner={owner}
+              name={name}
+              image={image}
+              description={description}
+              attributes={attributes}
+            />
           </Grid>
         </Grid>
       )}
 
-      {isLoading && <PlaceholderItemDetails />}
+      {image && <PlaceholderItemDetails />}
     </Container>
   );
 };

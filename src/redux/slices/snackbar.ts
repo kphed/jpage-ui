@@ -51,7 +51,7 @@ const slice = createSlice({
 
       return state;
     },
-    close(state) {
+    clearSnackbar(state) {
       state = {
         ...initialState,
       };
@@ -61,6 +61,6 @@ const slice = createSlice({
   },
 });
 
-export const { setDefault, setInfo, setSuccess, setWarning, setError, close } = slice.actions;
+export const { setDefault, setInfo, setSuccess, setWarning, setError, clearSnackbar } = slice.actions;
 
 export default slice.reducer;
