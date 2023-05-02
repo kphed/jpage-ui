@@ -1,35 +1,25 @@
 import { alpha, Theme } from '@mui/material/styles';
 import { ChipProps } from '@mui/material';
-//
 import { CloseIcon } from './CustomIcons';
-
-// ----------------------------------------------------------------------
 
 const COLORS = ['primary', 'secondary', 'info', 'success', 'warning', 'error'] as const;
 
-// NEW VARIANT
 declare module '@mui/material/Chip' {
   interface ChipPropsVariantOverrides {
     soft: true;
   }
 }
 
-export default function Chip(theme: Theme) {
-  const isLight = theme.palette.mode === 'light';
-
+const Chip = (theme: Theme) => {
   const rootStyle = (ownerState: ChipProps) => {
     const defaultColor = ownerState.color === 'default';
-
     const filledVariant = ownerState.variant === 'filled';
-
     const outlinedVariant = ownerState.variant === 'outlined';
-
     const softVariant = ownerState.variant === 'soft';
-
     const defaultStyle = {
       ...(defaultColor && {
         '& .MuiChip-avatar': {
-          color: theme.palette.text[isLight ? 'secondary' : 'primary'],
+          color: theme.palette.text.primary,
           backgroundColor: alpha(theme.palette.grey[500], 0.48),
         },
         // OUTLINED
@@ -64,13 +54,13 @@ export default function Chip(theme: Theme) {
         }),
         // SOFT
         ...(softVariant && {
-          color: theme.palette[color][isLight ? 'dark' : 'light'],
+          color: theme.palette[color].light,
           backgroundColor: alpha(theme.palette[color].main, 0.16),
           '&:hover': {
             backgroundColor: alpha(theme.palette[color].main, 0.32),
           },
           '& .MuiChip-deleteIcon': {
-            color: alpha(theme.palette[color][isLight ? 'dark' : 'light'], 0.48),
+            color: alpha(theme.palette[color].light, 0.48),
             '&:hover': {
               color: theme.palette[color].dark,
             },
@@ -93,4 +83,6 @@ export default function Chip(theme: Theme) {
       },
     },
   };
-}
+};
+
+export default Chip;

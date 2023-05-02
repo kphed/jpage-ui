@@ -1,27 +1,26 @@
-import { useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-// hooks
 import useActiveLink from '../../../hooks/useActiveLink';
-//
-import { NavListProps } from '../types';
 import { StyledPopover } from './styles';
 import NavItem from './NavItem';
 
-// ----------------------------------------------------------------------
+const NavSubList = memo(({ data, depth }: any) => (
+  <>
+    {data.map((list: any) => (
+      <NavList
+        key={list.title + list.path}
+        data={list}
+        depth={depth + 1}
+        hasChild={!!list.children}
+      />
+    ))}
+  </>
+));
 
-type NavListRootProps = {
-  data: NavListProps;
-  depth: number;
-  hasChild: boolean;
-};
-
-export default function NavList({ data, depth, hasChild }: NavListRootProps) {
+const NavList = ({ data, depth, hasChild }: any) => {
   const navRef = useRef(null);
-
   const { pathname } = useLocation();
-
   const { active, isExternalLink } = useActiveLink(data.path);
-
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -96,26 +95,6 @@ export default function NavList({ data, depth, hasChild }: NavListRootProps) {
       )}
     </>
   );
-}
-
-// ----------------------------------------------------------------------
-
-type NavListSubProps = {
-  data: NavListProps[];
-  depth: number;
 };
 
-function NavSubList({ data, depth }: NavListSubProps) {
-  return (
-    <>
-      {data.map((list) => (
-        <NavList
-          key={list.title + list.path}
-          data={list}
-          depth={depth + 1}
-          hasChild={!!list.children}
-        />
-      ))}
-    </>
-  );
-}
+export default memo(NavList);

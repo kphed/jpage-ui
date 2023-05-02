@@ -1,15 +1,11 @@
-// @mui
+import { memo } from 'react';
 import { useTheme } from '@mui/material/styles';
 import { GlobalStyles } from '@mui/material';
 
-// ----------------------------------------------------------------------
-
-export default function StyledNotistack() {
+const StyledNotistack = () => {
   const theme = useTheme();
 
-  const isLight = theme.palette.mode === 'light';
-
-  const inputGlobalStyles = (
+  return (
     <GlobalStyles
       styles={{
         '#root': {
@@ -19,8 +15,8 @@ export default function StyledNotistack() {
             margin: theme.spacing(0.25, 0),
             boxShadow: theme.customShadows.z8,
             borderRadius: theme.shape.borderRadius,
-            color: isLight ? theme.palette.common.white : theme.palette.grey[800],
-            backgroundColor: isLight ? theme.palette.grey[900] : theme.palette.common.white,
+            color: theme.palette.grey[800],
+            backgroundColor: theme.palette.common.white,
             '&.SnackbarItem-variantSuccess, &.SnackbarItem-variantError, &.SnackbarItem-variantWarning, &.SnackbarItem-variantInfo':
               {
                 color: theme.palette.text.primary,
@@ -47,6 +43,6 @@ export default function StyledNotistack() {
       }}
     />
   );
+};
 
-  return inputGlobalStyles;
-}
+export default memo(StyledNotistack);

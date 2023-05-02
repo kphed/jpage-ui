@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { memo, forwardRef } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Tooltip, ListItemText, Link } from '@mui/material';
 import Iconify from '../../../pages/Iconify';
@@ -8,10 +8,9 @@ import { StyledItem, StyledIcon } from './styles';
 const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
   ({ item, depth, open, active, isExternalLink, ...other }, ref) => {
     const { title, path, icon, info, children, disabled, caption } = item;
-
     const subItem = depth !== 1;
 
-    const renderContent = (
+    const content = (
       <StyledItem
         ref={ref}
         open={open}
@@ -56,25 +55,16 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
       </StyledItem>
     );
 
-    const renderItem = () => {
-      // ExternalLink
-      if (isExternalLink)
-        return (
-          <Link href={path} target="_blank" rel="noopener" underline="none">
-            {renderContent}
-          </Link>
-        );
-
-      // Default
-      return (
-        <Link component={RouterLink} to={path} underline="none">
-          {renderContent}
-        </Link>
-      );
-    };
-
-    return renderItem();
+    return isExternalLink ? (
+      <Link href={path} target="_blank" rel="noopener" underline="none">
+        {content}
+      </Link>
+    ) : (
+      <Link component={RouterLink} to={path} underline="none">
+        {content}
+      </Link>
+    );
   }
 );
 
-export default NavItem;
+export default memo(NavItem);

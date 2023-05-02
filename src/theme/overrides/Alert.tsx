@@ -8,8 +8,6 @@ import { ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from './CustomIcons';
 const COLORS = ['info', 'success', 'warning', 'error'] as const;
 
 export default function Alert(theme: Theme) {
-  const isLight = theme.palette.mode === 'light';
-
   const rootStyle = (ownerState: AlertProps) => {
     const standardVariant = ownerState.variant === 'standard';
 
@@ -21,10 +19,10 @@ export default function Alert(theme: Theme) {
       ...(ownerState.severity === color && {
         // STANDARD
         ...(standardVariant && {
-          color: theme.palette[color][isLight ? 'darker' : 'lighter'],
-          backgroundColor: theme.palette[color][isLight ? 'lighter' : 'darker'],
+          color: theme.palette[color].lighter,
+          backgroundColor: theme.palette[color].darker,
           '& .MuiAlert-icon': {
-            color: theme.palette[color][isLight ? 'main' : 'light'],
+            color: theme.palette[color].light,
           },
         }),
         // FILLED
@@ -34,7 +32,7 @@ export default function Alert(theme: Theme) {
         }),
         // OUTLINED
         ...(outlinedVariant && {
-          color: theme.palette[color][isLight ? 'dark' : 'light'],
+          color: theme.palette[color].light,
           border: `solid 1px ${theme.palette[color].main}`,
           '& .MuiAlert-icon': {
             color: theme.palette[color].main,

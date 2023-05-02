@@ -14,19 +14,14 @@ type Props = {
 
 export default function ThemeContrast({ children }: Props) {
   const outerTheme = useTheme();
-
-  const { themeContrast, themeMode } = useSettingsContext();
-
-  const isLight = themeMode === 'light';
-
+  const { themeContrast } = useSettingsContext();
   const isContrastBold = themeContrast === 'bold';
-
   const themeOptions = useMemo(
     () => ({
       palette: {
         background: {
           ...(isContrastBold && {
-            default: isLight ? outerTheme.palette.grey[100] : outerTheme.palette.grey[900],
+            default: outerTheme.palette.grey[900],
           }),
         },
       },
@@ -44,7 +39,7 @@ export default function ThemeContrast({ children }: Props) {
     }),
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isLight, themeContrast]
+    [themeContrast]
   );
 
   const theme = createTheme(merge(outerTheme, themeOptions));

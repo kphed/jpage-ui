@@ -1,27 +1,31 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { SnackbarProvider as NotistackProvider, SnackbarKey } from 'notistack';
-// @mui
 import { alpha } from '@mui/material/styles';
-import { Box, Collapse, IconButton } from '@mui/material';
-//
-import { useSettingsContext } from '../settings';
+import { Box, IconButton } from '@mui/material';
 import Iconify from '../../pages/Iconify';
-//
 import StyledNotistack from './styles';
 
-// ----------------------------------------------------------------------
+const SnackbarIcon = memo(({ icon, color }: any) => (
+  <Box
+    component="span"
+    sx={{
+      mr: 1.5,
+      width: 40,
+      height: 40,
+      display: 'flex',
+      borderRadius: 1.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: `${color}.main`,
+      bgcolor: (theme: any) => alpha(theme.palette[color].main, 0.16),
+    }}
+  >
+    <Iconify icon={icon} width={24} />
+  </Box>
+));
 
-type Props = {
-  children: React.ReactNode;
-};
-
-export default function SnackbarProvider({ children }: any) {
-  const { themeDirection } = useSettingsContext();
-
-  const isRTL = themeDirection === 'rtl';
-
+const SnackbarProvider = ({ children }: any) => {
   const notistackRef = useRef<any>(null);
-
   const onClose = (key: SnackbarKey) => () => {
     notistackRef.current.closeSnackbar(key);
   };
@@ -36,8 +40,7 @@ export default function SnackbarProvider({ children }: any) {
         maxSnack={5}
         preventDuplicate
         autoHideDuration={3000}
-        TransitionComponent={isRTL ? Collapse : undefined}
-        variant="success" // Set default variant
+        variant="success"
         anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
         iconVariant={{
           info: <SnackbarIcon icon="eva:info-fill" color="info" />,
@@ -56,32 +59,6 @@ export default function SnackbarProvider({ children }: any) {
       </NotistackProvider>
     </>
   );
-}
-
-// ----------------------------------------------------------------------
-
-type SnackbarIconProps = {
-  icon: any;
-  color: 'info' | 'success' | 'warning' | 'error';
 };
 
-function SnackbarIcon({ icon, color }: SnackbarIconProps) {
-  return (
-    <Box
-      component="span"
-      sx={{
-        mr: 1.5,
-        width: 40,
-        height: 40,
-        display: 'flex',
-        borderRadius: 1.5,
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: `${color}.main`,
-        bgcolor: (theme) => alpha(theme.palette[color].main, 0.16),
-      }}
-    >
-      <Iconify icon={icon} width={24} />
-    </Box>
-  );
-}
+export default memo(SnackbarProvider);
