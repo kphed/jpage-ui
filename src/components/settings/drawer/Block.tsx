@@ -1,7 +1,7 @@
 // @mui
 import { Stack, Tooltip, Typography, StackProps } from '@mui/material';
 //
-import Iconify from '../../iconify';
+import Iconify from '../../../pages/Iconify';
 
 // ----------------------------------------------------------------------
 

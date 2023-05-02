@@ -5,7 +5,7 @@ import { alpha } from '@mui/material/styles';
 import { Box, Collapse, IconButton } from '@mui/material';
 //
 import { useSettingsContext } from '../settings';
-import Iconify, { IconifyProps } from '../iconify';
+import Iconify from '../../pages/Iconify';
 //
 import StyledNotistack from './styles';
 
@@ -15,7 +15,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function SnackbarProvider({ children }: Props) {
+export default function SnackbarProvider({ children }: any) {
   const { themeDirection } = useSettingsContext();
 
   const isRTL = themeDirection === 'rtl';
@@ -61,7 +61,7 @@ export default function SnackbarProvider({ children }: Props) {
 // ----------------------------------------------------------------------
 
 type SnackbarIconProps = {
-  icon: IconifyProps;
+  icon: any;
   color: 'info' | 'success' | 'warning' | 'error';
 };
 

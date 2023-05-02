@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useContractRead } from 'wagmi';
 import { Stack, Button, Typography, Dialog, TextField, InputAdornment } from '@mui/material';
 import { BigNumber } from 'bignumber.js';
-import Image from '../../components/image';
+import Image from '../Image';
 import ApproveButton from './ApproveButton';
 import ListButtons from './ListButtons';
 

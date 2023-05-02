@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Tooltip, ListItemText, Link } from '@mui/material';
-import Iconify from '../../iconify';
+import Iconify from '../../../pages/Iconify';
 import { NavItemProps } from '../types';
 import { StyledItem, StyledIcon } from './styles';
 

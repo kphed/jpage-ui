@@ -1,5 +1,5 @@
 import { Stack } from '@mui/material';
-import Image from '../../components/image';
+import Image from '../Image';
 
 const MarketplaceIcons = ({ jpage, opensea, id, collectionAddress }: any) => (
   <Stack
