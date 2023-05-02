@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
 import CollectionSearch from './CollectionSearch';
-import Items from './Items';
+import CollectionItems from './CollectionItems';
 import collections from '../constants/collections';
 
 const Collections = () => {
@@ -18,7 +18,7 @@ const Collections = () => {
       >
         <CollectionSearch />
       </Stack>
-      <Items collectionAddress={collectionAddress || collections[0].address} />
+      <CollectionItems collectionAddress={collectionAddress || collections[0].address} />
     </Container>
   );
 };

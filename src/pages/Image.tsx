@@ -1,19 +1,52 @@
-import { forwardRef } from 'react';
+import { memo, forwardRef } from 'react';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { Box } from '@mui/material';
 
-const getRatio = (ratio = '1/1') =>
-  ({
-    '4/3': 'calc(100% / 4 * 3)',
-    '3/4': 'calc(100% / 3 * 4)',
-    '6/4': 'calc(100% / 6 * 4)',
-    '4/6': 'calc(100% / 4 * 6)',
-    '16/9': 'calc(100% / 16 * 9)',
-    '9/16': 'calc(100% / 9 * 16)',
-    '21/9': 'calc(100% / 21 * 9)',
-    '9/21': 'calc(100% / 9 * 21)',
-    '1/1': '100%',
-  }[ratio]);
+// const getRatio = (ratio = '1/1') =>
+//   ({
+//     '4/3': 'calc(100% / 4 * 3)',
+//     '3/4': 'calc(100% / 3 * 4)',
+//     '6/4': 'calc(100% / 6 * 4)',
+//     '4/6': 'calc(100% / 4 * 6)',
+//     '16/9': 'calc(100% / 16 * 9)',
+//     '9/16': 'calc(100% / 9 * 16)',
+//     '21/9': 'calc(100% / 21 * 9)',
+//     '9/21': 'calc(100% / 9 * 21)',
+//     '1/1': '100%',
+//   }[ratio]);
+
+const styles = {
+  content: { width: 1, height: 1, objectFit: 'cover' },
+  ratioBox: {
+    width: 1,
+    lineHeight: 1,
+    display: 'block',
+    overflow: 'hidden',
+    position: 'relative',
+    '& .wrapper': {
+      top: 0,
+      left: 0,
+      width: 1,
+      height: 1,
+      position: 'absolute',
+      backgroundSize: 'cover !important',
+    },
+    // Currently, all usage of the ratio prop is with a 1/1 ratio.
+    // In the future, if this changes, update to call getRatio
+    pt: '100%',
+  },
+  box: {
+    lineHeight: 1,
+    display: 'block',
+    overflow: 'hidden',
+    position: 'relative',
+    '& .wrapper': {
+      width: 1,
+      height: 1,
+      backgroundSize: 'cover !important',
+    },
+  },
+};
 
 const Image = forwardRef<HTMLSpanElement, any>(
   ({ ratio, disabledEffect = false, effect = 'blur', sx, ...other }, ref) => {
@@ -23,7 +56,7 @@ const Image = forwardRef<HTMLSpanElement, any>(
         wrapperClassName="wrapper"
         effect={disabledEffect ? undefined : effect}
         placeholderSrc={disabledEffect ? '/assets/transparent.png' : '/assets/placeholder.svg'}
-        sx={{ width: 1, height: 1, objectFit: 'cover' }}
+        sx={styles.content}
         {...other}
       />
     );
@@ -34,20 +67,7 @@ const Image = forwardRef<HTMLSpanElement, any>(
           ref={ref}
           component="span"
           sx={{
-            width: 1,
-            lineHeight: 1,
-            display: 'block',
-            overflow: 'hidden',
-            position: 'relative',
-            pt: getRatio(ratio),
-            '& .wrapper': {
-              top: 0,
-              left: 0,
-              width: 1,
-              height: 1,
-              position: 'absolute',
-              backgroundSize: 'cover !important',
-            },
+            ...styles.ratioBox,
             ...sx,
           }}
         >
@@ -61,15 +81,7 @@ const Image = forwardRef<HTMLSpanElement, any>(
         ref={ref}
         component="span"
         sx={{
-          lineHeight: 1,
-          display: 'block',
-          overflow: 'hidden',
-          position: 'relative',
-          '& .wrapper': {
-            width: 1,
-            height: 1,
-            backgroundSize: 'cover !important',
-          },
+          ...styles.box,
           ...sx,
         }}
       >
@@ -79,4 +91,4 @@ const Image = forwardRef<HTMLSpanElement, any>(
   }
 );
 
-export default Image;
+export default memo(Image);

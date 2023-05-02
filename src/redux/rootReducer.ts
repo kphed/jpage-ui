@@ -4,6 +4,7 @@ import storage from 'redux-persist/lib/storage';
 import productReducer from './slices/product';
 import snackbarReducer from './slices/snackbar';
 import collectionSearchReducer from './slices/collectionSearch';
+import collectionReducer from './slices/collection';
 
 export const rootPersistConfig = {
   key: 'root',
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
   product: persistReducer(productPersistConfig, productReducer),
   snackbar: snackbarReducer,
   collectionSearch: collectionSearchReducer,
+  collection: collectionReducer,
 });
 
 export default rootReducer;

@@ -75,7 +75,13 @@ const styles = {
   },
 };
 
-const ItemGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children }: any) => (
+const CollectionItemsGrid = ({
+  areItemsLoaded,
+  items,
+  itemCount,
+  loadMoreItems,
+  children,
+}: any) => (
   <div style={styles.gridContainer}>
     <AutoSizer>
       {({ height, width }: any) => {
@@ -122,4 +128,4 @@ const ItemGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children }:
   </div>
 );
 
-export default ItemGrid;
+export default CollectionItemsGrid;

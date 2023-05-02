@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { memo, forwardRef } from 'react';
 import { Icon } from '@iconify/react';
 import { Box } from '@mui/material';
 
@@ -6,4 +6,4 @@ const Iconify = forwardRef<SVGElement, any>(({ icon, width = 20, sx, ...other },
   <Box ref={ref} component={Icon} icon={icon} sx={{ width, height: width, ...sx }} {...other} />
 ));
 
-export default Iconify;
+export default memo(Iconify);
