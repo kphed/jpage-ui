@@ -1,8 +1,8 @@
-import { useState, memo, useEffect } from 'react';
+import { memo } from 'react';
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
-import { useNavigate, useLocation } from 'react-router-dom';
-// @mui
+import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
 import { alpha, styled } from '@mui/material/styles';
 import {
   Box,
@@ -13,17 +13,15 @@ import {
   Autocomplete,
   InputAdornment,
   ClickAwayListener,
+  Stack,
 } from '@mui/material';
-// utils
+import { setOpen, setClose, setQuery, setResults } from '../../redux/slices/collectionSearch';
 import { bgBlur } from '../../utils/cssStyles';
-import flattenArray from '../../utils/flattenArray';
-// components
 import Iconify from '../../pages/Iconify';
-import { NavListProps } from '../../components/nav-section';
 import { IconButtonAnimate } from '../../components/animate';
 import SearchNotFound from '../../components/search-not-found';
-//
-import NavConfig from '../nav/config-navigation';
+import collections from '../../constants/collections';
+import Image from '../../pages/Image';
 
 const APPBAR_MOBILE = 64;
 const APPBAR_DESKTOP = 92;
@@ -72,7 +70,6 @@ const StyledPopper = styled((props: PopperProps) => <Popper {...props} />)(({ th
       padding: theme.spacing(0.5, 2),
       margin: 0,
       display: 'block',
-      border: `dashed 1px transparent`,
       borderBottomColor: theme.palette.divider,
       '&:last-of-type': {
         borderBottomColor: 'transparent',
@@ -85,64 +82,38 @@ const StyledPopper = styled((props: PopperProps) => <Popper {...props} />)(({ th
   },
 }));
 
-// ----------------------------------------------------------------------
-
-interface Option extends NavListProps {
-  subheader: string;
-}
-
-function Searchbar() {
+const Searchbar = () => {
   const navigate = useNavigate();
+  const { open, query, results } = useSelector(({ collectionSearch }: any) => collectionSearch);
+  const dispatch = useDispatch();
 
-  const { pathname } = useLocation();
+  const handleChangeSearch = (value: string) => {
+    dispatch(setQuery(value));
 
-  const [open, setOpen] = useState(false);
+    if (value) {
+      const _results: any = collections.filter(({ name }) => {
+        const _name = name.toLowerCase();
+        const _value = value.toLowerCase();
 
-  const [searchQuery, setSearchQuery] = useState('');
+        return _name.match(_value);
+      });
 
-  const reduceItems = NavConfig.map((list) =>
-    handleLoop(list.items, (list as any).subheader)
-  ).flat();
-
-  const allItems = flattenArray(reduceItems).map((option) => {
-    const group = splitPath(reduceItems, option.path);
-
-    return {
-      group: group && group.length > 1 ? group[0] : (option as Option).subheader,
-      title: option.title,
-      path: option.path,
-      indexKey: 'minimal',
-    };
-  });
-
-  useEffect(() => {
-    if (open) {
-      handleClose();
+      dispatch(setResults(_results));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  };
+
+  const handleGotoProduct = (address: string) => {
+    dispatch(setClose());
+
+    navigate(`/collections/${address}`);
+  };
 
   const handleOpen = () => {
-    setOpen(true);
+    dispatch(setOpen());
   };
 
   const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleClick = (path: string) => {
-    if (path.includes('http')) {
-      window.open(path);
-    } else {
-      navigate(path);
-    }
-    handleClose();
-  };
-
-  const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      handleClick(searchQuery);
-    }
+    dispatch(setClose());
   };
 
   return (
@@ -154,128 +125,94 @@ function Searchbar() {
           </IconButtonAnimate>
         )}
 
-        <Slide direction="down" in={open} mountOnEnter unmountOnExit>
-          <StyledSearchbar>
-            <Autocomplete
-              sx={{ width: 1, height: 1 }}
-              autoHighlight
-              disablePortal
-              disableClearable
-              popupIcon={null}
-              PopperComponent={StyledPopper}
-              onInputChange={(event, value) => setSearchQuery(value)}
-              noOptionsText={<SearchNotFound query={searchQuery} sx={{ py: 10 }} />}
-              options={allItems.sort((a, b) => -b.group.localeCompare(a.group))}
-              groupBy={(option) => option.group}
-              getOptionLabel={(option) => `${option.title} ${option.path} ${option.indexKey}`}
-              renderInput={(params) => (
-                <InputBase
-                  {...params.InputProps}
-                  inputProps={params.inputProps}
-                  fullWidth
-                  autoFocus
-                  placeholder="Search..."
-                  onKeyUp={handleKeyUp}
-                  startAdornment={
-                    <InputAdornment position="start">
-                      <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                    </InputAdornment>
+        {open && (
+          <Slide direction="down" in={open} mountOnEnter unmountOnExit>
+            <StyledSearchbar>
+              <Autocomplete
+                sx={{ width: 1, height: 1 }}
+                autoHighlight
+                disablePortal
+                disableClearable
+                popupIcon={null}
+                PopperComponent={StyledPopper}
+                options={results}
+                onInputChange={(_, value) => handleChangeSearch(value)}
+                getOptionLabel={(product: any) => product.name}
+                noOptionsText={<SearchNotFound query={query} />}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                onChange={(_, value) => {
+                  if (!value) {
+                    return null;
                   }
-                  sx={{ height: 1, typography: 'h6' }}
-                />
-              )}
-              renderOption={(props, option, { inputValue }) => {
-                const { title, path } = option;
 
-                const partsTitle = parse(title, match(title, inputValue));
+                  return handleGotoProduct(value.address);
+                }}
+                renderInput={(params) => (
+                  <InputBase
+                    {...params.InputProps}
+                    inputProps={params.inputProps}
+                    fullWidth
+                    autoFocus
+                    placeholder="Search for a collection"
+                    startAdornment={
+                      <InputAdornment position="start">
+                        <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                      </InputAdornment>
+                    }
+                    sx={{ height: 1, typography: 'h6' }}
+                  />
+                )}
+                renderOption={(props, product, { inputValue }) => {
+                  const { name, cover } = product;
+                  const matches = match(name, inputValue);
+                  const parts = parse(name, matches);
 
-                const partsPath = parse(path, match(path, inputValue));
-
-                return (
-                  <Box component="li" {...props} onClick={() => handleClick(path)}>
-                    <div>
-                      {partsTitle.map((part, index) => (
-                        <Box
-                          key={index}
-                          component="span"
-                          sx={{
-                            typography: 'subtitle2',
-                            textTransform: 'capitalize',
-                            color: part.highlight ? 'primary.main' : 'text.primary',
-                          }}
-                        >
-                          {part.text}
-                        </Box>
-                      ))}
-                    </div>
-
-                    <div>
-                      {partsPath.map((part, index) => (
-                        <Box
-                          key={index}
-                          component="span"
-                          sx={{
-                            typography: 'caption',
-                            color: part.highlight ? 'primary.main' : 'text.secondary',
-                          }}
-                        >
-                          {part.text}
-                        </Box>
-                      ))}
-                    </div>
-                  </Box>
-                );
-              }}
-            />
-          </StyledSearchbar>
-        </Slide>
+                  return (
+                    <Box
+                      component="li"
+                      {...props}
+                      onClick={() => handleGotoProduct(product.address)}
+                    >
+                      <Stack
+                        direction="row"
+                        spacing={2}
+                        sx={{ paddingTop: '16px', paddingBottom: '16px' }}
+                      >
+                        <div>
+                          <Image
+                            alt={cover}
+                            src={cover}
+                            sx={{ width: 48, height: 48, borderRadius: 1, flexShrink: 0, mr: 1.5 }}
+                          />
+                        </div>
+                        <div>
+                          {parts.map((part, index) => {
+                            return (
+                              <Box
+                                key={index}
+                                component="span"
+                                sx={{
+                                  fontSize: '32px',
+                                  textTransform: 'capitalize',
+                                  color: part.highlight ? 'primary.main' : 'text.primary',
+                                }}
+                              >
+                                {part.text}
+                              </Box>
+                            );
+                          })}
+                        </div>
+                      </Stack>
+                    </Box>
+                  );
+                }}
+              />
+            </StyledSearchbar>
+          </Slide>
+        )}
       </div>
     </ClickAwayListener>
   );
-}
-
-export default memo(Searchbar);
-
-// ----------------------------------------------------------------------
-
-type ItemProps = {
-  path: string[];
-  currItem: NavListProps;
 };
 
-function splitPath(array: NavListProps[], key: string) {
-  let stack = array.map((item) => ({
-    path: [item.title],
-    currItem: item,
-  }));
-
-  while (stack.length) {
-    const { path, currItem } = stack.pop() as ItemProps;
-
-    if (currItem.path === key) {
-      return path;
-    }
-
-    if (currItem.children?.length) {
-      stack = stack.concat(
-        currItem.children.map((item: NavListProps) => ({
-          path: path.concat(item.title),
-          currItem: item,
-        }))
-      );
-    }
-  }
-  return null;
-}
-
-// ----------------------------------------------------------------------
-
-function handleLoop(array: any, subheader?: string) {
-  return array?.map((list: any) => ({
-    subheader,
-    ...list,
-    ...(list.children && {
-      children: handleLoop(list.children, subheader),
-    }),
-  }));
-}
+export default memo(Searchbar);

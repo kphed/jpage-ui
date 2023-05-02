@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import useResponsive from '../hooks/useResponsive';
 import Main from './Main';
@@ -30,4 +30,4 @@ const DashboardLayout = () => {
   );
 };
 
-export default DashboardLayout;
+export default memo(DashboardLayout);

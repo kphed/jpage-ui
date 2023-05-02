@@ -51,14 +51,15 @@ const CollectionItem = () => {
           const { owners } = await response.json();
           const { ownerOf, metadata, name: _collectionName } = owners[0];
           const parsedMetadata = metadata ? JSON.parse(metadata) : {};
-          const parsedCollectionName = _collectionName
-            ? _collectionName.match(/[A-Z][a-z]+/g).join(' ')
+          const collectionNameMatcher = _collectionName
+            ? _collectionName.match(/[A-Z][a-z]+/g)
             : '';
+          const parsedCollectionName = collectionNameMatcher ? collectionNameMatcher.join(' ') : '';
 
           if (parsedMetadata.image && parsedMetadata.image.match('ipfs://')) {
-            parsedMetadata.image = `https://maroon-elderly-locust-471.mypinata.cloud/ipfs/${
+            parsedMetadata.image = `${process.env.REACT_APP_IPFS_GATEWAY}/${
               parsedMetadata.image.split('ipfs://')[1]
-            }?pinataGatewayToken=Wf3p-wmhYTNNpZHvK5D0hZ7jH3KmvPq9JX4BRICTSVLRL425XPL5r42mIcARVgvH`;
+            }?pinataGatewayToken=${process.env.REACT_APP_IPFS_GATEWAY_TOKEN}`;
           }
 
           dispatch(

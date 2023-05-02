@@ -1,6 +1,6 @@
 import { memo, useState, useEffect, useCallback } from 'react';
 import { useTheme } from '@mui/material/styles';
-import { Stack, AppBar, Toolbar, IconButton } from '@mui/material';
+import { Stack, AppBar, Toolbar, IconButton, Box } from '@mui/material';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 import { useSelector } from 'react-redux';
 import { bgBlur } from '../../utils/cssStyles';
@@ -11,6 +11,7 @@ import Iconify from '../../pages/Iconify';
 import { NavSectionHorizontal } from '../../components/nav-section';
 import navConfig from '../nav/config-navigation';
 import { useSnackbar } from '../../components/snackbar';
+import Searchbar from './Searchbar';
 
 const styles = {
   logo: { mr: 5 },
@@ -36,6 +37,10 @@ const HeaderContent = memo(({ isDesktop, onOpenNav }: any) => (
         <Iconify icon="eva:menu-2-fill" />
       </IconButton>
     )}
+
+    <Box sx={{ ml: 2 }}>
+      <Searchbar />
+    </Box>
 
     <Stack
       flexGrow={1}
