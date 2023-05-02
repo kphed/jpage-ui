@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Card, Stack, Fab, Typography } from '@mui/material';
 import Image from '../Image';
@@ -58,4 +59,4 @@ const CollectionItem = ({ id, name, image, collectionAddress }: any) => (
   </RouterLink>
 );
 
-export default CollectionItem;
+export default memo(CollectionItem);

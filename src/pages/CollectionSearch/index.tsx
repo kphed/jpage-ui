@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import parse from 'autosuggest-highlight/parse';
 import match from 'autosuggest-highlight/match';
 import { useNavigate } from 'react-router-dom';
@@ -113,4 +114,4 @@ const CollectionSearch = () => {
   );
 };
 
-export default CollectionSearch;
+export default memo(CollectionSearch);

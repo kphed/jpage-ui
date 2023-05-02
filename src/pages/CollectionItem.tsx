@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Grid, Container, Box } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
@@ -25,7 +25,9 @@ const CollectionItem = () => {
       (async () => {
         try {
           const response = await fetch(
-            `${process.env.REACT_APP_BACKEND_API || 'http://localhost:3001'}/token/owner/1/${collectionAddress}/${tokenId}`
+            `${
+              process.env.REACT_APP_BACKEND_API || 'http://localhost:3001'
+            }/token/owner/1/${collectionAddress}/${tokenId}`
           );
           const { owners } = await response.json();
           const { ownerOf, metadata, name: collectionName } = owners[0];
@@ -80,4 +82,4 @@ const CollectionItem = () => {
   );
 };
 
-export default CollectionItem;
+export default memo(CollectionItem);

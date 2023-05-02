@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Grid, Skeleton } from '@mui/material';
 
 const PlaceholderItemDetails = ({ ...other }: any) => (
@@ -16,4 +17,4 @@ const PlaceholderItemDetails = ({ ...other }: any) => (
   </Grid>
 );
 
-export default PlaceholderItemDetails;
+export default memo(PlaceholderItemDetails);

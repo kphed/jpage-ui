@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Container, Stack } from '@mui/material';
 import CollectionSearch from './CollectionSearch';
@@ -23,4 +24,4 @@ const Collections = () => {
   );
 };
 
-export default Collections;
+export default memo(Collections);

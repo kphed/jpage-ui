@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react';
+import { memo, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { setCollection, clearCollection } from '../../redux/slices/collection';
 import CollectionItemsGrid from './CollectionItemsGrid';
@@ -105,4 +105,4 @@ const CollectionItems = ({ collectionAddress }: any) => {
   );
 };
 
-export default CollectionItems;
+export default memo(CollectionItems);

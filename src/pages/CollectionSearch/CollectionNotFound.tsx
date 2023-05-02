@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Typography, Paper } from '@mui/material';
 
 const CollectionNotFound = ({ query, sx, ...other }: any) => {
@@ -26,4 +27,4 @@ const CollectionNotFound = ({ query, sx, ...other }: any) => {
   );
 };
 
-export default CollectionNotFound;
+export default memo(CollectionNotFound);

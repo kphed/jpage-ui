@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import InfiniteLoader from 'react-window-infinite-loader';
 import AutoSizer from 'react-virtualized-auto-sizer';
 import { FixedSizeGrid as Grid } from 'react-window';
@@ -128,4 +129,4 @@ const CollectionItemsGrid = ({
   </div>
 );
 
-export default CollectionItemsGrid;
+export default memo(CollectionItemsGrid);
