@@ -1,19 +1,26 @@
-import { useState, useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
 import { Stack, Typography } from '@mui/material';
 import { BigNumber } from 'bignumber.js';
+import { setItemPrice } from '../../redux/slices/collectionItem';
 import MarketplaceIcons from './MarketplaceIcons';
 
-const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owner }: any) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [price, setPrice] = useState(new BigNumber(0));
+const CollectionItemDetailsHeader = ({
+  id,
+  collectionName,
+  collectionAddress,
+  name,
+  userIsOwner,
+  owner,
+}: any) => {
+  const { price } = useSelector(({ collectionItem }: any) => collectionItem);
+  const dispatch = useDispatch();
   const truncatedAddress = `${owner.slice(0, 6)}...${owner.slice(owner.length - 6)}`;
-  const formattedPrice = price.isZero() ? '0.00' : price.dividedBy(1e18).toFixed(2);
+  const formattedPrice = !price ? '0.00' : new BigNumber(price).dividedBy(1e18).toFixed(2);
 
   useEffect(() => {
-    if (!isLoading && price.isZero()) {
-      setIsLoading(true);
-
+    if (!price) {
       (async () => {
         const response = await fetch(
           `${
@@ -21,12 +28,13 @@ const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owne
           }/listings/1/${collectionAddress}/${id}`
         );
         const { orders } = await response.json();
+        const [latestOrder] = orders || [];
+        const latestPrice = new BigNumber(latestOrder ? latestOrder.current_price : 0).toFixed(0);
 
-        setPrice(new BigNumber(orders[0].current_price));
-        setIsLoading(false);
+        dispatch(setItemPrice(latestPrice));
       })();
     }
-  }, [isLoading, price, setIsLoading, setPrice, collectionAddress, id]);
+  }, [price, collectionAddress, dispatch, id]);
 
   return (
     <Stack spacing={2}>
@@ -43,7 +51,7 @@ const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owne
       </Stack>
       <MarketplaceIcons
         jpage={false}
-        opensea={!price.isZero()}
+        opensea={!!price}
         id={id}
         collectionAddress={collectionAddress}
       />
@@ -54,4 +62,4 @@ const Header = ({ id, collectionName, collectionAddress, name, userIsOwner, owne
   );
 };
 
-export default Header;
+export default memo(CollectionItemDetailsHeader);

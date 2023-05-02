@@ -1,5 +1,6 @@
 import { memo, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { setInfo, setError, clearSnackbar } from '../../redux/slices/snackbar';
 import { setCollection, clearCollection } from '../../redux/slices/collection';
 import CollectionItemsGrid from './CollectionItemsGrid';
 import CollectionItem from './CollectionItem';
@@ -15,6 +16,8 @@ const CollectionItems = ({ collectionAddress }: any) => {
     [items]
   );
   const loadMoreItems: any = useCallback(async () => {
+    dispatch(setInfo('Loading'));
+
     try {
       const response = await fetch(
         `${process.env.REACT_APP_BACKEND_API}/tokens/1/${collectionAddress}${
@@ -52,8 +55,12 @@ const CollectionItems = ({ collectionAddress }: any) => {
           items: [...items, ...data],
         })
       );
+
+      setTimeout(() => dispatch(clearSnackbar()), 1000);
     } catch (err) {
-      console.error(err);
+      dispatch(setError(err.message));
+
+      throw err;
     }
   }, [cursor, collectionAddress, dispatch, items]);
 

@@ -1,7 +1,8 @@
+import { memo } from 'react';
 import { Stack, Typography } from '@mui/material';
 import Label from '../../components/label';
 
-const Attributes = ({ attributes }: any) => (
+const CollectionItemDetailsAttributes = ({ attributes }: any) => (
   <>
     <Typography variant="overline" sx={{ color: 'text.secondary' }}>
       ATTRIBUTES
@@ -17,7 +18,7 @@ const Attributes = ({ attributes }: any) => (
         <Typography variant="subtitle2">{trait_type}</Typography>
         <div>
           <Label variant="soft" color="primary" sx={{ textTransform: 'uppercase', mr: 'auto' }}>
-            {value}
+            {value || 'None'}
           </Label>
         </div>
       </Stack>
@@ -25,4 +26,4 @@ const Attributes = ({ attributes }: any) => (
   </>
 );
 
-export default Attributes;
+export default memo(CollectionItemDetailsAttributes);

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Grid, Skeleton } from '@mui/material';
 
-const PlaceholderItemDetails = ({ ...other }: any) => (
+const PlaceholderCollectionItemDetails = ({ ...other }: any) => (
   <Grid container spacing={3} {...other}>
     <Grid item xs={12} md={6} lg={7}>
       <Skeleton variant="rectangular" width="100%" sx={{ paddingTop: '100%', borderRadius: 2 }} />
@@ -17,4 +17,4 @@ const PlaceholderItemDetails = ({ ...other }: any) => (
   </Grid>
 );
 
-export default memo(PlaceholderItemDetails);
+export default memo(PlaceholderCollectionItemDetails);

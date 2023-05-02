@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { useAccount } from 'wagmi';
 import { Stack, Divider, Typography, Button } from '@mui/material';
-import Header from './Header';
-import Attributes from './Attributes';
+import CollectionItemDetailsHeader from './CollectionItemDetailsHeader';
+import CollectionItemDetailsAttributes from './CollectionItemDetailsAttributes';
 
-const ItemDetails = ({
+const CollectionItemDetails = ({
   id,
   collectionAddress,
   owner,
@@ -24,7 +25,7 @@ const ItemDetails = ({
         }),
       }}
     >
-      <Header
+      <CollectionItemDetailsHeader
         id={id}
         collectionName={collectionName}
         collectionAddress={collectionAddress}
@@ -45,11 +46,11 @@ const ItemDetails = ({
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION
       </Typography>
-      <Typography paragraph>{description}</Typography>
+      <Typography paragraph>{description || 'N/A'}</Typography>
       <Divider sx={{ borderStyle: 'dashed' }} />
-      <Attributes attributes={attributes} />
+      <CollectionItemDetailsAttributes attributes={attributes} />
     </Stack>
   );
 };
 
-export default ItemDetails;
+export default memo(CollectionItemDetails);
