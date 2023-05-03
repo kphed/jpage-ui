@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useContractRead } from 'wagmi';
 import { Stack, Button, Typography, Dialog, TextField, InputAdornment } from '@mui/material';
 import { BigNumber } from 'bignumber.js';
-import Image from '../Image';
-import ApproveButton from './ApproveButton';
-import ListButtons from './ListButtons';
+import Image from '../../Image';
+import ApproveButton from '../buttons/ApproveButton';
+import ListButtons from '../buttons/ListButtons';
 
 const MOONBOOK: any = '0xb04cb6c52e73cf3e2753776030ce85a36549c9c2';
 

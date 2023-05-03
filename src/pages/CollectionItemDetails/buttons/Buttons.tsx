@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Stack, Button } from '@mui/material';
-import ListDialog from './ListDialog';
+import ListDialog from '../dialogs/ListDialog';
 
 const Buttons = ({ id, owner, collectionAddress, userIsOwner }: any) => {
   const [open, setOpen] = useState(false);
