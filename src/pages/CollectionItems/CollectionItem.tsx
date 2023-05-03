@@ -1,8 +1,7 @@
 import { memo } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Box, Card, Stack, Fab, Typography } from '@mui/material';
+import { Box, Card, Stack, Typography } from '@mui/material';
 import Image from '../Image';
-import Iconify from '../Iconify';
 
 const styles = {
   card: {
@@ -38,14 +37,6 @@ const CollectionItem = ({ id, name, image, collectionAddress }: any) => (
   <RouterLink to={`/collections/${collectionAddress}/${id}`} style={{ textDecoration: 'none' }}>
     <Card sx={styles.card}>
       <Box sx={styles.box}>
-        <Fab
-          color="warning"
-          size="medium"
-          className="add-cart-btn"
-          sx={styles.fab}
-        >
-          <Iconify icon="ic:round-add-shopping-cart" />
-        </Fab>
         <Box sx={styles.imageBox}>
           <Image alt={name} src={image} ratio="1/1" sx={styles.image} />
         </Box>
