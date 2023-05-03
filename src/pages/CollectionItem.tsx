@@ -1,7 +1,7 @@
 import { memo, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { Grid, Container, Box } from '@mui/material';
+import { Grid, Container } from '@mui/material';
 import { setItem, clearItem } from '../redux/slices/collectionItem';
 import { setInfo, clearSnackbar, setError } from '../redux/slices/snackbar';
 import PlaceholderCollectionItemDetails from './CollectionItemDetails/PlaceholderCollectionItemDetails';
@@ -87,15 +87,7 @@ const CollectionItem = () => {
       {image ? (
         <Grid container spacing={3}>
           <Grid item xs={12} md={6} lg={7}>
-            <Box
-              sx={{
-                '& .slick-slide': {
-                  float: 'left',
-                },
-              }}
-            >
-              <Image alt="product" src={image} ratio="1/1" sx={{ cursor: 'zoom-in' }} />
-            </Box>
+            <Image alt="product" src={image} ratio="1/1" />
           </Grid>
           <Grid item xs={12} md={6} lg={5}>
             <CollectionItemDetails
