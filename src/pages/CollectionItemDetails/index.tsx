@@ -50,7 +50,11 @@ const CollectionItemDetails = ({
         userIsOwner={userIsOwner}
         owner={owner}
       />
-      <Buttons address={address} />
+      <Buttons
+        address={address}
+        collectionAddress={collectionAddress}
+        contractExists={contractExists}
+      />
       <Divider sx={{ borderStyle: 'dashed' }} />
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION
