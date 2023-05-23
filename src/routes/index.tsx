@@ -1,7 +1,7 @@
 import { Navigate, useRoutes } from 'react-router-dom';
 import DashboardLayout from '../layouts';
 import { PATH_AFTER_LOGIN } from '../config-global';
-import { Collections, CollectionItem } from './elements';
+import { Collections, CollectionItem, Mint } from './elements';
 
 export default function Router() {
   return useRoutes([
@@ -22,9 +22,7 @@ export default function Router() {
       path: '/mint',
       element: <DashboardLayout />,
       children: [
-        { path: '', element: <Collections /> },
-        { path: ':collectionAddress', element: <Collections /> },
-        { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
+        { path: '', element: <Mint /> },
       ],
     },
   ]);
