@@ -17,7 +17,7 @@ const Attributes = ({ attributes }: any) => (
       >
         <Typography variant="subtitle2">{trait_type}</Typography>
         <div>
-          <Label variant="soft" color="primary" sx={{ textTransform: 'uppercase', mr: 'auto' }}>
+          <Label variant="soft" color="warning" sx={{ textTransform: 'uppercase', mr: 'auto' }}>
             {value || 'None'}
           </Label>
         </div>

@@ -1,11 +1,43 @@
 import { memo } from 'react';
 import { useAccount } from 'wagmi';
+import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography } from '@mui/material';
-import Header from './Header';
+import Label from '../../components/label';
 import Attributes from './Attributes';
 import Buttons from './buttons';
 
-const MintDetails = ({ id, description, attributes }: any) => {
+const description1 = `Dive into 'Rumas', a technicolor universe where each vibrant figure is a conduit of celestial blessings. Scored a red one? Fortune will smile upon you. Caught a pink one? Expect romance to bloom. Assemble all 7 colors, and anticipate blessings that outshine unicorns.`;
+
+const description2 = `'Rumas' is more than a treasure trove of fortunes. It's your gateway to pioneering NFT innovation, hand-in-hand with J.Page - a royalty-free, no-fee marketplace with the lowest gas prices.`;
+
+const attributes = [
+  {
+    trait_type: 'Blessing',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Background',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Face',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Eyewear',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Headgear',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Shell',
+    value: 'Unrevealed',
+  },
+];
+
+const MintDetails = () => {
   const { address }: any = useAccount();
 
   return (
@@ -17,15 +49,35 @@ const MintDetails = ({ id, description, attributes }: any) => {
         }),
       }}
     >
-      <Header id={id} collectionName="Rumas" collectionAddress="0x" name="Ruma #0" />
+      <Stack spacing={2}>
+        <Stack>
+          <Link to="/collections/0x" style={{ textDecoration: 'none' }}>
+            <Typography variant="overline" component="div" sx={{ color: '#2065d1' }}>
+              JPAGE Rumas - Beta Exclusive
+            </Typography>
+          </Link>
+          <Typography variant="h3">Early Supporter Mint</Typography>
+          <Label
+            variant="soft"
+            color="primary"
+            sx={{ textTransform: 'uppercase', mr: 'auto', mt: 1 }}
+          >
+            1 / 10,000 Minted
+          </Label>
+        </Stack>
+        <Stack direction="row" alignItems="center" spacing={0.5}>
+          <Typography variant="h5">Price: 0.069 ETH</Typography>
+        </Stack>
+      </Stack>
       <Buttons address={address} collectionAddress="0x" />
       <Divider sx={{ borderStyle: 'dashed' }} />
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION
       </Typography>
-      <Typography paragraph>{description || 'N/A'}</Typography>
+      <Typography paragraph>{description1}</Typography>
+      <Typography paragraph>{description2}</Typography>
       <Divider sx={{ borderStyle: 'dashed' }} />
-      <Attributes attributes={[]} />
+      <Attributes attributes={attributes} />
     </Stack>
   );
 };
