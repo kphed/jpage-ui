@@ -18,5 +18,14 @@ export default function Router() {
         { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
       ],
     },
+    {
+      path: '/mint',
+      element: <DashboardLayout />,
+      children: [
+        { path: '', element: <Collections /> },
+        { path: ':collectionAddress', element: <Collections /> },
+        { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
+      ],
+    },
   ]);
 }
