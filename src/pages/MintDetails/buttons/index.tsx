@@ -7,7 +7,7 @@ import CustomConnectButton from './CustomConnectButton';
 
 const DeployButton = ({ collectionAddress }: any) => {
   const { config }: any = usePrepareContractWrite({
-    address: '0x44863f234b137a395e5c98359d16057a9a1fac55',
+    address: '0x5E5713a0d915701F464DEbb66015adD62B2e6AE9',
     abi: [
       {
         inputs: [
@@ -17,11 +17,11 @@ const DeployButton = ({ collectionAddress }: any) => {
             type: 'address',
           },
         ],
-        name: 'createMoonBook',
+        name: 'createPage',
         outputs: [
           {
-            internalType: 'contract MoonBook',
-            name: 'moonBook',
+            internalType: 'address',
+            name: 'page',
             type: 'address',
           },
         ],
@@ -29,7 +29,7 @@ const DeployButton = ({ collectionAddress }: any) => {
         type: 'function',
       },
     ],
-    functionName: 'createMoonBook',
+    functionName: 'createPage',
     args: [collectionAddress],
   });
   const { data, error, isLoading, isSuccess, isError, write } = useContractWrite(config);
@@ -39,8 +39,6 @@ const DeployButton = ({ collectionAddress }: any) => {
     if (isLoading) {
       dispatch(setInfo('User confirming request'));
     } else if (data && isSuccess) {
-      await data.wait(1);
-
       const truncatedHash = `${data.hash.slice(0, 6)}...${data.hash.slice(-4)}`;
 
       dispatch(setSuccess(`Transaction confirmed: ${truncatedHash}`));
