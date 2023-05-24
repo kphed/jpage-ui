@@ -1,8 +1,8 @@
 {
-  "name": "moonbase-ui",
+  "name": "jpage-ui",
   "author": "kphed",
   "version": "1.0.0",
-  "description": "Moonbase UI",
+  "description": "JPAGE UI",
   "private": true,
   "scripts": {
     "start": "react-scripts start",

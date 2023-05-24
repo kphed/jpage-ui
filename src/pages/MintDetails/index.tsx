@@ -110,10 +110,7 @@ const MintButton = () => {
       },
     ],
     functionName: 'mint',
-    // @ts-ignore
-    overrides: {
-      value: parseEther('0.069'),
-    },
+    value: parseEther('0.069'),
   });
   const { write }: any = useContractWrite(config);
 
@@ -151,10 +148,7 @@ const BatchMintButton = ({ quantity }: any) => {
     ],
     args: [quantity],
     functionName: 'batchMint',
-    // @ts-ignore
-    overrides: {
-      value: parseEther('0.069') * quantity,
-    },
+    value: parseEther('0.069') * BigInt(quantity)
   });
   const { write }: any = useContractWrite(config);
 
