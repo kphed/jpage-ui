@@ -1,5 +1,6 @@
-import { memo } from 'react';
-import { useAccount } from 'wagmi';
+import { memo, useEffect } from 'react';
+import { useAccount, useContractRead } from 'wagmi';
+import { BigNumber } from 'ethers';
 import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography } from '@mui/material';
 import Label from '../../components/label';
@@ -39,6 +40,32 @@ const attributes = [
 
 const MintDetails = () => {
   const { address }: any = useAccount();
+  const { data: currentIndex } = useContractRead({
+    address: '0xC0BF43A4Ca27e0976195E6661b099742f10507e5',
+    abi: [
+      {
+        inputs: [],
+        name: 'currentIndex',
+        outputs: [
+          {
+            internalType: 'uint256',
+            name: '',
+            type: 'uint256',
+          },
+        ],
+        stateMutability: 'view',
+        type: 'function',
+      },
+    ],
+    functionName: 'currentIndex',
+    cacheOnBlock: true,
+    structuralSharing: (a: any, b: any) => {
+      const aStr = a ? a.toString() : '0';
+      const bStr = b ? b.toString() : '0';
+
+      return aStr === bStr ? aStr : bStr;
+    },
+  });
 
   return (
     <Stack
@@ -62,7 +89,7 @@ const MintDetails = () => {
             color="primary"
             sx={{ textTransform: 'uppercase', mr: 'auto', mt: 1 }}
           >
-            1 / 10,000 Minted
+            {currentIndex === undefined ? '...' : currentIndex} / 10,000 Minted
           </Label>
         </Stack>
         <Stack direction="row" alignItems="center" spacing={0.5}>
