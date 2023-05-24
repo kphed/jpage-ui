@@ -1,9 +1,11 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { parseEther } from 'ethers/lib/utils.js';
+import BigNumber from 'bignumber.js';
 import { useContractRead, usePrepareContractWrite, useContractWrite } from 'wagmi';
 import { Link } from 'react-router-dom';
-import { Stack, Divider, Typography, Button } from '@mui/material';
+import { Stack, Divider, Typography, Button, IconButton } from '@mui/material';
 import Label from '../../components/label';
+import Iconify from '../Iconify';
 import Attributes from './Attributes';
 
 const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
@@ -39,6 +41,60 @@ const attributes = [
   },
 ];
 
+const Incrementer = ({
+  quantity,
+  setQuantity,
+  disabledIncrease,
+  disabledDecrease,
+  sx,
+  currentIndex,
+  ...other
+}: any) => {
+  const onIncrease = () => setQuantity(quantity + 1);
+  const onDecrease = () => setQuantity(quantity - 1);
+
+  return (
+    <Stack
+      flexShrink={0}
+      direction="row"
+      alignItems="center"
+      justifyContent="space-between"
+      sx={{
+        mb: 0.5,
+        py: 0.5,
+        px: 0.75,
+        width: 96,
+        borderRadius: 1,
+        border: (theme) => `solid 1px ${theme.palette.grey[500]}`,
+        ...sx,
+      }}
+      {...other}
+    >
+      <IconButton
+        size="small"
+        color="inherit"
+        onClick={onDecrease}
+        disabled={quantity === 1}
+        sx={{ color: 'text.secondary' }}
+      >
+        <Iconify icon="eva:minus-fill" width={16} />
+      </IconButton>
+
+      {quantity}
+
+      <IconButton
+        size="small"
+        color="inherit"
+        onClick={onIncrease}
+        disabled={parseInt(currentIndex, 10) + quantity >= 10000}
+        sx={{ color: 'text.secondary' }}
+      >
+        <Iconify icon="eva:plus-fill" width={16} />
+      </IconButton>
+    </Stack>
+  );
+};
+
 const MintButton = () => {
   const { config, error }: any = usePrepareContractWrite({
     address: rumaContractAddress,
@@ -73,7 +129,49 @@ const MintButton = () => {
   );
 };
 
+const BatchMintButton = ({ quantity }: any) => {
+  const { config, error }: any = usePrepareContractWrite({
+    address: rumaContractAddress,
+    abi: [
+      {
+        inputs: [
+          {
+            internalType: 'uint256',
+            name: 'quantity',
+            type: 'uint256',
+          },
+        ],
+        name: 'batchMint',
+        outputs: [],
+        stateMutability: 'payable',
+        type: 'function',
+      },
+    ],
+    args: [quantity],
+    functionName: 'batchMint',
+    // @ts-ignore
+    overrides: {
+      value: parseEther('0.069').mul(quantity),
+    },
+  });
+  const { write }: any = useContractWrite(config);
+
+  return (
+    <Button
+      fullWidth
+      size="large"
+      type="submit"
+      variant="contained"
+      disabled={error}
+      onClick={() => write?.()}
+    >
+      Mint
+    </Button>
+  );
+};
+
 const MintDetails = () => {
+  const [quantity, setQuantity] = useState(1);
   const { data: currentIndex } = useContractRead({
     address: rumaContractAddress,
     abi: [
@@ -100,6 +198,7 @@ const MintDetails = () => {
       return aStr === bStr ? aStr : bStr;
     },
   });
+  const price = new BigNumber('0.069').multipliedBy(quantity).toFixed(3);
 
   return (
     <Stack
@@ -126,11 +225,12 @@ const MintDetails = () => {
             {currentIndex === undefined ? '...' : currentIndex} / 10,000 Minted
           </Label>
         </Stack>
-        <Stack direction="row" alignItems="center" spacing={0.5}>
-          <Typography variant="h5">Price: 0.069 ETH</Typography>
+        <Stack direction="column" spacing={2}>
+          <Typography variant="h5">Price: {price} ETH</Typography>
+          <Incrementer quantity={quantity} setQuantity={setQuantity} currentIndex={currentIndex} />
         </Stack>
       </Stack>
-      <MintButton />
+      {quantity === 1 ? <MintButton /> : <BatchMintButton quantity={quantity} />}
       <Divider sx={{ borderStyle: 'dashed' }} />
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION
