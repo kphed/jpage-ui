@@ -1,11 +1,12 @@
-import { memo, useEffect } from 'react';
-import { useAccount, useContractRead } from 'wagmi';
-import { BigNumber } from 'ethers';
+import { memo } from 'react';
+import { parseEther } from 'ethers/lib/utils.js';
+import { useContractRead, usePrepareContractWrite, useContractWrite } from 'wagmi';
 import { Link } from 'react-router-dom';
-import { Stack, Divider, Typography } from '@mui/material';
+import { Stack, Divider, Typography, Button } from '@mui/material';
 import Label from '../../components/label';
 import Attributes from './Attributes';
-import Buttons from './buttons';
+
+const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
 
 const description1 = `Dive into 'Rumas', a technicolor universe where each vibrant figure is a conduit of celestial blessings. Scored a red one? Fortune will smile upon you. Caught a pink one? Expect romance to bloom. Assemble all 7 colors, and anticipate blessings that outshine unicorns.`;
 
@@ -38,10 +39,43 @@ const attributes = [
   },
 ];
 
+const MintButton = () => {
+  const { config, error }: any = usePrepareContractWrite({
+    address: rumaContractAddress,
+    abi: [
+      {
+        inputs: [],
+        name: 'mint',
+        outputs: [],
+        stateMutability: 'payable',
+        type: 'function',
+      },
+    ],
+    functionName: 'mint',
+    // @ts-ignore
+    overrides: {
+      value: parseEther('0.069'),
+    },
+  });
+  const { write }: any = useContractWrite(config);
+
+  return (
+    <Button
+      fullWidth
+      size="large"
+      type="submit"
+      variant="contained"
+      disabled={error}
+      onClick={() => write?.()}
+    >
+      Mint
+    </Button>
+  );
+};
+
 const MintDetails = () => {
-  const { address }: any = useAccount();
   const { data: currentIndex } = useContractRead({
-    address: '0xC0BF43A4Ca27e0976195E6661b099742f10507e5',
+    address: rumaContractAddress,
     abi: [
       {
         inputs: [],
@@ -96,7 +130,7 @@ const MintDetails = () => {
           <Typography variant="h5">Price: 0.069 ETH</Typography>
         </Stack>
       </Stack>
-      <Buttons address={address} collectionAddress="0x" />
+      <MintButton />
       <Divider sx={{ borderStyle: 'dashed' }} />
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         DESCRIPTION
