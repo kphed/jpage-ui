@@ -1,7 +1,9 @@
-import { memo } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { parseEther } from 'viem';
-import { usePrepareContractWrite, useContractWrite } from 'wagmi';
+import { usePrepareContractWrite, useContractWrite, useWaitForTransaction } from 'wagmi';
 import { Button } from '@mui/material';
+import { useDispatch } from 'react-redux';
+import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
 
 const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
 
@@ -21,12 +23,28 @@ const MintButton = () => {
     value: parseEther('0.069'),
   });
   const { data, error, status, write }: any = useContractWrite(config);
+  const { data: waitData, error: waitError }: any = useWaitForTransaction({
+    hash: data?.hash,
+  });
+  const dispatch = useDispatch();
+  const setSnackbar = useCallback(async () => {
+    if (status === 'loading') {
+      dispatch(setInfo('Awaiting user transaction signature'));
+    } else if (waitData && !waitError) {
+      dispatch(setSuccess(`Transaction confirmed: ${waitData.transactionHash}`));
+    } else if (error || waitError) {
+      const errorShortMessage = error && error.shortMessage;
+      const waitErrorShortMessage = waitError && waitError.shortMessage;
 
-  console.log('\n===\n');
-  console.log('data', data);
-  console.log('error', error);
-  console.log('status', status);
-  console.log('\n===\n');
+      dispatch(setError(errorShortMessage || waitErrorShortMessage));
+    } else if (status === 'idle') {
+      dispatch(clearSnackbar());
+    }
+  }, [dispatch, error, status, waitData, waitError]);
+
+  useEffect(() => {
+    (async () => setSnackbar())();
+  }, [setSnackbar]);
 
   return (
     <Button
