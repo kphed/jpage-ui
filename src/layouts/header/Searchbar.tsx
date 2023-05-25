@@ -109,10 +109,14 @@ const Searchbar = () => {
   };
 
   const handleOpen = () => {
+    if (open) return;
+
     dispatch(setOpen());
   };
 
   const handleClose = () => {
+    if (!open) return;
+
     dispatch(setClose());
   };
 
