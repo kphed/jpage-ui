@@ -58,6 +58,7 @@ const Header = ({ onOpenNav }: any) => {
   const theme = useTheme();
   const isDesktop = useResponsive('up', 'sm');
   const [snackbarKey, setSnackbarKey]: any = useState(null);
+  const [cachedSnackbar, setCachedSnackbar]: any = useState('');
   const { text, variant } = useSelector(({ snackbar }: any) => snackbar);
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const styleAppbar = useCallback(() => {
@@ -81,15 +82,31 @@ const Header = ({ onOpenNav }: any) => {
   }, [theme, isDesktop]);
 
   useEffect(() => {
-    if (text && !snackbarKey) {
-      setSnackbarKey(enqueueSnackbar(text, { variant, persist: true }));
-    }
+    const snackbar = JSON.stringify({ text, variant });
 
-    if (!text && snackbarKey) {
+    // If the snackbar text has been cleared, the intent is to close the snackbar
+    if (!text) {
       closeSnackbar(snackbarKey);
+      setCachedSnackbar('');
       setSnackbarKey(null);
     }
-  }, [snackbarKey, setSnackbarKey, closeSnackbar, enqueueSnackbar, text, variant]);
+
+    // If the snackbar text is present and the snackbar has changed, update the snackbar
+    if (text && snackbar !== cachedSnackbar) {
+      closeSnackbar(snackbarKey);
+      setCachedSnackbar(snackbar);
+      setSnackbarKey(enqueueSnackbar(text, { variant, persist: true }));
+    }
+  }, [
+    snackbarKey,
+    setSnackbarKey,
+    closeSnackbar,
+    enqueueSnackbar,
+    text,
+    variant,
+    cachedSnackbar,
+    setCachedSnackbar,
+  ]);
 
   return (
     <AppBar sx={styleAppbar()}>
