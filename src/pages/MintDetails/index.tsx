@@ -1,12 +1,13 @@
 import { memo, useState } from 'react';
-import { parseEther } from 'viem';
 import BigNumber from 'bignumber.js';
-import { useContractRead, usePrepareContractWrite, useContractWrite } from 'wagmi';
+import { useContractRead } from 'wagmi';
 import { Link } from 'react-router-dom';
-import { Stack, Divider, Typography, Button, IconButton } from '@mui/material';
+import { Stack, Divider, Typography } from '@mui/material';
 import Label from '../../components/label';
-import Iconify from '../Iconify';
 import Attributes from './Attributes';
+import MintButton from './MintButton';
+import BatchMintButton from './BatchMintButton';
+import QuantityIncrementer from './QuantityIncrementer';
 
 const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
 
@@ -40,131 +41,6 @@ const attributes = [
     value: 'Unrevealed',
   },
 ];
-
-const Incrementer = ({
-  quantity,
-  setQuantity,
-  disabledIncrease,
-  disabledDecrease,
-  sx,
-  currentIndex,
-  ...other
-}: any) => {
-  const onIncrease = () => setQuantity(quantity + 1);
-  const onDecrease = () => setQuantity(quantity - 1);
-  const increaseDisabled = parseInt(currentIndex, 10) + quantity >= 10000;
-  const decreaseDisabled = quantity === 1;
-
-  return (
-    <Stack
-      flexShrink={0}
-      direction="row"
-      alignItems="center"
-      justifyContent="space-between"
-      sx={{
-        mb: 0.5,
-        py: 0.5,
-        px: 0.75,
-        width: 96,
-        borderRadius: 1,
-        border: (theme) => `solid 1px ${theme.palette.grey[500]}`,
-        ...sx,
-      }}
-      {...other}
-    >
-      <IconButton
-        size="small"
-        color="inherit"
-        onClick={onDecrease}
-        disabled={decreaseDisabled}
-        sx={{ color: decreaseDisabled ? 'text.secondary' : 'white' }}
-      >
-        <Iconify icon="eva:minus-fill" width={16} />
-      </IconButton>
-
-      {quantity}
-
-      <IconButton
-        size="small"
-        color="inherit"
-        onClick={onIncrease}
-        disabled={increaseDisabled}
-        sx={{ color: increaseDisabled ? 'text.secondary' : 'white' }}
-      >
-        <Iconify icon="eva:plus-fill" width={16} />
-      </IconButton>
-    </Stack>
-  );
-};
-
-const MintButton = () => {
-  const { config, error }: any = usePrepareContractWrite({
-    address: rumaContractAddress,
-    abi: [
-      {
-        inputs: [],
-        name: 'mint',
-        outputs: [],
-        stateMutability: 'payable',
-        type: 'function',
-      },
-    ],
-    functionName: 'mint',
-    value: parseEther('0.069'),
-  });
-  const { write }: any = useContractWrite(config);
-
-  return (
-    <Button
-      fullWidth
-      size="large"
-      type="submit"
-      variant="contained"
-      disabled={error}
-      onClick={() => write?.()}
-    >
-      Mint
-    </Button>
-  );
-};
-
-const BatchMintButton = ({ quantity }: any) => {
-  const { config, error }: any = usePrepareContractWrite({
-    address: rumaContractAddress,
-    abi: [
-      {
-        inputs: [
-          {
-            internalType: 'uint256',
-            name: 'quantity',
-            type: 'uint256',
-          },
-        ],
-        name: 'batchMint',
-        outputs: [],
-        stateMutability: 'payable',
-        type: 'function',
-      },
-    ],
-    args: [quantity],
-    functionName: 'batchMint',
-    value: parseEther('0.069') * BigInt(quantity)
-  });
-  const { write }: any = useContractWrite(config);
-
-  return (
-    <Button
-      fullWidth
-      size="large"
-      type="submit"
-      variant="contained"
-      disabled={error}
-      onClick={() => write?.()}
-    >
-      Mint
-    </Button>
-  );
-};
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
@@ -223,7 +99,11 @@ const MintDetails = () => {
         </Stack>
         <Stack direction="column" spacing={2}>
           <Typography variant="h5">Price: {price} ETH</Typography>
-          <Incrementer quantity={quantity} setQuantity={setQuantity} currentIndex={currentIndex} />
+          <QuantityIncrementer
+            quantity={quantity}
+            setQuantity={setQuantity}
+            currentIndex={currentIndex}
+          />
         </Stack>
       </Stack>
       {quantity === 1 ? <MintButton /> : <BatchMintButton quantity={quantity} />}
