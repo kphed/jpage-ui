@@ -19,18 +19,14 @@ export default function Router() {
       ],
     },
     {
-      path: '/mint',
-      element: <DashboardLayout />,
-      children: [
-        { path: '', element: <Mint /> },
-      ],
-    },
-    {
       path: '/account',
       element: <DashboardLayout />,
-      children: [
-        { path: '', element: <Account /> },
-      ],
+      children: [{ path: '', element: <Account /> }],
+    },
+    {
+      path: '/mint',
+      element: <DashboardLayout />,
+      children: [{ path: '', element: <Mint /> }],
     },
   ]);
 }
