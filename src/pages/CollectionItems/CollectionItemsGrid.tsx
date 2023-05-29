@@ -87,6 +87,7 @@ const CollectionItemsGrid = ({
     <AutoSizer>
       {({ height, width }: any) => {
         const columnCount = calculateGridColumnCount(width);
+        const rowCount = Math.ceil(items.length / columnCount);
         const marshalledData = marshallGridData(items, columnCount);
 
         return (
@@ -117,7 +118,7 @@ const CollectionItemsGrid = ({
                 columnCount={columnCount}
                 columnWidth={width / columnCount}
                 rowHeight={calculateGridRowHeight(width)}
-                rowCount={items.length}
+                rowCount={rowCount}
               >
                 {children}
               </Grid>
