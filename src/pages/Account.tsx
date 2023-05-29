@@ -1,15 +1,14 @@
 import { memo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useAccount } from 'wagmi';
 import { Container } from '@mui/material';
 import AccountItems from './AccountItems';
-import collections from '../constants/collections';
 
 const Account = () => {
-  const { collectionAddress } = useParams();
+  const { address } = useAccount();
 
   return (
     <Container maxWidth={false}>
-      <AccountItems collectionAddress={collectionAddress || collections[0].address} />
+      <AccountItems accountAddress={address} />
     </Container>
   );
 };

@@ -33,21 +33,19 @@ const styles = {
   stack: { p: 3, pb: 5 },
 };
 
-const AccountItem = ({ id, name, image, collectionAddress }: any) => (
-  <RouterLink to={`/collections/${collectionAddress}/${id}`} style={{ textDecoration: 'none' }}>
-    <Card sx={styles.card}>
-      <Box sx={styles.box}>
-        <Box sx={styles.imageBox}>
-          <Image alt={name} src={image} ratio="1/1" sx={styles.image} />
-        </Box>
+const AccountItem = ({ id, name, image }: any) => (
+  <Card sx={styles.card}>
+    <Box sx={styles.box}>
+      <Box sx={styles.imageBox}>
+        <Image alt={name} src={image} ratio="1/1" sx={styles.image} />
       </Box>
-      <Stack sx={styles.stack}>
-        <Typography color="inherit" variant="subtitle2" noWrap>
-          {name || `#${id}`}
-        </Typography>
-      </Stack>
-    </Card>
-  </RouterLink>
+    </Box>
+    <Stack sx={styles.stack}>
+      <Typography color="inherit" variant="subtitle2" noWrap>
+        {name || `#${id}`}
+      </Typography>
+    </Stack>
+  </Card>
 );
 
 export default memo(AccountItem);

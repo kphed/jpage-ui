@@ -76,18 +76,14 @@ const styles = {
   },
 };
 
-const AccountItemsGrid = ({
-  areItemsLoaded,
-  items,
-  itemCount,
-  loadMoreItems,
-  children,
-}: any) => (
+const AccountItemsGrid = ({ areItemsLoaded, items, itemCount, loadMoreItems, children }: any) => (
   <div style={styles.gridContainer}>
     <AutoSizer>
       {({ height, width }: any) => {
         const columnCount = calculateGridColumnCount(width);
         const marshalledData = marshallGridData(items, columnCount);
+        const rowCount = Math.ceil(items.length / columnCount);
+        const rowHeight = calculateGridRowHeight(width);
 
         return (
           <InfiniteLoader
@@ -116,8 +112,8 @@ const AccountItemsGrid = ({
                 width={width}
                 columnCount={columnCount}
                 columnWidth={width / columnCount}
-                rowHeight={calculateGridRowHeight(width)}
-                rowCount={items.length}
+                rowHeight={rowHeight}
+                rowCount={rowCount}
               >
                 {children}
               </Grid>

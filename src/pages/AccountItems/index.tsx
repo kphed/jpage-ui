@@ -1,13 +1,13 @@
 import { memo, useEffect, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { setInfo, setError, clearSnackbar } from '../../redux/slices/snackbar';
-import { setCollection, clearCollection } from '../../redux/slices/collection';
+import { setAddress, setItems, clearItems } from '../../redux/slices/account';
 import AccountItemsGrid from './AccountItemsGrid';
 import AccountItem from './AccountItem';
 import PlaceholderAccountItem from './PlaceholderAccountItem';
 
-const AccountItems = ({ collectionAddress }: any) => {
-  const { address, cursor, total, items } = useSelector(({ collection }: any) => collection);
+const AccountItems = ({ accountAddress }: any) => {
+  const { address, items } = useSelector(({ account }: any) => account);
   const dispatch = useDispatch();
   const areItemsLoaded = useCallback(
     (index: number) => {
@@ -20,41 +20,11 @@ const AccountItems = ({ collectionAddress }: any) => {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_API}/tokens/1/${collectionAddress}${
-          cursor ? `/${cursor}` : ''
-        }`
+        `${process.env.REACT_APP_BACKEND_API}/account/${accountAddress}`
       );
+      const data = await response.json();
 
-      const { assets, ...other }: any = await response.json();
-      const data = assets
-        .map((d: any) => {
-          const nft = { ...d };
-
-          if (!nft.metadata) {
-            return null;
-          }
-
-          if (nft.metadata.image && nft.metadata.image.match('ipfs://')) {
-            nft.metadata.image = `${process.env.REACT_APP_IPFS_GATEWAY}/${
-              nft.metadata.image.split('ipfs://')[1]
-            }?pinataGatewayToken=${process.env.REACT_APP_IPFS_GATEWAY_TOKEN}`;
-          }
-
-          return {
-            id: nft.tokenId,
-            ...nft.metadata,
-          };
-        })
-        .filter((d: any) => d);
-
-      dispatch(
-        setCollection({
-          address: other.account,
-          cursor: other.cursor,
-          total: other.total,
-          items: [...items, ...data],
-        })
-      );
+      dispatch(setItems(data));
 
       setTimeout(() => dispatch(clearSnackbar()), 1000);
     } catch (err) {
@@ -62,30 +32,34 @@ const AccountItems = ({ collectionAddress }: any) => {
 
       throw err;
     }
-  }, [cursor, collectionAddress, dispatch, items]);
+  }, [dispatch, accountAddress]);
+
+  useEffect(() => {
+    if (!address && accountAddress) dispatch(setAddress(accountAddress));
+  });
 
   useEffect(() => {
     const noItems = !items.length;
 
-    if (noItems) {
+    if (noItems && address) {
       loadMoreItems();
 
       return;
     }
 
-    const collectionHasChanged = address.toLowerCase() !== collectionAddress.toLowerCase();
+    const accountHasChanged = address.toLowerCase() !== accountAddress.toLowerCase();
 
     // Clear collection state if it has changed
-    if (collectionHasChanged && !noItems) {
-      dispatch(clearCollection());
+    if (accountHasChanged && !noItems) {
+      dispatch(clearItems());
     }
-  }, [address, dispatch, collectionAddress, loadMoreItems, items.length]);
+  }, [address, dispatch, accountAddress, loadMoreItems, items.length]);
 
   return (
     <AccountItemsGrid
       areItemsLoaded={areItemsLoaded}
       items={items}
-      itemCount={total}
+      itemCount={items.length}
       loadMoreItems={loadMoreItems}
     >
       {({ columnIndex, rowIndex, style, data }: any) => {
@@ -100,9 +74,8 @@ const AccountItems = ({ collectionAddress }: any) => {
             ) : (
               <AccountItem
                 id={product.id}
-                name={product.name}
-                image={product.image}
-                collectionAddress={collectionAddress}
+                name={`Ruma #${product.id}`}
+                image="/assets/mint/unrevealed.png"
               />
             )}
           </div>
