@@ -7,7 +7,6 @@ import Label from '../../components/label';
 import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
-import BatchMintButton from './BatchMintButton';
 import QuantityIncrementer from './QuantityIncrementer';
 import { nextIdConfig, mintPrice } from './data/contracts';
 
@@ -47,7 +46,7 @@ const MintDetails = () => {
           <QuantityIncrementer quantity={quantity} setQuantity={setQuantity} nextId={nextId} />
         </Stack>
       </Stack>
-      {quantity === 1 ? <MintButton /> : <BatchMintButton quantity={quantity} />}
+      <MintButton quantity={quantity} />
       <Divider sx={styles.divider} />
       <Description />
       <Divider sx={styles.divider} />

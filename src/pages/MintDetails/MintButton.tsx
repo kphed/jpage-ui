@@ -1,51 +1,67 @@
 import { memo, useCallback, useEffect } from 'react';
-import { parseEther } from 'viem';
 import { usePrepareContractWrite, useContractWrite, useWaitForTransaction } from 'wagmi';
 import { Button } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
+import { mintConfig, makeBatchMintConfig, transactionStateChangeHandler } from './data/contracts';
 
-const { REACT_APP_RUMA_CONTRACT_ADDRESS, REACT_APP_RUMA_MINT_PRICE }: any = process.env;
+interface Props {
+  quantity: number;
+}
 
-const MintButton = () => {
-  const { config }: any = usePrepareContractWrite({
-    address: REACT_APP_RUMA_CONTRACT_ADDRESS,
-    abi: [
-      {
-        inputs: [],
-        name: 'mint',
-        outputs: [],
-        stateMutability: 'payable',
-        type: 'function',
-      },
-    ],
-    functionName: 'mint',
-    value: parseEther(REACT_APP_RUMA_MINT_PRICE),
-  });
+const BatchMint = memo(({ quantity }: Props) => {
+  const { config }: any = usePrepareContractWrite(makeBatchMintConfig(quantity));
   const { data, error, status, write }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
   });
   const dispatch = useDispatch();
-
-  const setSnackbar = useCallback(async () => {
-    if (status === 'loading') {
-      dispatch(setInfo('Awaiting user transaction signature'));
-    } else if (waitData && !waitError) {
-      dispatch(setSuccess(`Transaction confirmed: ${waitData.transactionHash}`));
-    } else if (error || waitError) {
-      const errorShortMessage = error && error.shortMessage;
-      const waitErrorShortMessage = waitError && waitError.shortMessage;
-
-      dispatch(setError(errorShortMessage || waitErrorShortMessage));
-    } else if (status === 'idle') {
-      dispatch(clearSnackbar());
-    }
-  }, [dispatch, error, status, waitData, waitError]);
+  const onTransactionStateChange = useCallback(
+    async () =>
+      transactionStateChangeHandler({
+        tx: { status, error, waitError, waitData },
+        snackbar: { dispatch, setInfo, setSuccess, setError, clearSnackbar },
+      }),
+    [dispatch, error, status, waitData, waitError]
+  );
 
   useEffect(() => {
-    (async () => setSnackbar())();
-  }, [setSnackbar]);
+    (async () => onTransactionStateChange())();
+  }, [onTransactionStateChange]);
+
+  return (
+    <Button
+      fullWidth
+      size="large"
+      type="submit"
+      variant="contained"
+      disabled={error}
+      onClick={() => write?.()}
+    >
+      Mint
+    </Button>
+  );
+});
+
+const SingleMint = () => {
+  const { config }: any = usePrepareContractWrite(mintConfig);
+  const { data, error, status, write }: any = useContractWrite(config);
+  const { data: waitData, error: waitError }: any = useWaitForTransaction({
+    hash: data?.hash,
+  });
+  const dispatch = useDispatch();
+  const onTransactionStateChange = useCallback(
+    () =>
+      transactionStateChangeHandler({
+        tx: { status, error, waitError, waitData },
+        snackbar: { dispatch, setInfo, setSuccess, setError, clearSnackbar },
+      }),
+    [dispatch, error, status, waitData, waitError]
+  );
+
+  useEffect(() => {
+    (async () => onTransactionStateChange())();
+  }, [onTransactionStateChange]);
 
   return (
     <Button
@@ -59,6 +75,10 @@ const MintButton = () => {
       Mint
     </Button>
   );
+};
+
+const MintButton = ({ quantity }: Props) => {
+  return quantity === 1 ? <SingleMint /> : <BatchMint quantity={quantity} />;
 };
 
 export default memo(MintButton);
