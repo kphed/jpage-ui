@@ -6,6 +6,8 @@ const {
   REACT_APP_RUMA_MAX_SUPPLY,
 }: any = process.env;
 
+export const contractAddress = REACT_APP_RUMA_CONTRACT_ADDRESS;
+
 export const mintPrice = REACT_APP_RUMA_MINT_PRICE;
 
 export const maxSupply = REACT_APP_RUMA_MAX_SUPPLY;
@@ -74,18 +76,31 @@ export const makeBatchMintConfig: any = (quantity: number) => ({
 });
 
 export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
-  const { status, error, waitData, waitError } = tx;
+  const { status, data, error, waitData, waitError } = tx;
   const { dispatch, setInfo, setSuccess, setError, clearSnackbar } = snackbar;
 
   if (status === 'loading') {
-    dispatch(setInfo('Awaiting user transaction signature'));
+    dispatch(setInfo({ text: 'Transaction pending.' }));
   } else if (waitData && !waitError) {
-    dispatch(setSuccess(`Transaction confirmed: ${waitData.transactionHash}`));
+    dispatch(
+      setSuccess({
+        text: `Transaction successful!`,
+        externalLink: `https://etherscan.io/tx/${waitData.transactionHash}`,
+        externalLinkText: 'Etherscan',
+      })
+    );
   } else if (error || waitError) {
     const errorShortMessage = error && error.shortMessage;
     const waitErrorShortMessage = waitError && waitError.shortMessage;
 
-    dispatch(setError(errorShortMessage || waitErrorShortMessage));
+    dispatch(
+      setError({
+        text: errorShortMessage || waitErrorShortMessage,
+        ...(data
+          ? { externalLink: `https://etherscan.io/tx/${data.hash}`, externalLinkText: 'Etherscan' }
+          : {}),
+      })
+    );
   } else if (status === 'idle') {
     dispatch(clearSnackbar());
   }

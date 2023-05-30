@@ -16,7 +16,11 @@ const AccountItems = ({ accountAddress }: any) => {
     [items]
   );
   const loadMoreItems: any = useCallback(async () => {
-    dispatch(setInfo('Loading'));
+    dispatch(
+      setInfo({
+        text: 'Loading',
+      })
+    );
 
     try {
       const response = await fetch(
@@ -28,7 +32,11 @@ const AccountItems = ({ accountAddress }: any) => {
 
       setTimeout(() => dispatch(clearSnackbar()), 1000);
     } catch (err) {
-      dispatch(setError(err.message));
+      dispatch(
+        setError({
+          text: err.message,
+        })
+      );
 
       throw err;
     }

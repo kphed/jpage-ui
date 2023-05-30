@@ -8,7 +8,7 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import { nextIdConfig, mintPrice } from './data/contracts';
+import { nextIdConfig, mintPrice, contractAddress } from './data/contracts';
 
 const styles = {
   stack: {
@@ -31,7 +31,7 @@ const MintDetails = () => {
     <Stack spacing={3} sx={styles.stack}>
       <Stack spacing={2}>
         <Stack>
-          <Link to="/collections/0x" style={styles.link}>
+          <Link to={`/collections/${contractAddress}`} style={styles.link}>
             <Typography variant="overline" component="div" sx={styles.collectionTypography}>
               J.PAGE Rumas - Pre-Launch Collection
             </Typography>

@@ -37,13 +37,13 @@ const DeployButton = ({ collectionAddress }: any) => {
 
   const setSnackbar = useCallback(async () => {
     if (isLoading) {
-      dispatch(setInfo('User confirming request'));
+      dispatch(setInfo({ text: 'User confirming request' }));
     } else if (data && isSuccess) {
       const truncatedHash = `${data.hash.slice(0, 6)}...${data.hash.slice(-4)}`;
 
-      dispatch(setSuccess(`Transaction confirmed: ${truncatedHash}`));
+      dispatch(setSuccess({ text: `Transaction confirmed: ${truncatedHash}` }));
     } else if (error && isError) {
-      dispatch(setError(error.message));
+      dispatch(setError({ text: error.message }));
     } else if (!isLoading && !isSuccess && !isError) {
       dispatch(clearSnackbar());
     }

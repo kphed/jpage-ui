@@ -60,7 +60,9 @@ const Header = ({ onOpenNav }: any) => {
   const isDesktop = useResponsive('up', 'sm');
   const [snackbarKey, setSnackbarKey]: any = useState(null);
   const [cachedSnackbar, setCachedSnackbar]: any = useState('');
-  const { text, variant, externalLink, externalLinkText } = useSelector(({ snackbar }: any) => snackbar);
+  const { text, variant, externalLink, externalLinkText } = useSelector(
+    ({ snackbar }: any) => snackbar
+  );
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const styleAppbar = useCallback(() => {
@@ -105,7 +107,14 @@ const Header = ({ onOpenNav }: any) => {
             ? {
                 action: () => {
                   return (
-                    <Stack direction="row">
+                    <Stack
+                      direction="row"
+                      onClick={() => {
+                        window.open(externalLink, '_blank');
+
+                        dispatch(clearSnackbar());
+                      }}
+                    >
                       <Box
                         sx={{
                           display: 'flex',
@@ -115,13 +124,7 @@ const Header = ({ onOpenNav }: any) => {
                       >
                         <Typography variant="subtitle2">{externalLinkText}</Typography>
                       </Box>
-                      <IconButton
-                        onClick={() => {
-                          window.open(externalLink, '_blank');
-
-                          dispatch(clearSnackbar());
-                        }}
-                      >
+                      <IconButton>
                         <Iconify icon="gg:external" />
                       </IconButton>
                     </Stack>

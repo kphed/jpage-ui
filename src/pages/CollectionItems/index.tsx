@@ -16,7 +16,7 @@ const CollectionItems = ({ collectionAddress }: any) => {
     [items]
   );
   const loadMoreItems: any = useCallback(async () => {
-    dispatch(setInfo('Loading'));
+    dispatch(setInfo({ text: 'Loading' }));
 
     try {
       const response = await fetch(
@@ -58,7 +58,7 @@ const CollectionItems = ({ collectionAddress }: any) => {
 
       setTimeout(() => dispatch(clearSnackbar()), 1000);
     } catch (err) {
-      dispatch(setError(err.message));
+      dispatch(setError({ text: err.message }));
 
       throw err;
     }

@@ -19,10 +19,10 @@ const BatchMint = memo(({ quantity }: Props) => {
   const onTransactionStateChange = useCallback(
     async () =>
       transactionStateChangeHandler({
-        tx: { status, error, waitError, waitData },
+        tx: { status, data, error, waitError, waitData },
         snackbar: { dispatch, setInfo, setSuccess, setError, clearSnackbar },
       }),
-    [dispatch, error, status, waitData, waitError]
+    [dispatch, data, error, status, waitData, waitError]
   );
 
   useEffect(() => {
@@ -53,10 +53,10 @@ const SingleMint = () => {
   const onTransactionStateChange = useCallback(
     () =>
       transactionStateChangeHandler({
-        tx: { status, error, waitError, waitData },
+        tx: { status, data, error, waitError, waitData },
         snackbar: { dispatch, setInfo, setSuccess, setError, clearSnackbar },
       }),
-    [dispatch, error, status, waitData, waitError]
+    [dispatch, data, error, status, waitData, waitError]
   );
 
   useEffect(() => {
