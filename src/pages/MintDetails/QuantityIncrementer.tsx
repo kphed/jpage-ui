@@ -2,18 +2,20 @@ import { memo } from 'react';
 import { Stack, IconButton } from '@mui/material';
 import Iconify from '../Iconify';
 
+const { REACT_APP_RUMA_MAX_SUPPLY }: any = process.env;
+
 const QuantityIncrementer = ({
   quantity,
   setQuantity,
   disabledIncrease,
   disabledDecrease,
   sx,
-  currentIndex,
+  nextId,
   ...other
 }: any) => {
   const onIncrease = () => setQuantity(quantity + 1);
   const onDecrease = () => setQuantity(quantity - 1);
-  const increaseDisabled = parseInt(currentIndex, 10) + quantity >= 10000;
+  const increaseDisabled = parseInt(nextId, 10) + quantity >= parseInt(REACT_APP_RUMA_MAX_SUPPLY, 10);
   const decreaseDisabled = quantity === 1;
 
   return (

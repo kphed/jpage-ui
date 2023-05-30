@@ -5,11 +5,11 @@ import { Button } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
 
-const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
+const { REACT_APP_RUMA_CONTRACT_ADDRESS, REACT_APP_RUMA_MINT_PRICE }: any = process.env;
 
 const BatchMintButton = ({ quantity }: any) => {
   const { config }: any = usePrepareContractWrite({
-    address: rumaContractAddress,
+    address: REACT_APP_RUMA_CONTRACT_ADDRESS,
     abi: [
       {
         inputs: [
@@ -27,7 +27,7 @@ const BatchMintButton = ({ quantity }: any) => {
     ],
     args: [quantity],
     functionName: 'batchMint',
-    value: parseEther('0.069') * BigInt(quantity),
+    value: parseEther(REACT_APP_RUMA_MINT_PRICE) * BigInt(quantity),
   });
   const { data, error, status, write }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({

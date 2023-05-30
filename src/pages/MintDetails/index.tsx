@@ -9,8 +9,6 @@ import MintButton from './MintButton';
 import BatchMintButton from './BatchMintButton';
 import QuantityIncrementer from './QuantityIncrementer';
 
-const rumaContractAddress = '0xC0BF43A4Ca27e0976195E6661b099742f10507e5';
-
 const description1 = `Dive into 'Rumas', a technicolor universe where each vibrant figure is a conduit of celestial blessings. Scored a red one? Fortune will smile upon you. Caught a pink one? Expect romance to bloom. Assemble all 7 colors, and anticipate blessings that outshine unicorns.`;
 
 const description2 = `'Rumas' is more than a treasure trove of fortunes. It's your gateway to pioneering NFT innovation, hand-in-hand with J.Page - a royalty-free, no-fee marketplace with the lowest gas prices.`;
@@ -44,12 +42,13 @@ const attributes = [
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
-  const { data: currentIndex } = useContractRead({
-    address: rumaContractAddress,
+  const { data: nextId }: any = useContractRead({
+    // @ts-ignore
+    address: process.env.REACT_APP_RUMA_CONTRACT_ADDRESS,
     abi: [
       {
         inputs: [],
-        name: 'currentIndex',
+        name: 'nextId',
         outputs: [
           {
             internalType: 'uint256',
@@ -61,8 +60,7 @@ const MintDetails = () => {
         type: 'function',
       },
     ],
-    functionName: 'currentIndex',
-    cacheOnBlock: true,
+    functionName: 'nextId',
     structuralSharing: (a: any, b: any) => {
       const aStr = a ? a.toString() : '0';
       const bStr = b ? b.toString() : '0';
@@ -94,16 +92,12 @@ const MintDetails = () => {
             color="primary"
             sx={{ textTransform: 'uppercase', mr: 'auto', mt: 1 }}
           >
-            {currentIndex === undefined ? '...' : currentIndex} / 10,000 Minted
+            {!nextId ? '...' : nextId - 1} / 10,000 Minted
           </Label>
         </Stack>
         <Stack direction="column" spacing={2}>
           <Typography variant="h5">Price: {price} ETH</Typography>
-          <QuantityIncrementer
-            quantity={quantity}
-            setQuantity={setQuantity}
-            currentIndex={currentIndex}
-          />
+          <QuantityIncrementer quantity={quantity} setQuantity={setQuantity} nextId={nextId} />
         </Stack>
       </Stack>
       {quantity === 1 ? <MintButton /> : <BatchMintButton quantity={quantity} />}
