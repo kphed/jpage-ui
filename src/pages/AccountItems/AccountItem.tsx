@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import Image from '../Image';
 

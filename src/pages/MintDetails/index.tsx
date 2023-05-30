@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import BigNumber from 'bignumber.js';
-import { useContractRead } from 'wagmi';
+import { useContractRead, useContractEvent } from 'wagmi';
 import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography } from '@mui/material';
 import Label from '../../components/label';
@@ -8,7 +8,7 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import { nextIdConfig, mintPrice, contractAddress } from './data/contracts';
+import { nextIdConfig, mintPrice, contractAddress, mintEventConfig, batchMintEventConfig } from './data/contracts';
 
 const styles = {
   stack: {
@@ -24,8 +24,11 @@ const styles = {
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
-  const { data: nextId }: any = useContractRead(nextIdConfig);
+  const { data: nextId, refetch }: any = useContractRead(nextIdConfig);
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed(3);
+
+  useContractEvent(mintEventConfig(refetch));
+  useContractEvent(batchMintEventConfig(refetch));
 
   return (
     <Stack spacing={3} sx={styles.stack}>

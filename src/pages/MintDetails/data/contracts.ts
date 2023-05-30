@@ -105,3 +105,35 @@ export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
     dispatch(clearSnackbar());
   }
 };
+
+export const mintEventConfig = (callback: any) => ({
+  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [],
+      name: 'Mint',
+      type: 'event',
+    },
+  ],
+  eventName: 'Mint',
+  listener() {
+    if (callback) callback();
+  },
+});
+
+export const batchMintEventConfig = (callback: any) => ({
+  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [],
+      name: 'BatchMint',
+      type: 'event',
+    },
+  ],
+  eventName: 'BatchMint',
+  listener() {
+    if (callback) callback();
+  },
+});
