@@ -4,94 +4,41 @@ import { useContractRead } from 'wagmi';
 import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography } from '@mui/material';
 import Label from '../../components/label';
+import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import BatchMintButton from './BatchMintButton';
 import QuantityIncrementer from './QuantityIncrementer';
+import { nextIdConfig, mintPrice } from './data/contracts';
 
-const description1 = `Dive into 'Rumas', a technicolor universe where each vibrant figure is a conduit of celestial blessings. Scored a red one? Fortune will smile upon you. Caught a pink one? Expect romance to bloom. Assemble all 7 colors, and anticipate blessings that outshine unicorns.`;
-
-const description2 = `'Rumas' is more than a treasure trove of fortunes. It's your gateway to pioneering NFT innovation, hand-in-hand with J.Page - a royalty-free, no-fee marketplace with the lowest gas prices.`;
-
-const attributes = [
-  {
-    trait_type: 'Blessing',
-    value: 'Unrevealed',
+const styles = {
+  stack: {
+    p: (theme: any) => ({
+      md: theme.spacing(0, 5, 0, 2),
+    }),
   },
-  {
-    trait_type: 'Background',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Face',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Eyewear',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Headgear',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Shell',
-    value: 'Unrevealed',
-  },
-];
+  link: { textDecoration: 'none' },
+  collectionTypography: { color: '#2065d1' },
+  mintedLabel: { textTransform: 'uppercase', mr: 'auto', mt: 1 },
+  divider: { borderStyle: 'dashed' },
+};
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
-  const { data: nextId }: any = useContractRead({
-    // @ts-ignore
-    address: process.env.REACT_APP_RUMA_CONTRACT_ADDRESS,
-    abi: [
-      {
-        inputs: [],
-        name: 'nextId',
-        outputs: [
-          {
-            internalType: 'uint256',
-            name: '',
-            type: 'uint256',
-          },
-        ],
-        stateMutability: 'view',
-        type: 'function',
-      },
-    ],
-    functionName: 'nextId',
-    structuralSharing: (a: any, b: any) => {
-      const aStr = a ? a.toString() : '0';
-      const bStr = b ? b.toString() : '0';
-
-      return aStr === bStr ? aStr : bStr;
-    },
-  });
-  const price = new BigNumber('0.069').multipliedBy(quantity).toFixed(3);
+  const { data: nextId }: any = useContractRead(nextIdConfig);
+  const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed(3);
 
   return (
-    <Stack
-      spacing={3}
-      sx={{
-        p: (theme) => ({
-          md: theme.spacing(0, 5, 0, 2),
-        }),
-      }}
-    >
+    <Stack spacing={3} sx={styles.stack}>
       <Stack spacing={2}>
         <Stack>
-          <Link to="/collections/0x" style={{ textDecoration: 'none' }}>
-            <Typography variant="overline" component="div" sx={{ color: '#2065d1' }}>
-              JPAGE Rumas - Beta Exclusive
+          <Link to="/collections/0x" style={styles.link}>
+            <Typography variant="overline" component="div" sx={styles.collectionTypography}>
+              J.PAGE Rumas - Pre-Launch Collection
             </Typography>
           </Link>
-          <Typography variant="h3">Early Supporter Mint</Typography>
-          <Label
-            variant="soft"
-            color="primary"
-            sx={{ textTransform: 'uppercase', mr: 'auto', mt: 1 }}
-          >
+          <Typography variant="h3">Early Supporter</Typography>
+          <Label variant="soft" color="primary" sx={styles.mintedLabel}>
             {!nextId ? '...' : nextId - 1} / 10,000 Minted
           </Label>
         </Stack>
@@ -101,14 +48,10 @@ const MintDetails = () => {
         </Stack>
       </Stack>
       {quantity === 1 ? <MintButton /> : <BatchMintButton quantity={quantity} />}
-      <Divider sx={{ borderStyle: 'dashed' }} />
-      <Typography variant="overline" sx={{ color: 'text.secondary' }}>
-        DESCRIPTION
-      </Typography>
-      <Typography paragraph>{description1}</Typography>
-      <Typography paragraph>{description2}</Typography>
-      <Divider sx={{ borderStyle: 'dashed' }} />
-      <Attributes attributes={attributes} />
+      <Divider sx={styles.divider} />
+      <Description />
+      <Divider sx={styles.divider} />
+      <Attributes />
     </Stack>
   );
 };

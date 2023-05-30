@@ -1,28 +1,43 @@
 import { memo } from 'react';
 import { Stack, Typography } from '@mui/material';
 import Label from '../../components/label';
+import { attributes } from './data/constants';
 
-const Attributes = ({ attributes }: any) => (
+const styles = {
+  typography: { color: 'text.secondary' },
+  label: { textTransform: 'uppercase', mr: 'auto' },
+};
+
+interface Attribute {
+  trait_type: string;
+  value: string;
+}
+
+const Attributes = () => (
   <>
-    <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+    <Typography variant="overline" sx={styles.typography}>
       ATTRIBUTES
     </Typography>
 
-    {attributes.map(({ trait_type, value }: any) => (
-      <Stack
-        key={`${trait_type}: ${value}`}
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-      >
-        <Typography variant="subtitle2">{trait_type}</Typography>
-        <div>
-          <Label variant="soft" color="warning" sx={{ textTransform: 'uppercase', mr: 'auto' }}>
-            {value || 'None'}
-          </Label>
-        </div>
-      </Stack>
-    ))}
+    {attributes.map((attribute: Attribute) => {
+      const { trait_type, value } = attribute;
+
+      return (
+        <Stack
+          key={`${trait_type}: ${value}`}
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+        >
+          <Typography variant="subtitle2">{trait_type}</Typography>
+          <div>
+            <Label variant="soft" color="warning" sx={styles.label}>
+              {value || 'None'}
+            </Label>
+          </div>
+        </Stack>
+      )
+    })}
   </>
 );
 
