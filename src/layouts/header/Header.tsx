@@ -1,8 +1,9 @@
 import { memo, useState, useEffect, useCallback } from 'react';
 import { useTheme } from '@mui/material/styles';
-import { Stack, AppBar, Toolbar, IconButton, Box } from '@mui/material';
+import { Stack, AppBar, Toolbar, IconButton, Box, Typography } from '@mui/material';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { clearSnackbar } from 'src/redux/slices/snackbar';
 import { bgBlur } from '../../utils/cssStyles';
 import useResponsive from '../../hooks/useResponsive';
 import { HEADER } from '../../config-global';
@@ -59,8 +60,9 @@ const Header = ({ onOpenNav }: any) => {
   const isDesktop = useResponsive('up', 'sm');
   const [snackbarKey, setSnackbarKey]: any = useState(null);
   const [cachedSnackbar, setCachedSnackbar]: any = useState('');
-  const { text, variant } = useSelector(({ snackbar }: any) => snackbar);
+  const { text, variant, externalLink, externalLinkText } = useSelector(({ snackbar }: any) => snackbar);
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
   const styleAppbar = useCallback(() => {
     return {
       boxShadow: 'none',
@@ -95,7 +97,40 @@ const Header = ({ onOpenNav }: any) => {
     if (text && snackbar !== cachedSnackbar) {
       closeSnackbar(snackbarKey);
       setCachedSnackbar(snackbar);
-      setSnackbarKey(enqueueSnackbar(text, { variant, persist: true }));
+      setSnackbarKey(
+        enqueueSnackbar(text, {
+          variant,
+          persist: true,
+          ...(externalLink
+            ? {
+                action: () => {
+                  return (
+                    <Stack direction="row">
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Typography variant="subtitle2">{externalLinkText}</Typography>
+                      </Box>
+                      <IconButton
+                        onClick={() => {
+                          window.open(externalLink, '_blank');
+
+                          dispatch(clearSnackbar());
+                        }}
+                      >
+                        <Iconify icon="gg:external" />
+                      </IconButton>
+                    </Stack>
+                  );
+                },
+              }
+            : {}),
+        })
+      );
     }
   }, [
     snackbarKey,
@@ -104,8 +139,11 @@ const Header = ({ onOpenNav }: any) => {
     enqueueSnackbar,
     text,
     variant,
+    externalLink,
+    externalLinkText,
     cachedSnackbar,
     setCachedSnackbar,
+    dispatch,
   ]);
 
   return (
