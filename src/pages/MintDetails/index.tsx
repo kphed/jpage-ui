@@ -8,7 +8,14 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import { nextIdConfig, mintPrice, contractAddress, mintEventConfig, batchMintEventConfig } from './data/contracts';
+import {
+  nextIdConfig,
+  mintPrice,
+  contractAddress,
+  mintEventConfig,
+  batchMintEventConfig,
+  maxSupply,
+} from './data/contracts';
 
 const styles = {
   stack: {
@@ -26,6 +33,8 @@ const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const { data: nextId, refetch }: any = useContractRead(nextIdConfig);
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed(3);
+  const minted = !nextId ? '0' : (nextId - 1).toLocaleString();
+  const totalSupply = parseInt(maxSupply, 10).toLocaleString();
 
   useContractEvent(mintEventConfig(refetch));
   useContractEvent(batchMintEventConfig(refetch));
@@ -36,12 +45,12 @@ const MintDetails = () => {
         <Stack>
           <Link to={`/collections/${contractAddress}`} style={styles.link}>
             <Typography variant="overline" component="div" sx={styles.collectionTypography}>
-              J.PAGE Rumas - Pre-Launch Collection
+              J.PAGE Ruma - Pre-Launch Collection
             </Typography>
           </Link>
           <Typography variant="h3">Early Supporter</Typography>
           <Label variant="soft" color="primary" sx={styles.mintedLabel}>
-            {!nextId ? '...' : nextId - 1} / 10,000 Minted
+          {minted} / {totalSupply} Minted
           </Label>
         </Stack>
         <Stack direction="column" spacing={2}>
