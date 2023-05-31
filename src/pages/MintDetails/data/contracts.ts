@@ -1,19 +1,19 @@
 import { parseEther } from 'viem';
 
 const {
-  REACT_APP_RUMA_CONTRACT_ADDRESS,
-  REACT_APP_RUMA_MINT_PRICE,
-  REACT_APP_RUMA_MAX_SUPPLY,
+  REACT_APP_RUMAS_CONTRACT_ADDRESS,
+  REACT_APP_RUMAS_MINT_PRICE,
+  REACT_APP_RUMAS_MAX_SUPPLY,
 }: any = process.env;
 
-export const contractAddress = REACT_APP_RUMA_CONTRACT_ADDRESS;
+export const contractAddress = REACT_APP_RUMAS_CONTRACT_ADDRESS;
 
-export const mintPrice = REACT_APP_RUMA_MINT_PRICE;
+export const mintPrice = REACT_APP_RUMAS_MINT_PRICE;
 
-export const maxSupply = REACT_APP_RUMA_MAX_SUPPLY;
+export const maxSupply = REACT_APP_RUMAS_MAX_SUPPLY;
 
 export const nextIdConfig: any = {
-  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
   abi: [
     {
       inputs: [],
@@ -39,7 +39,7 @@ export const nextIdConfig: any = {
 };
 
 export const mintConfig: any = {
-  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
   abi: [
     {
       inputs: [],
@@ -50,11 +50,11 @@ export const mintConfig: any = {
     },
   ],
   functionName: 'mint',
-  value: parseEther(REACT_APP_RUMA_MINT_PRICE),
+  value: parseEther(REACT_APP_RUMAS_MINT_PRICE),
 };
 
 export const makeBatchMintConfig: any = (quantity: number) => ({
-  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
   abi: [
     {
       inputs: [
@@ -72,7 +72,7 @@ export const makeBatchMintConfig: any = (quantity: number) => ({
   ],
   args: [quantity],
   functionName: 'batchMint',
-  value: parseEther(REACT_APP_RUMA_MINT_PRICE) * BigInt(quantity),
+  value: parseEther(REACT_APP_RUMAS_MINT_PRICE) * BigInt(quantity),
 });
 
 export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
@@ -107,7 +107,7 @@ export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
 };
 
 export const mintEventConfig = (callback: any) => ({
-  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
   abi: [
     {
       anonymous: false,
@@ -123,7 +123,7 @@ export const mintEventConfig = (callback: any) => ({
 });
 
 export const batchMintEventConfig = (callback: any) => ({
-  address: REACT_APP_RUMA_CONTRACT_ADDRESS,
+  address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
   abi: [
     {
       anonymous: false,

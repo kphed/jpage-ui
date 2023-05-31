@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Typography } from '@mui/material';
-import { description1, description2 } from './data/constants';
+import { description } from './data/constants';
 
 const styles = {
   descriptionTypography: { color: 'text.secondary' },
@@ -9,10 +9,9 @@ const styles = {
 const Description = () => (
   <>
     <Typography variant="overline" sx={styles.descriptionTypography}>
-      DESCRIPTION
+      RUMAS, AN INVITATION TO NFT INNOVATION
     </Typography>
-    <Typography paragraph>{description1}</Typography>
-    <Typography paragraph>{description2}</Typography>
+    <Typography paragraph>{description}</Typography>
   </>
 );
 

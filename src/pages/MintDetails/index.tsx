@@ -4,6 +4,7 @@ import { useContractRead, useContractEvent } from 'wagmi';
 import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography } from '@mui/material';
 import Label from '../../components/label';
+import Details from './Details';
 import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
@@ -32,7 +33,7 @@ const styles = {
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const { data: nextId, refetch }: any = useContractRead(nextIdConfig);
-  const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed(3);
+  const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !nextId ? '0' : (nextId - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
 
@@ -45,12 +46,12 @@ const MintDetails = () => {
         <Stack>
           <Link to={`/collections/${contractAddress}`} style={styles.link}>
             <Typography variant="overline" component="div" sx={styles.collectionTypography}>
-              J.PAGE Ruma - Pre-Launch Collection
+              J.PAGE Rumas - Pre-Launch Collection
             </Typography>
           </Link>
           <Typography variant="h3">Early Supporter</Typography>
           <Label variant="soft" color="primary" sx={styles.mintedLabel}>
-          {minted} / {totalSupply} Minted
+            {minted} / {totalSupply} Minted
           </Label>
         </Stack>
         <Stack direction="column" spacing={2}>
@@ -61,6 +62,8 @@ const MintDetails = () => {
       <MintButton quantity={quantity} />
       <Divider sx={styles.divider} />
       <Description />
+      <Divider sx={styles.divider} />
+      <Details />
       <Divider sx={styles.divider} />
       <Attributes />
     </Stack>
