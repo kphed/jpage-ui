@@ -1,23 +1,25 @@
 import { alpha, styled } from '@mui/material/styles';
-import { Box, Card, Container, Typography, Stack } from '@mui/material';
+import { Box, Card, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
 import Image from './Image';
 
 const CARDS = [
   {
     icon: ' /assets/icons/home/ic_design.svg',
-    title: 'Backwards & Forwards',
-    description: 'Both existing and future NFT collections can benefit from the power of JPTs.',
+    title: 'Backward & Forward Compatible',
+    description:
+      'JPTs can be deployed for both new and existing NFT collections, dramatically reducing user transaction costs.',
   },
   {
     icon: ' /assets/icons/home/ic_make_brand.svg',
     title: 'Hyper Cost-Efficient',
-    description: 'JPTs cost 25-75% less gas to transact with than any existing ERC-721 implementation.',
+    description:
+      'JPTs cost 25-75% less gas to transact with than any existing ERC-721 implementation for most operations.',
   },
   {
     icon: ' /assets/icons/home/ic_development.svg',
-    title: 'Maximum Extensibility',
+    title: 'Extensible & Composable',
     description:
-      'JPT code contains only the bare essentials, providing a powerful base for developers to build upon.',
+      'JPT code contains only the bare essentials, providing a powerful base upon which developers can build new NFT use cases.',
   },
 ];
 
@@ -37,6 +39,10 @@ const StyledCard = styled(Card)(({ theme }) => ({
   },
 }));
 
+const TwitterStyledChip = styled(Chip)(({ theme }) => ({
+  backgroundColor: '#28a8e7',
+}));
+
 export default function HomeMinimal() {
   return (
     <StyledRoot>
@@ -48,14 +54,51 @@ export default function HomeMinimal() {
             mb: { xs: 5, md: 10 },
           }}
         >
-          <Typography component="div" variant="overline" sx={{ color: 'text.disabled' }}>
-            JPAGE
+          <Typography variant="h2">JPAGE</Typography>
+          <Typography sx={{ color: 'grey.500' }}>
+            Make any NFT more gas-efficient with JPage Tokens (JPTs).
           </Typography>
-          <Typography variant="h2">
-            NFT
-            <br /> TRANSPORT
-            <br /> LAYER
-          </Typography>
+          <Stack
+            spacing={1.5}
+            direction="row"
+            style={{ justifyContent: 'center', alignItems: 'center' }}
+          >
+            <TwitterStyledChip
+              onClick={() => window.open('https://twitter.com/jpvge', '_blank')}
+              avatar={
+                <Avatar
+                  srcSet="/assets/icons/apps/ic_twitter.svg"
+                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
+                />
+              }
+              style={{ fontWeight: 'bold' }}
+              label="jpvge"
+            />
+            <Chip
+              color="error"
+              onClick={() => window.open('https://j.page/app', '_blank')}
+              avatar={
+                <Avatar
+                  srcSet="/assets/icons/components/ic_art.svg"
+                  style={{ backgroundColor: 'transparent', padding: '3px', marginRight: '-8px' }}
+                />
+              }
+              style={{ fontWeight: 'bold' }}
+              label="App"
+            />
+            <Chip
+              color="success"
+              onClick={() => window.open('https://github.com/kphed', '_blank')}
+              avatar={
+                <Avatar
+                  srcSet="/assets/icons/apps/ic_github.svg"
+                  style={{ backgroundColor: 'transparent', padding: '3px', marginRight: '-8px' }}
+                />
+              }
+              style={{ fontWeight: 'bold' }}
+              label="Dev"
+            />
+          </Stack>
         </Stack>
 
         <Box

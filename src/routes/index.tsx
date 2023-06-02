@@ -10,46 +10,29 @@ export default function Router() {
       // children: [{ element: <Navigate to={PATH_AFTER_LOGIN} replace />, index: true }],
     },
     {
-      path: '/marketplace',
-      element: <DashboardLayout />,
-      children: [{
-        path: '/marketplace/collections',
-        element: <DashboardLayout />,
-        children: [
-          { path: '', element: <Collections /> },
-          { path: ':collectionAddress', element: <Collections /> },
-          { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
-        ],
-      },
-      {
-        path: '/marketplace/account',
-        element: <DashboardLayout />,
-        children: [{ path: '', element: <Account /> }],
-      },
-      {
-        path: '/marketplace/mint',
-        element: <DashboardLayout />,
-        children: [{ path: '', element: <Mint /> }],
-      }]
-    },
-    {
-      path: '/collections',
+      path: '/app',
       element: <DashboardLayout />,
       children: [
-        { path: '', element: <Collections /> },
-        { path: ':collectionAddress', element: <Collections /> },
-        { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
+        {
+          path: '/app/collections',
+          element: <DashboardLayout />,
+          children: [
+            { path: '', element: <Collections /> },
+            { path: ':collectionAddress', element: <Collections /> },
+            { path: ':collectionAddress/:tokenId', element: <CollectionItem /> },
+          ],
+        },
+        {
+          path: '/app/account',
+          element: <DashboardLayout />,
+          children: [{ path: '', element: <Account /> }],
+        },
+        {
+          path: '/app/mint',
+          element: <DashboardLayout />,
+          children: [{ path: '', element: <Mint /> }],
+        },
       ],
-    },
-    {
-      path: '/account',
-      element: <DashboardLayout />,
-      children: [{ path: '', element: <Account /> }],
-    },
-    {
-      path: '/mint',
-      element: <DashboardLayout />,
-      children: [{ path: '', element: <Mint /> }],
     },
   ]);
 }
