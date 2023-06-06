@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
 import Image from './Image';
@@ -5,21 +6,20 @@ import Image from './Image';
 const CARDS = [
   {
     icon: ' /assets/icons/home/ic_design.svg',
-    title: 'Backward & Forward Compatible',
-    description:
-      'JPTs can be deployed for both new and existing NFT collections, dramatically reducing user transaction costs.',
+    title: 'Backwards & Forwards Compatible',
+    description: 'Both new and existing ERC-721 NFT collections are supported by J.Page.',
   },
   {
     icon: ' /assets/icons/home/ic_make_brand.svg',
     title: 'Hyper Cost-Efficient',
     description:
-      'JPTs cost 25-75% less gas to transact with than any existing ERC-721 implementation for most operations.',
+      'Save 20-90% on transaction fees when you use JPTs in place of ERC-721 (for 99% of cases).',
   },
   {
     icon: ' /assets/icons/home/ic_development.svg',
-    title: 'Extensible & Composable',
+    title: 'P2P Marketplaces',
     description:
-      'JPT code contains only the bare essentials, providing a powerful base upon which developers can build new NFT use cases.',
+      'Every JPT contract is a fully on-chain, zero-fee marketplace; buy and sell without ever relying on 3rd-parties (not even us).',
   },
 ];
 
@@ -43,7 +43,7 @@ const TwitterStyledChip = styled(Chip)(({ theme }) => ({
   backgroundColor: '#28a8e7',
 }));
 
-export default function HomeMinimal() {
+const Home = () => {
   return (
     <StyledRoot>
       <Container>
@@ -56,7 +56,7 @@ export default function HomeMinimal() {
         >
           <Typography variant="h2">JPAGE</Typography>
           <Typography sx={{ color: 'grey.500' }}>
-            Make any NFT more gas-efficient with JPage Tokens (JPTs).
+            Make any ERC-721 NFT more efficient and extensible with J.Page Tokens (JPTs).
           </Typography>
           <Stack
             spacing={1.5}
@@ -73,30 +73,6 @@ export default function HomeMinimal() {
               }
               style={{ fontWeight: 'bold' }}
               label="jpvge"
-            />
-            <Chip
-              color="error"
-              onClick={() => window.open('https://j.page/app', '_blank')}
-              avatar={
-                <Avatar
-                  srcSet="/assets/icons/components/ic_art.svg"
-                  style={{ backgroundColor: 'transparent', padding: '3px', marginRight: '-8px' }}
-                />
-              }
-              style={{ fontWeight: 'bold' }}
-              label="App"
-            />
-            <Chip
-              color="success"
-              onClick={() => window.open('https://github.com/kphed', '_blank')}
-              avatar={
-                <Avatar
-                  srcSet="/assets/icons/apps/ic_github.svg"
-                  style={{ backgroundColor: 'transparent', padding: '3px', marginRight: '-8px' }}
-                />
-              }
-              style={{ fontWeight: 'bold' }}
-              label="Dev"
             />
           </Stack>
         </Stack>
@@ -125,11 +101,9 @@ export default function HomeMinimal() {
               }}
             >
               <Image src={card.icon} alt={card.title} sx={{ mx: 'auto', width: 48, height: 48 }} />
-
               <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>
                 {card.title}
               </Typography>
-
               <Typography sx={{ color: 'text.secondary' }}>{card.description}</Typography>
             </StyledCard>
           ))}
@@ -137,4 +111,6 @@ export default function HomeMinimal() {
       </Container>
     </StyledRoot>
   );
-}
+};
+
+export default memo(Home);
