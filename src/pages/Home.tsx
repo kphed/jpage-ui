@@ -13,7 +13,7 @@ const CARDS = [
     icon: ' /assets/icons/home/ic_make_brand.svg',
     title: 'Hyper Cost-Efficient',
     description:
-      'Save 20-90% on transaction fees when you use JPTs in place of ERC-721 (for 99% of cases).',
+      'Save ~20-80% on transaction fees when you use JPTs in place of ERC-721 (for 99% of cases).',
   },
   {
     icon: ' /assets/icons/home/ic_development.svg',
@@ -54,7 +54,7 @@ const Home = () => {
             mb: { xs: 5, md: 10 },
           }}
         >
-          <Typography variant="h2">JPAGE</Typography>
+          <Typography variant="h2">J.PAGE</Typography>
           <Typography sx={{ color: 'grey.500' }}>
             Make any ERC-721 NFT more efficient and extensible with J.Page Tokens (JPTs).
           </Typography>
