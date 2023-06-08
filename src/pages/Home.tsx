@@ -7,19 +7,19 @@ const CARDS = [
   {
     icon: ' /assets/icons/home/ic_design.svg',
     title: 'Backwards & Forwards Compatible',
-    description: 'Both new and existing ERC-721 NFT collections are supported by J.Page.',
+    description: 'Both new and existing ERC-721 NFT collections can reduce gas costs for users and builders with J.Page Overlay.',
   },
   {
     icon: ' /assets/icons/home/ic_make_brand.svg',
     title: 'Hyper Cost-Efficient',
     description:
-      'Save ~20-80% on transaction fees when you use JPTs in place of ERC-721 (for 99% of cases).',
+      'Save up to 80% on transaction gas costs when you use JPO tokens in place of their ERC-721 counterparts.',
   },
   {
     icon: ' /assets/icons/home/ic_development.svg',
     title: 'P2P Marketplaces',
     description:
-      'Every JPT contract is a fully on-chain, zero-fee marketplace; buy and sell without ever relying on 3rd-parties (not even us).',
+      'Every JPO contract is a fully on-chain, zero-fee marketplace; buy and sell without ever relying on 3rd-parties (not even us).',
   },
 ];
 
@@ -55,9 +55,14 @@ const Home = () => {
           }}
         >
           <Typography variant="h2">J.PAGE</Typography>
-          <Typography sx={{ color: 'grey.500' }}>
-            Make any ERC-721 NFT more efficient and extensible with J.Page Tokens (JPTs).
-          </Typography>
+          <Box style={{ display: 'flex' }} justifyContent="center" alignItems="center">
+            <Box style={{ maxWidth: '590px' }}>
+              <Typography sx={{ color: 'grey.500' }}>
+                Make any ERC-721 NFT more cost-efficient and extensible with J.Page Overlay, a
+                rent-free public good that mints NFT-secured tokens with a tiny gas footprint.
+              </Typography>
+            </Box>
+          </Box>
           <Stack
             spacing={1.5}
             direction="row"
