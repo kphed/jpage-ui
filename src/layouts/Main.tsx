@@ -10,7 +10,7 @@ const Main = ({ children }: any) => {
       component="main"
       sx={{
         px: isDesktop ? 2 : 0,
-        pt: isDesktop ? '96px' : '72px',
+        pt: isDesktop ? '58px' : '36px',
       }}
     >
       {children}
