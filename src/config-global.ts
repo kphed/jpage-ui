@@ -1,7 +1,3 @@
-import { PATH_DASHBOARD } from './routes/paths';
-
-export const PATH_AFTER_LOGIN = PATH_DASHBOARD.account;
-
 export const HEADER = {
   H_MOBILE: 64,
   H_MAIN_DESKTOP: 88,

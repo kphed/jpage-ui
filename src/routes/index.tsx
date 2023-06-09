@@ -1,6 +1,6 @@
 import { useRoutes } from 'react-router-dom';
 import DashboardLayout from '../layouts';
-import { Home, Mint, Account } from './elements';
+import { Home, Mint } from './elements';
 
 export default function Router() {
   return useRoutes([
@@ -9,20 +9,9 @@ export default function Router() {
       element: <Home />,
     },
     {
-      path: '/app',
+      path: '/mint',
       element: <DashboardLayout />,
-      children: [
-        {
-          path: '/app/account',
-          element: <DashboardLayout />,
-          children: [{ path: '', element: <Account /> }],
-        },
-        {
-          path: '/app/mint',
-          element: <DashboardLayout />,
-          children: [{ path: '', element: <Mint /> }],
-        },
-      ],
+      children: [{ path: '', element: <Mint /> }],
     },
   ]);
 }
