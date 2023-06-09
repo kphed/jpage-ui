@@ -26,7 +26,7 @@ const styles = {
   },
   link: { textDecoration: 'none' },
   collectionTypography: { color: '#2065d1' },
-  mintedLabel: { textTransform: 'uppercase', mr: 'auto', mt: 1 },
+  mintDetails: { textTransform: 'uppercase', mt: 1 },
   divider: { borderStyle: 'dashed' },
 };
 
@@ -46,13 +46,21 @@ const MintDetails = () => {
         <Stack>
           <Link to={`/collections/${contractAddress}`} style={styles.link}>
             <Typography variant="overline" component="div" sx={styles.collectionTypography}>
-              J.PAGE Rumas - Pre-Launch Collection
+              Official J.Page Collection: Rumas
             </Typography>
           </Link>
-          <Typography variant="h3">Early Supporter</Typography>
-          <Label variant="soft" color="primary" sx={styles.mintedLabel}>
-            {minted} / {totalSupply} Minted
-          </Label>
+          <Typography variant="h3">Beta Mint</Typography>
+          <Stack direction="row">
+            <Label variant="soft" color="error" sx={{ ...styles.mintDetails, mr: 1 }}>
+              {minted} Minted
+            </Label>
+            <Label variant="soft" color="info" sx={{ ...styles.mintDetails, mr: 1 }}>
+              {totalSupply} Available
+            </Label>
+            <Label variant="soft" color="success" sx={styles.mintDetails}>
+              {totalSupply} Owned By You
+            </Label>
+          </Stack>
         </Stack>
         <Stack direction="column" spacing={2}>
           <Typography variant="h5">Price: {price} ETH</Typography>
