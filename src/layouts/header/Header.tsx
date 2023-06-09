@@ -9,10 +9,7 @@ import useResponsive from '../../hooks/useResponsive';
 import { HEADER } from '../../config-global';
 import Logo from '../../components/logo';
 import Iconify from '../../pages/Iconify';
-import { NavSectionHorizontal } from '../../components/nav-section';
-import navConfig from '../nav/config-navigation';
 import { useSnackbar } from '../../components/snackbar';
-import Searchbar from './Searchbar';
 
 const styles = {
   logo: { mr: 5 },
@@ -26,23 +23,12 @@ const styles = {
 
 const HeaderContent = memo(({ isDesktop, onOpenNav }: any) => (
   <>
-    {isDesktop && (
-      <>
-        <Logo sx={styles.logo} />
-        <NavSectionHorizontal data={navConfig} />
-      </>
-    )}
-
+    {isDesktop && <Logo sx={styles.logo} />}
     {!isDesktop && (
       <IconButton onClick={onOpenNav} sx={styles.iconButton}>
         <Iconify icon="eva:menu-2-fill" />
       </IconButton>
     )}
-
-    <Box sx={{ ml: 2 }}>
-      <Searchbar />
-    </Box>
-
     <Stack
       flexGrow={1}
       direction="row"
