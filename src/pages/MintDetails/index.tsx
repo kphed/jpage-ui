@@ -1,8 +1,8 @@
 import { memo, useState } from 'react';
 import BigNumber from 'bignumber.js';
-import { useContractRead, useContractEvent } from 'wagmi';
+import { useAccount, useContractRead, useContractEvent } from 'wagmi';
 import { Link } from 'react-router-dom';
-import { Stack, Divider, Typography } from '@mui/material';
+import { Stack, Divider, Typography, Button } from '@mui/material';
 import Label from '../../components/label';
 import Details from './Details';
 import Description from './Description';
@@ -16,6 +16,7 @@ import {
   mintEventConfig,
   batchMintEventConfig,
   maxSupply,
+  makeBalanceOfConfig,
 } from './data/contracts';
 
 const styles = {
@@ -32,13 +33,22 @@ const styles = {
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
-  const { data: nextId, refetch }: any = useContractRead(nextIdConfig);
+  const { address } = useAccount();
+  const { data: nextId, refetch: nextIdRefetch }: any = useContractRead(nextIdConfig);
+  const { data: balance, refetch: balanceOfRefetch }: any = useContractRead(
+    makeBalanceOfConfig(address)
+  );
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !nextId ? '0' : (nextId - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
+  const balanceOf = !balance ? '0' : balance.toLocaleString();
+  const onMintEvent = () => {
+    nextIdRefetch();
+    balanceOfRefetch();
+  };
 
-  useContractEvent(mintEventConfig(refetch));
-  useContractEvent(batchMintEventConfig(refetch));
+  useContractEvent(mintEventConfig(onMintEvent));
+  useContractEvent(batchMintEventConfig(onMintEvent));
 
   return (
     <Stack spacing={3} sx={styles.stack}>
@@ -58,7 +68,7 @@ const MintDetails = () => {
               {totalSupply} Available
             </Label>
             <Label variant="soft" color="success" sx={styles.mintDetails}>
-              {totalSupply} Owned By You
+              {balanceOf} Owned By You
             </Label>
           </Stack>
         </Stack>
@@ -67,7 +77,13 @@ const MintDetails = () => {
           <QuantityIncrementer quantity={quantity} setQuantity={setQuantity} nextId={nextId} />
         </Stack>
       </Stack>
-      <MintButton quantity={quantity} />
+      {!address ? (
+        <Button fullWidth size="large" type="submit" variant="contained" disabled>
+          Mint
+        </Button>
+      ) : (
+        <MintButton quantity={quantity} />
+      )}
       <Divider sx={styles.divider} />
       <Description />
       <Divider sx={styles.divider} />

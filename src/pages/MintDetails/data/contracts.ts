@@ -2,6 +2,7 @@ import { parseEther } from 'viem';
 
 const {
   REACT_APP_RUMAS_CONTRACT_ADDRESS,
+  REACT_APP_RUMAS_READER_CONTRACT_ADDRESS,
   REACT_APP_RUMAS_MINT_PRICE,
   REACT_APP_RUMAS_MAX_SUPPLY,
 }: any = process.env;
@@ -37,6 +38,33 @@ export const nextIdConfig: any = {
     return aStr === bStr ? aStr : bStr;
   },
 };
+
+export const makeBalanceOfConfig: any = (owner: string) => ({
+  address: REACT_APP_RUMAS_READER_CONTRACT_ADDRESS,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+      ],
+      name: 'balanceOf',
+      outputs: [
+        {
+          internalType: 'uint256',
+          name: 'balance',
+          type: 'uint256',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+  ],
+  functionName: 'balanceOf',
+  args: [owner],
+});
 
 export const mintConfig: any = {
   address: REACT_APP_RUMAS_CONTRACT_ADDRESS,
