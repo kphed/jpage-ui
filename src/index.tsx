@@ -42,10 +42,10 @@ const { chains, publicClient } = configureChains(
 
 const connectors = connectorsForWallets([
   {
-    groupName: 'Moonbase',
+    groupName: 'J.Page',
     wallets: [
       metaMaskWallet({ chains }),
-      coinbaseWallet({ appName: 'Moonbase', chains }),
+      coinbaseWallet({ appName: 'J.Page', chains }),
       walletConnectWallet({ chains }),
       rainbowWallet({ chains }),
     ],

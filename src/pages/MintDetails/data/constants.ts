@@ -2,7 +2,7 @@ export const description = `Dive into Rumas, a technicolor collection where each
 
 export const details1 = `Rumas is more than just our official NFT collection, it's also the first to use J.Page Overlay: contracts which mint ERC-721 mirrored and secured tokens to achieve gas cost savings of up to 80%.`;
 
-export const details2 = `Witness the future, today, by minting and/or trading Rumas via our NFT marketplace (the first J.Page Overlay-powered app coming on June 16) and be a part of our mainnet launch!`;
+export const details2 = `Witness the future, today, by minting and/or trading Rumas via our NFT marketplace on June 16 and be a part of our mainnet launch!`;
 
 export const attributes = [
   {

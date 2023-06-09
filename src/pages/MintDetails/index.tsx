@@ -65,7 +65,7 @@ const MintDetails = () => {
               {minted} Minted
             </Label>
             <Label variant="soft" color="info" sx={{ ...styles.mintDetails, mr: 1 }}>
-              {totalSupply} Available
+              {totalSupply} Supply
             </Label>
             <Label variant="soft" color="success" sx={styles.mintDetails}>
               {balanceOf} Owned By You
