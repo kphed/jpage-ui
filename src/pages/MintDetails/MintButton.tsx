@@ -26,7 +26,7 @@ const BatchMint = memo(({ quantity }: Props) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     makeBatchMintConfig(quantity)
   );
-  const { data, error, status, write }: any = useContractWrite(config);
+  const { data, error, status, write, reset }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
   });
@@ -41,6 +41,11 @@ const BatchMint = memo(({ quantity }: Props) => {
   );
   const hasError = !!(error || waitError || configError);
   const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
+
+  // Reset the transaction if the user rejects the transaction
+  if (error && error.shortMessage === 'User rejected the request.') {
+    reset();
+  }
 
   useEffect(() => {
     (async () => onTransactionStateChange())();
@@ -62,7 +67,7 @@ const BatchMint = memo(({ quantity }: Props) => {
 
 const SingleMint = () => {
   const { config, error: configError }: any = usePrepareContractWrite(mintConfig);
-  const { data, error, status, write }: any = useContractWrite(config);
+  const { data, error, status, write, reset }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
   });
@@ -77,6 +82,11 @@ const SingleMint = () => {
   );
   const hasError = !!(error || waitError || configError);
   const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
+
+  // Reset the transaction if the user rejects the transaction
+  if (error && error.shortMessage === 'User rejected the request.') {
+    reset();
+  }
 
   useEffect(() => {
     (async () => onTransactionStateChange())();
