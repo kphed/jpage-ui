@@ -24,7 +24,7 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
       apiKey:
         process.env.NODE_ENV !== 'production'
           ? 'b3c6bd7130034bb1ac6b0606ab2beec6'
-          : '5579e53e4d644d9b91788b02e8fd2e80',
+          : 'bec7d7e8d25a4f528de5ce822a70791c',
     }),
     publicProvider(),
   ]
