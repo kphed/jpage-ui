@@ -8,9 +8,7 @@ const {
 }: any = process.env;
 
 export const contractAddress = REACT_APP_RUMAS_CONTRACT_ADDRESS;
-
 export const mintPrice = REACT_APP_RUMAS_MINT_PRICE;
-
 export const maxSupply = REACT_APP_RUMAS_MAX_SUPPLY;
 
 export const nextIdConfig: any = {
@@ -31,12 +29,6 @@ export const nextIdConfig: any = {
     },
   ],
   functionName: 'nextId',
-  structuralSharing: (a: any, b: any) => {
-    const aStr = a ? a.toString() : '0';
-    const bStr = b ? b.toString() : '0';
-
-    return aStr === bStr ? aStr : bStr;
-  },
 };
 
 export const makeBalanceOfConfig: any = (owner: string) => ({
