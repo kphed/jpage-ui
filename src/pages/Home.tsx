@@ -118,6 +118,7 @@ const Home = () => {
         >
           {CARDS.map((card, index) => (
             <StyledCard
+              key={card.title}
               sx={{
                 ...(index === 1 && {
                   boxShadow: (theme) => ({
