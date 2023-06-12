@@ -30,6 +30,8 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
   ]
 );
 
+console.log(process.env);
+
 const { connectors } = getDefaultWallets({
   appName: 'J.Page',
   projectId: 'jpage',
