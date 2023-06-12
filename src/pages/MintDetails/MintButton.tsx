@@ -9,8 +9,23 @@ interface Props {
   quantity: number;
 }
 
+const getErrorMsg = (configError: any, writeError: any, waitError: any) => {
+  if (configError) {
+    switch (configError.shortMessage) {
+      case 'The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.':
+        return 'Insufficient Funds';
+      default:
+        return 'Error';
+    }
+  }
+
+  return 'Error';
+};
+
 const BatchMint = memo(({ quantity }: Props) => {
-  const { config }: any = usePrepareContractWrite(makeBatchMintConfig(quantity));
+  const { config, error: configError }: any = usePrepareContractWrite(
+    makeBatchMintConfig(quantity)
+  );
   const { data, error, status, write }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
@@ -24,6 +39,8 @@ const BatchMint = memo(({ quantity }: Props) => {
       }),
     [dispatch, data, error, status, waitData, waitError]
   );
+  const hasError = !!(error || waitError || configError);
+  const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
 
   useEffect(() => {
     (async () => onTransactionStateChange())();
@@ -35,16 +52,16 @@ const BatchMint = memo(({ quantity }: Props) => {
       size="large"
       type="submit"
       variant="contained"
-      disabled={error}
+      disabled={hasError}
       onClick={() => write?.()}
     >
-      Mint
+      {hasError ? errorMsg : 'Mint'}
     </Button>
   );
 });
 
 const SingleMint = () => {
-  const { config }: any = usePrepareContractWrite(mintConfig);
+  const { config, error: configError }: any = usePrepareContractWrite(mintConfig);
   const { data, error, status, write }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
@@ -58,6 +75,8 @@ const SingleMint = () => {
       }),
     [dispatch, data, error, status, waitData, waitError]
   );
+  const hasError = !!(error || waitError || configError);
+  const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
 
   useEffect(() => {
     (async () => onTransactionStateChange())();
@@ -69,10 +88,10 @@ const SingleMint = () => {
       size="large"
       type="submit"
       variant="contained"
-      disabled={!!error}
+      disabled={hasError}
       onClick={() => write?.()}
     >
-      Mint
+      {hasError ? errorMsg : 'Mint'}
     </Button>
   );
 };
