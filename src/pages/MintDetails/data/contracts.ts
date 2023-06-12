@@ -157,3 +157,9 @@ export const batchMintEventConfig = (callback: any) => ({
     if (callback) callback();
   },
 });
+
+export const hasSufficientFunds = (quantity: number, balance: bigint) => {
+  return balance === BigInt(0)
+    ? false
+    : !!(balance > BigInt(quantity) * parseEther(REACT_APP_RUMAS_MINT_PRICE));
+};
