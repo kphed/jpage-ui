@@ -1,7 +1,6 @@
 import { memo, useState } from 'react';
 import BigNumber from 'bignumber.js';
 import { useAccount, useContractRead, useContractEvent } from 'wagmi';
-import { Link } from 'react-router-dom';
 import { Stack, Divider, Typography, Button } from '@mui/material';
 import Label from '../../components/label';
 import Details from './Details';
@@ -12,7 +11,6 @@ import QuantityIncrementer from './QuantityIncrementer';
 import {
   nextIdConfig,
   mintPrice,
-  contractAddress,
   mintEventConfig,
   batchMintEventConfig,
   maxSupply,
@@ -39,9 +37,9 @@ const MintDetails = () => {
     makeBalanceOfConfig(address)
   );
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
-  const minted = !nextId ? '0' : (nextId - 1).toLocaleString();
+  const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
-  const balanceOf = !balance ? '0' : balance.toLocaleString();
+  const balanceOf = !Number(balance) ? '0' : Number(balance).toLocaleString();
   const onMintEvent = () => {
     nextIdRefetch();
     balanceOfRefetch();
@@ -54,11 +52,9 @@ const MintDetails = () => {
     <Stack spacing={3} sx={styles.stack}>
       <Stack spacing={2}>
         <Stack>
-          <Link to={`/collections/${contractAddress}`} style={styles.link}>
-            <Typography variant="overline" component="div" sx={styles.collectionTypography}>
-              Official J.Page Collection: Rumas
-            </Typography>
-          </Link>
+          <Typography variant="overline" component="div" sx={styles.collectionTypography}>
+            Official J.Page Collection: Rumas
+          </Typography>
           <Typography variant="h3">Beta Mint</Typography>
           <Stack direction="row">
             <Label variant="soft" color="error" sx={{ ...styles.mintDetails, mr: 1 }}>
