@@ -113,6 +113,12 @@ export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
     const errorShortMessage = error && error.shortMessage;
     const waitErrorShortMessage = waitError && waitError.shortMessage;
 
+    if (errorShortMessage === 'User rejected the request.') {
+      dispatch(clearSnackbar());
+
+      return;
+    }
+
     dispatch(
       setError({
         text: errorShortMessage || waitErrorShortMessage,
