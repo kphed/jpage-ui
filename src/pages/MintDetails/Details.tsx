@@ -24,7 +24,7 @@ const Details = () => (
       >
         here
       </Link>{' '}
-      to see how JPO stacks up against the most popular and efficient ERC-721 implementations (e.g. ERC721A).
+      (with more on the way) to see how JPO stacks up against the most popular and efficient ERC-721 implementations (e.g. ERC721A).
     </Typography>
     <Typography paragraph>{details2}</Typography>
   </>

@@ -70,7 +70,7 @@ const Home = () => {
             style={{ justifyContent: 'center', alignItems: 'center' }}
           >
             <Chip
-              onClick={() => window.open('https://j.page/mint')}
+              onClick={() => window.open('/mint')}
               color="primary"
               avatar={
                 <Avatar
