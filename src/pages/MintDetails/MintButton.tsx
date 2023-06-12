@@ -1,26 +1,24 @@
 import { memo, useCallback, useEffect } from 'react';
-import { usePrepareContractWrite, useContractWrite, useWaitForTransaction } from 'wagmi';
+import {
+  usePrepareContractWrite,
+  useContractWrite,
+  useWaitForTransaction,
+  useAccount,
+  useBalance,
+} from 'wagmi';
 import { Button } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
-import { mintConfig, makeBatchMintConfig, transactionStateChangeHandler } from './data/contracts';
+import {
+  mintConfig,
+  makeBatchMintConfig,
+  transactionStateChangeHandler,
+  hasSufficientFunds,
+} from './data/contracts';
 
 interface Props {
   quantity: number;
 }
-
-const getErrorMsg = (configError: any, writeError: any, waitError: any) => {
-  if (configError) {
-    switch (configError.shortMessage) {
-      case 'The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account.':
-        return 'Insufficient Funds';
-      default:
-        return 'Error';
-    }
-  }
-
-  return 'Error';
-};
 
 const BatchMint = memo(({ quantity }: Props) => {
   const { config, error: configError }: any = usePrepareContractWrite(
@@ -40,7 +38,6 @@ const BatchMint = memo(({ quantity }: Props) => {
     [dispatch, data, error, status, waitData, waitError]
   );
   const hasError = !!(error || waitError || configError);
-  const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
 
   // Reset the transaction if the user rejects the transaction
   if (error && error.shortMessage === 'User rejected the request.') {
@@ -60,7 +57,7 @@ const BatchMint = memo(({ quantity }: Props) => {
       disabled={hasError}
       onClick={() => write?.()}
     >
-      {hasError ? errorMsg : 'Mint'}
+      {hasError ? 'Error' : 'Mint'}
     </Button>
   );
 });
@@ -81,7 +78,6 @@ const SingleMint = () => {
     [dispatch, data, error, status, waitData, waitError]
   );
   const hasError = !!(error || waitError || configError);
-  const errorMsg = hasError ? getErrorMsg(configError, error, waitError) : '';
 
   // Reset the transaction if the user rejects the transaction
   if (error && error.shortMessage === 'User rejected the request.') {
@@ -101,13 +97,27 @@ const SingleMint = () => {
       disabled={hasError}
       onClick={() => write?.()}
     >
-      {hasError ? errorMsg : 'Mint'}
+      {hasError ? 'Error' : 'Mint'}
     </Button>
   );
 };
 
+const InsufficientFunds = () => (
+  <Button fullWidth size="large" type="submit" variant="contained" disabled>
+    Insufficient Funds
+  </Button>
+);
+
 const MintButton = ({ quantity }: Props) => {
-  return quantity === 1 ? <SingleMint /> : <BatchMint quantity={quantity} />;
+  const { address } = useAccount();
+  const { data: balance } = useBalance({ address });
+  const sufficientFunds: boolean = hasSufficientFunds(
+    quantity,
+    balance ? balance.value : BigInt(0)
+  );
+  const mintButton = quantity === 1 ? <SingleMint /> : <BatchMint quantity={quantity} />;
+
+  return !sufficientFunds ? <InsufficientFunds /> : mintButton;
 };
 
 export default memo(MintButton);
