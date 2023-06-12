@@ -7,7 +7,8 @@ const CARDS = [
   {
     icon: ' /assets/icons/home/ic_design.svg',
     title: 'Backwards & Forwards Compatible',
-    description: 'Both new and existing ERC-721 NFT collections can reduce gas costs for users and builders with J.Page Overlay.',
+    description:
+      'Both new and existing ERC-721 NFT collections can reduce gas costs for users and builders with J.Page Overlay.',
   },
   {
     icon: ' /assets/icons/home/ic_make_brand.svg',
@@ -68,6 +69,30 @@ const Home = () => {
             direction="row"
             style={{ justifyContent: 'center', alignItems: 'center' }}
           >
+            <Chip
+              onClick={() => window.open('https://j.page/mint')}
+              color="primary"
+              avatar={
+                <Avatar
+                  srcSet="/assets/icons/components/ic_art.svg"
+                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
+                />
+              }
+              style={{ fontWeight: 'bold' }}
+              label="Mint"
+            />
+            <Chip
+              color="warning"
+              onClick={() => window.open('https://docs.j.page', '_blank')}
+              avatar={
+                <Avatar
+                  srcSet="/assets/icons/files/ic_file.svg"
+                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
+                />
+              }
+              style={{ fontWeight: 'bold', color: '#fff' }}
+              label="Docs"
+            />
             <TwitterStyledChip
               onClick={() => window.open('https://twitter.com/jpvge', '_blank')}
               avatar={

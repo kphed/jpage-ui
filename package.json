@@ -2,6 +2,7 @@
   "name": "jpage-ui",
   "author": "kphed",
   "version": "1.0.0",
+  "homepage": "/",
   "description": "JPAGE UI",
   "private": true,
   "scripts": {

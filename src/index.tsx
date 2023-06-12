@@ -34,7 +34,7 @@ const { chains, publicClient } = configureChains(
   [
     jsonRpcProvider({
       rpc: () => ({
-        http: process.env.REACT_APP_RPC_URL || 'http://localhost:8545',
+        http: 'https://eth-mainnet.g.alchemy.com/v2/pr98FKjypoAURhIxrrRZwvKpBpJq2QDu',
       }),
     }),
   ]
