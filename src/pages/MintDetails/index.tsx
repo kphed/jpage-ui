@@ -34,7 +34,7 @@ const MintDetails = () => {
   const { address } = useAccount();
   const { data: nextId, refetch: nextIdRefetch }: any = useContractRead(nextIdConfig);
   const { data: balance, refetch: balanceOfRefetch }: any = useContractRead(
-    makeBalanceOfConfig(address)
+    makeBalanceOfConfig(address || '0x0000000000000000000000000000000000000000')
   );
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();

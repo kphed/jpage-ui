@@ -43,7 +43,7 @@ const Connected = ({ ownedIds }: any) =>
   );
 
 const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
+  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress || '0x0000000000000000000000000000000000000000'));
   const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const onMintEvent = () => refetch();
 
