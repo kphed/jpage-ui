@@ -1,0 +1,10 @@
+import { SettingsValueProps } from './types';
+
+export const defaultSettings: SettingsValueProps = {
+  themeMode: 'dark',
+  themeDirection: 'ltr',
+  themeContrast: 'default',
+  themeLayout: 'horizontal',
+  themeColorPresets: 'default',
+  themeStretch: false,
+};

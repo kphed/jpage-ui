@@ -1,13 +1,18 @@
 import '@rainbow-me/rainbowkit/styles.css';
 
 import type { AppProps } from 'next/app';
-import Image from 'next/image';
 import { getDefaultWallets, RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit';
 import { configureChains, createConfig, WagmiConfig } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
 import { alchemyProvider } from 'wagmi/providers/alchemy';
 import { infuraProvider } from 'wagmi/providers/infura';
 import { publicProvider } from 'wagmi/providers/public';
+import { Provider as ReduxProvider } from 'react-redux';
+import { PersistGate } from 'redux-persist/lib/integration/react';
+import { store, persistor } from './redux/store';
+import ThemeProvider from './theme';
+import ThemeSettings from './theme/settings/ThemeSettings';
+import SnackbarProvider from './components/snackbar';
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet],
@@ -54,7 +59,17 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           overlayBlur: 'small',
         })}
       >
-        <Component {...pageProps} />
+        <ReduxProvider store={store}>
+          <PersistGate loading={null} persistor={persistor}>
+            <ThemeProvider>
+              <ThemeSettings>
+                <SnackbarProvider>
+                  <Component {...pageProps} />
+                </SnackbarProvider>
+              </ThemeSettings>
+            </ThemeProvider>
+          </PersistGate>
+        </ReduxProvider>
       </RainbowKitProvider>
     </WagmiConfig>
   );
