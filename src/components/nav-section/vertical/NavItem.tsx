@@ -71,7 +71,7 @@ const NavItem = ({ item, depth, open, active, isExternalLink, ...other }: NavIte
 
     // Default
     return (
-      <Link component={RouterLink} to={path} underline="none">
+      <Link component={RouterLink} to={path} underline="none" reloadDocument>
         {renderContent}
       </Link>
     );
