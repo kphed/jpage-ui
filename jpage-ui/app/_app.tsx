@@ -10,9 +10,6 @@ import { publicProvider } from 'wagmi/providers/public';
 import { Provider as ReduxProvider } from 'react-redux';
 import { PersistGate } from 'redux-persist/lib/integration/react';
 import { store, persistor } from './redux/store';
-import ThemeProvider from './theme';
-import ThemeSettings from './theme/settings/ThemeSettings';
-import SnackbarProvider from './components/snackbar';
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet],
@@ -61,13 +58,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       >
         <ReduxProvider store={store}>
           <PersistGate loading={null} persistor={persistor}>
-            <ThemeProvider>
-              <ThemeSettings>
-                <SnackbarProvider>
-                  <Component {...pageProps} />
-                </SnackbarProvider>
-              </ThemeSettings>
-            </ThemeProvider>
+            <Component {...pageProps} />
           </PersistGate>
         </ReduxProvider>
       </RainbowKitProvider>
