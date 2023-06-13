@@ -10,6 +10,7 @@ import { HEADER } from '../../config-global';
 import Logo from '../../components/logo';
 import Iconify from '../../pages/Iconify';
 import { useSnackbar } from '../../components/snackbar';
+import { NavSectionHorizontal } from '../../components/nav-section';
 
 const styles = {
   logo: { mr: 5 },
@@ -21,9 +22,24 @@ const styles = {
   },
 };
 
+const navConfig = [
+  {
+    subheader: 'Main',
+    items: [
+      { title: 'Mint', path: '/mint' },
+      { title: 'Profile', path: '/profile' },
+    ],
+  },
+];
+
 const HeaderContent = memo(({ isDesktop, onOpenNav }: any) => (
   <>
-    {isDesktop && <Logo sx={styles.logo} />}
+    {isDesktop && (
+      <>
+        <Logo sx={styles.logo} />
+        <NavSectionHorizontal data={navConfig} />
+      </>
+    )}
     {!isDesktop && (
       <IconButton onClick={onOpenNav} sx={styles.iconButton}>
         <Iconify icon="eva:menu-2-fill" />

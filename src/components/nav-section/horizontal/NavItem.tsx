@@ -17,7 +17,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
         depth={depth}
         active={active}
         disabled={disabled}
-        style={{ padding: 14, height: 42 }}
+        style={{ padding: 14, height: 40 }}
         {...other}
       >
         {icon && <StyledIcon>{icon}</StyledIcon>}
@@ -28,6 +28,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
             noWrap: true,
             component: 'span',
             variant: active ? 'subtitle2' : 'body2',
+            fontSize: '16px'
           }}
         />
 
