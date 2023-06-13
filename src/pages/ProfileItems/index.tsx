@@ -1,13 +1,17 @@
 import { memo } from 'react';
-import { useContractRead } from 'wagmi';
+import { useContractRead, useContractEvent } from 'wagmi';
 import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItem from './ProfileItem';
-import { makeOwnedIdsConfig, idsBufferParser } from './data/contracts';
+import { makeOwnedIdsConfig, idsBufferParser, mintEventConfig, batchMintEventConfig } from './data/contracts';
 
 const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
+  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
   const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const onMintEvent = () => refetch();
+
+  useContractEvent(mintEventConfig(onMintEvent));
+  useContractEvent(batchMintEventConfig(onMintEvent));
 
   return ownedIds ? (
     <ProfileItemsGrid items={ownedIds}>
