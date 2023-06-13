@@ -10,15 +10,14 @@ import {
   batchMintEventConfig,
 } from './data/contracts';
 
-const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
-  const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
-  const onMintEvent = () => refetch();
+const NotConnected = () => (
+  <Box style={{ display: 'flex' }} justifyContent="center">
+    <Typography align="center">Your account is not connected.</Typography>
+  </Box>
+);
 
-  useContractEvent(mintEventConfig(onMintEvent));
-  useContractEvent(batchMintEventConfig(onMintEvent));
-
-  return ownedIds ? (
+const Connected = ({ ownedIds }: any) =>
+  ownedIds ? (
     <ProfileItemsGrid items={ownedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
         const productRow = data[rowIndex];
@@ -42,6 +41,16 @@ const ProfileItems = ({ accountAddress }: any) => {
       <Typography align="center">The connected account does not have any J.Page Tokens.</Typography>
     </Box>
   );
+
+const ProfileItems = ({ accountAddress }: any) => {
+  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
+  const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const onMintEvent = () => refetch();
+
+  useContractEvent(mintEventConfig(onMintEvent));
+  useContractEvent(batchMintEventConfig(onMintEvent));
+
+  return accountAddress ? <Connected ownedIds={ownedIds} /> : <NotConnected />;
 };
 
 export default memo(ProfileItems);
