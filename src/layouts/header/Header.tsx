@@ -11,6 +11,7 @@ import Logo from '../../components/logo';
 import Iconify from '../../pages/Iconify';
 import { useSnackbar } from '../../components/snackbar';
 import { NavSectionHorizontal } from '../../components/nav-section';
+import navConfig from '../nav/config-navigation';
 
 const styles = {
   logo: { mr: 5 },
@@ -21,16 +22,6 @@ const styles = {
     px: { lg: 5 },
   },
 };
-
-const navConfig = [
-  {
-    subheader: 'Main',
-    items: [
-      { title: 'Mint', path: '/mint' },
-      { title: 'Profile', path: '/profile' },
-    ],
-  },
-];
 
 const HeaderContent = memo(({ isDesktop, onOpenNav }: any) => (
   <>
