@@ -3,7 +3,12 @@ import { useContractRead, useContractEvent } from 'wagmi';
 import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItem from './ProfileItem';
-import { makeOwnedIdsConfig, idsBufferParser, mintEventConfig, batchMintEventConfig } from './data/contracts';
+import {
+  makeOwnedIdsConfig,
+  idsBufferParser,
+  mintEventConfig,
+  batchMintEventConfig,
+} from './data/contracts';
 
 const ProfileItems = ({ accountAddress }: any) => {
   const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress));
@@ -24,7 +29,7 @@ const ProfileItems = ({ accountAddress }: any) => {
             {product ? (
               <ProfileItem
                 id={product}
-                name={`J.Page Rumas #${product}`}
+                name={`Rumas #${product}`}
                 image="/assets/mint/unrevealed.png"
               />
             ) : null}
