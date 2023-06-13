@@ -32,7 +32,7 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
 
 const { connectors } = getDefaultWallets({
   appName: 'J.Page',
-  projectId: 'jpage',
+  projectId: '36061741206ba03678c4c74e88801d6b',
   chains,
 });
 
