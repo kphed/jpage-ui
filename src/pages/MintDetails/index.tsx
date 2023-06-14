@@ -8,6 +8,7 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
+import { rumasFrontPage, rumasFrontPageReader, mintPrice, maxSupply } from './data/constants';
 import { nextIdConfig, mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
 import { balanceOfConfig } from '../../contracts/frontPageReader';
 
@@ -22,11 +23,6 @@ const styles = {
   mintDetails: { textTransform: 'uppercase', mt: 1 },
   divider: { borderStyle: 'dashed' },
 };
-
-const rumasFrontPage: `0x${string}` = '0xBaB2a8210F788E30972F085831498A01CF0C36E7';
-const rumasFrontPageReader: `0x${string}` = '0xc5f0ac87d1c80651434afad4635a48d726e8527f';
-const mintPrice = '0.069';
-const maxSupply = '12345';
 
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);

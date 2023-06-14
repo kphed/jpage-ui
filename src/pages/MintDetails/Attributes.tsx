@@ -1,7 +1,33 @@
 import { memo } from 'react';
 import { Stack, Typography } from '@mui/material';
 import Label from '../../components/label';
-import { attributes } from './data/constants';
+
+const attributes = [
+  {
+    trait_type: 'Blessing',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Background',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Face',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Glasses',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Hat',
+    value: 'Unrevealed',
+  },
+  {
+    trait_type: 'Shell',
+    value: 'Unrevealed',
+  },
+];
 
 const styles = {
   typography: { color: 'text.secondary' },
@@ -36,7 +62,7 @@ const Attributes = () => (
             </Label>
           </div>
         </Stack>
-      )
+      );
     })}
   </>
 );

@@ -6,23 +6,21 @@ import {
   useAccount,
   useBalance,
 } from 'wagmi';
+import { parseEther } from 'viem';
 import { Button } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
-import {
-  mintConfig,
-  makeBatchMintConfig,
-  transactionStateChangeHandler,
-  hasSufficientFunds,
-} from './data/contracts';
+import { rumasFrontPage, mintPrice } from './data/constants';
+import { mintConfig, batchMintConfig } from '../../contracts/frontPage';
+import { transactionStateChangeHandler } from '../../contracts/utils';
 
-interface Props {
-  quantity: number;
-}
+const hasSufficientFunds = (quantity: number = 1, balance: bigint = BigInt(0)) => {
+  return balance === BigInt(0) ? false : !!(balance > BigInt(quantity) * parseEther(mintPrice));
+};
 
-const BatchMint = memo(({ quantity }: Props) => {
+const BatchMint = memo(({ quantity }: any) => {
   const { config, error: configError }: any = usePrepareContractWrite(
-    makeBatchMintConfig(quantity)
+    batchMintConfig(rumasFrontPage, quantity, mintPrice)
   );
   const { data, error, status, write, reset }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
@@ -63,7 +61,9 @@ const BatchMint = memo(({ quantity }: Props) => {
 });
 
 const SingleMint = () => {
-  const { config, error: configError }: any = usePrepareContractWrite(mintConfig);
+  const { config, error: configError }: any = usePrepareContractWrite(
+    mintConfig(rumasFrontPage, mintPrice)
+  );
   const { data, error, status, write, reset }: any = useContractWrite(config);
   const { data: waitData, error: waitError }: any = useWaitForTransaction({
     hash: data?.hash,
@@ -108,13 +108,10 @@ const InsufficientFunds = () => (
   </Button>
 );
 
-const MintButton = ({ quantity }: Props) => {
+const MintButton = ({ quantity }: any) => {
   const { address } = useAccount();
   const { data: balance } = useBalance({ address });
-  const sufficientFunds: boolean = hasSufficientFunds(
-    quantity,
-    balance ? balance.value : BigInt(0)
-  );
+  const sufficientFunds: boolean = hasSufficientFunds(quantity, balance && balance.value);
   const mintButton = quantity === 1 ? <SingleMint /> : <BatchMint quantity={quantity} />;
 
   return !sufficientFunds ? <InsufficientFunds /> : mintButton;

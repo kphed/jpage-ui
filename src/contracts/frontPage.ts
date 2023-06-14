@@ -20,7 +20,7 @@ export const nextIdConfig = (contractAddress: `0x${string}`) => ({
   functionName: 'nextId',
 });
 
-export const mintConfig = (contractAddress: `0x${string}`, value: `${number}`) => ({
+export const mintConfig: any = (contractAddress: `0x${string}`, mintPrice: `${number}`) => ({
   address: contractAddress,
   abi: [
     {
@@ -32,13 +32,13 @@ export const mintConfig = (contractAddress: `0x${string}`, value: `${number}`) =
     },
   ],
   functionName: 'mint',
-  value: parseEther(value),
+  value: parseEther(mintPrice),
 });
 
-export const batchMintConfig = (
+export const batchMintConfig: any = (
   contractAddress: `0x${string}`,
   quantity: number,
-  value: `${number}`
+  mintPrice: `${number}`
 ) => ({
   address: contractAddress,
   abi: [
@@ -58,7 +58,7 @@ export const batchMintConfig = (
   ],
   args: [quantity],
   functionName: 'batchMint',
-  value: parseEther(value) * BigInt(quantity),
+  value: BigInt(quantity) * parseEther(mintPrice),
 });
 
 export const mintEventConfig = (contractAddress: `0x${string}`, listener: any) => ({

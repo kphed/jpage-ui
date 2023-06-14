@@ -1,32 +1,4 @@
-export const description = `Dive into Rumas, a technicolor collection where each blessed talisman is an invitation to join our team on a journey to make NFTs more efficient, composable, and extensible. Acquire 1 or all 7 colors, and anticipate on-chain blessings when we launch on our production release on mainnet.`;
-
-export const details1 = `Rumas is more than just our official NFT collection, it's also the first to use J.Page Overlay: contracts which mint ERC-721 mirrored and secured tokens to achieve gas cost savings of up to 80%.`;
-
-export const details2 = `Witness the future, today, by minting and/or trading Rumas via our NFT marketplace on June 16 and be a part of our production launch!`;
-
-export const attributes = [
-  {
-    trait_type: 'Blessing',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Background',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Face',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Glasses',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Hat',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Shell',
-    value: 'Unrevealed',
-  },
-];
+export const rumasFrontPage: `0x${string}` = '0xBaB2a8210F788E30972F085831498A01CF0C36E7';
+export const rumasFrontPageReader: `0x${string}` = '0xc5f0ac87d1c80651434afad4635a48d726e8527f';
+export const mintPrice = '0.069';
+export const maxSupply = '12345';

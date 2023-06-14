@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Stack, IconButton } from '@mui/material';
 import Iconify from '../Iconify';
-import { maxSupply } from './data/contracts';
+import { maxSupply } from './data/constants';
 
 interface Props {
   quantity: number;
