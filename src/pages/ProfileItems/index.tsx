@@ -3,12 +3,16 @@ import { useContractRead, useContractEvent } from 'wagmi';
 import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItemCard from './ProfileItemCard';
-import {
-  makeOwnedIdsConfig,
-  idsBufferParser,
-  mintEventConfig,
-  batchMintEventConfig,
-} from './data/contracts';
+import { mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
+import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
+import { ownedIdsConfig } from '../../contracts/frontPageReader';
+
+const idsBufferParser = (ids: string) => {
+  return ids
+    .slice(2)
+    .match(/.{1,64}/g)
+    ?.map((id) => parseInt(id, 16));
+};
 
 const NotConnected = () => (
   <Box style={{ display: 'flex' }} justifyContent="center">
@@ -44,13 +48,13 @@ const Connected = ({ ownedIds }: any) =>
 
 const ProfileItems = ({ accountAddress }: any) => {
   const { data: ownedIdsData, refetch }: any = useContractRead(
-    makeOwnedIdsConfig(accountAddress || '0x0000000000000000000000000000000000000000')
+    ownedIdsConfig(rumasFrontPageReader, accountAddress)
   );
   const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const onMintEvent = () => refetch();
 
-  useContractEvent(mintEventConfig(onMintEvent));
-  useContractEvent(batchMintEventConfig(onMintEvent));
+  useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
+  useContractEvent(batchMintEventConfig(rumasFrontPage, onMintEvent));
 
   return accountAddress ? <Connected ownedIds={ownedIds} /> : <NotConnected />;
 };

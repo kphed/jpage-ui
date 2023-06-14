@@ -28,7 +28,10 @@ export const balanceOfConfig: any = (
   args: [owner],
 });
 
-export const ownedIdsConfig = (contractAddress: `0x${string}`, owner: `0x${string}`) => ({
+export const ownedIdsConfig = (
+  contractAddress: `0x${string}`,
+  owner: `0x${string}` = '0x0000000000000000000000000000000000000000'
+) => ({
   address: contractAddress,
   abi: [
     {
