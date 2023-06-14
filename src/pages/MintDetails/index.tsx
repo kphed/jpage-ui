@@ -8,7 +8,7 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import { rumasFrontPage, rumasFrontPageReader, mintPrice, maxSupply } from './data/constants';
+import { rumasFrontPage, rumasFrontPageReader, mintPrice, maxSupply } from '../../contracts/constants';
 import { nextIdConfig, mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
 import { balanceOfConfig } from '../../contracts/frontPageReader';
 

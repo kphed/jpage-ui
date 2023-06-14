@@ -10,7 +10,7 @@ import { parseEther } from 'viem';
 import { Button } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setInfo, setSuccess, setError, clearSnackbar } from '../../redux/slices/snackbar';
-import { rumasFrontPage, mintPrice } from './data/constants';
+import { rumasFrontPage, mintPrice } from '../../contracts/constants';
 import { mintConfig, batchMintConfig } from '../../contracts/frontPage';
 import { transactionStateChangeHandler } from '../../contracts/utils';
 
