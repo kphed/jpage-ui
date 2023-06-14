@@ -13,8 +13,16 @@ const marshallGridData = (data: any[], columnCount: any) => {
 };
 
 const calculateGridColumnCount = (width: any) => {
+  if (width >= 1800) {
+    return 7;
+  }
+
+  if (width >= 1600) {
+    return 6;
+  }
+
   if (width >= 1400) {
-    return 4;
+    return 5;
   }
 
   if (width >= 1120) {
@@ -33,81 +41,61 @@ const calculateGridColumnCount = (width: any) => {
 };
 
 const calculateGridRowHeight = (width: any) => {
-  console.log('width', width);
+  // XL
+  if (width >= 2000) {
+    return 410 + ((width - 2000) / 100) * 25;
+  }
+
+  if (width >= 1800) {
+    return 390 + ((width - 1800) / 100) * 25;
+  }
+
+  if (width >= 1600) {
+    return 390 + ((width - 1600) / 100) * 25;
+  }
+
+  if (width >= 1400) {
+    return 400 + ((width - 1400) / 100) * 25;
+  }
 
   // LG
-  if (width >= 1820) {
-    return 530 + ((width - 1820) / 100) * 25;
-  }
-
-  if (width >= 1620) {
-    return 510 + ((width - 1620) / 100) * 25;
-  }
-
   if (width >= 1320) {
-    return 440 + ((width - 1220) / 100) * 25;
+    return 440 + ((width - 1320) / 100) * 25;
   }
 
   if (width >= 1240) {
-    return 450 + ((width - 1240) / 20) * 5;
+    return 425 + ((width - 1240) / 20) * 5;
   }
 
   // MD
   if (width >= 1120) {
-    return 430 + ((width - 1120) / 20) * 5;
-  }
-
-  if (width >= 1020) {
-    return 470 + ((width - 1020) / 20) * 5;
+    return 390 + ((width - 1120) / 20) * 5;
   }
 
   if (width >= 860) {
-    return 430 + ((width - 860) / 20) * 7.5;
+    return 400 + ((width - 860) / 20) * 7.5;
   }
 
   if (width >= 820) {
-    return 430 + ((width - 820) / 20) * 10;
+    return 380 + ((width - 820) / 20) * 10;
   }
 
   // SM
-  if (width >= 720) {
-    return 480 + ((width - 720) / 20) * 10;
-  }
-
-  if (width >= 620) {
-    return 450 + ((width - 620) / 20) * 10;
-  }
-
   if (width >= 520) {
-    return 420 + ((width - 520) / 20) * 10;
+    return 375 + ((width - 520) / 20) * 10;
+  }
+
+  // SM-XS
+  if (width >= 360) {
+    return 460 + ((width - 380) / 20) * 10;
   }
 
   // XS
-  if (width >= 500) {
-    return 560 + ((width - 500) / 20) * 20;
-  }
-
-  if (width >= 460) {
-    return 540 + ((width - 460) / 20) * 20;
-  }
-
-  if (width >= 400) {
-    return 500 + ((width - 400) / 20) * 20;
-  }
-
-  if (width >= 360) {
-    return 470 + ((width - 360) / 20) * 20;
-  }
-
-  if (width >= 320) {
-    return 450 + ((width - 320) / 20) * 20;
-  }
-
   if (width >= 280) {
-    return 430 + ((width - 280) / 20) * 20;
+    return 400 + ((width - 280) / 20) * 20;
   }
 
-  return 420;
+  return 400;
 };
 
 const styles = {

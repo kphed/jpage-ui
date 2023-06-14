@@ -1,29 +1,26 @@
 import { memo } from 'react';
 import { alpha, styled } from '@mui/material/styles';
-import { Box, Card, Avatar, Divider, Typography, Stack, IconButton } from '@mui/material';
-// utils
-import { fShortenNumber } from '../../utils/formatNumber';
-import SvgColor from '../../components/svg-color';
-import Iconify from '../Iconify';
+import { Box, Card, Avatar, Divider, Typography, Stack } from '@mui/material';
 import ProfileItemCardImage from './ProfileItemCardImage';
 
-const _socials = [
-  {
-    name: 'User 1',
-    color: '#00AB55',
-    icon: 'mdi:home',
+const styles = {
+  avatar: {
+    width: 64,
+    height: 64,
+    zIndex: 11,
+    left: 0,
+    right: 0,
+    bottom: -32,
+    mx: 'auto',
+    position: 'absolute',
   },
-  {
-    name: 'User 2',
-    color: '#00AB55',
-    icon: 'mdi:home',
-  },
-  {
-    name: 'User 3',
-    color: '#00AB55',
-    icon: 'mdi:home',
-  },
-];
+  name: { mt: 6, mb: 0.5 },
+  id: { color: 'text.secondary' },
+  buttonStack: { mt: 1, mb: 3 },
+  divider: { borderStyle: 'dashed' },
+  textGrid: { py: 3 },
+  text: { mb: 1, color: 'text.disabled' },
+};
 
 const StyledOverlay = styled('div')(({ theme }) => ({
   top: 0,
@@ -36,61 +33,32 @@ const StyledOverlay = styled('div')(({ theme }) => ({
 }));
 
 const ProfileItemCard = ({ id, name, image }: any) => {
-  const cover = 'Cover';
-  const role = 'Role';
-  const avatarUrl = '/assets/mint/unrevealed.png';
-  const follower = 1;
-  const following = 2;
-  const totalPosts = 3;
+  const price = 0;
+  const last = 0;
+  const rarity = 'N/A';
 
   return (
     <Card sx={{ textAlign: 'center' }}>
       <Box sx={{ position: 'relative' }}>
-        <SvgColor
-          src="/assets/shape_avatar.svg"
-          sx={{
-            width: 144,
-            height: 62,
-            zIndex: 10,
-            left: 0,
-            right: 0,
-            bottom: -26,
-            mx: 'auto',
-            position: 'absolute',
-            color: 'background.paper',
-          }}
-        />
-
-        <Avatar
-          alt="Alt"
-          src={avatarUrl}
-          sx={{
-            width: 64,
-            height: 64,
-            zIndex: 11,
-            left: 0,
-            right: 0,
-            bottom: -32,
-            mx: 'auto',
-            position: 'absolute',
-          }}
-        />
-
+        <Avatar alt={name} src="/assets/mint/unrevealed.png" sx={styles.avatar} />
         <StyledOverlay />
-
-        <ProfileItemCardImage src="/assets/mint/rumas_banner.png" alt={cover} ratio="16/9" />
+        <ProfileItemCardImage
+          src="/assets/mint/rumas_banner.png"
+          alt={`${name} banner`}
+          ratio="16/9"
+        />
       </Box>
 
-      <Typography variant="subtitle1" sx={{ mt: 6, mb: 0.5 }}>
+      <Typography variant="subtitle1" sx={styles.name}>
         {name}
       </Typography>
 
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" sx={styles.id}>
         #{id}
       </Typography>
 
-      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ mt: 1, mb: 3 }}>
-        {_socials.map((social) => (
+      <Stack direction="row" alignItems="center" justifyContent="center" sx={styles.buttonStack}>
+        {/* {_socials.map((social) => (
           <IconButton
             key={social.name}
             sx={{
@@ -102,32 +70,32 @@ const ProfileItemCard = ({ id, name, image }: any) => {
           >
             <Iconify icon={social.icon} />
           </IconButton>
-        ))}
+        ))} */}
       </Stack>
 
-      <Divider sx={{ borderStyle: 'dashed' }} />
+      <Divider sx={styles.divider} />
 
-      <Box display="grid" gridTemplateColumns="repeat(3, 1fr)" sx={{ py: 3 }}>
+      <Box display="grid" gridTemplateColumns="repeat(3, 1fr)" sx={styles.textGrid}>
         <div>
-          <Typography variant="caption" component="div" sx={{ mb: 0.75, color: 'text.disabled' }}>
+          <Typography variant="caption" component="div" sx={styles.text}>
             Price
           </Typography>
-          <Typography variant="subtitle1">{fShortenNumber(follower)}</Typography>
+          <Typography variant="subtitle1">{price} ETH</Typography>
         </div>
 
         <div>
-          <Typography variant="caption" component="div" sx={{ mb: 0.75, color: 'text.disabled' }}>
+          <Typography variant="caption" component="div" sx={styles.text}>
             Last Sale
           </Typography>
 
-          <Typography variant="subtitle1">0 ETH</Typography>
+          <Typography variant="subtitle1">{last} ETH</Typography>
         </div>
 
         <div>
-          <Typography variant="caption" component="div" sx={{ mb: 0.75, color: 'text.disabled' }}>
+          <Typography variant="caption" component="div" sx={styles.text}>
             Rarity
           </Typography>
-          <Typography variant="subtitle1">N/A</Typography>
+          <Typography variant="subtitle1">{rarity}</Typography>
         </div>
       </Box>
     </Card>

@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useContractRead, useContractEvent } from 'wagmi';
 import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
-import ProfileItem from './ProfileItem';
+import ProfileItemCard from './ProfileItemCard';
 import {
   makeOwnedIdsConfig,
   idsBufferParser,
@@ -26,9 +26,9 @@ const Connected = ({ ownedIds }: any) =>
         return (
           <div style={{ ...style, padding: 12 }}>
             {product ? (
-              <ProfileItem
+              <ProfileItemCard
                 id={product}
-                name={`Rumas #${product}`}
+                name="J.Page Rumas"
                 image="/assets/mint/unrevealed.png"
               />
             ) : null}
@@ -43,7 +43,9 @@ const Connected = ({ ownedIds }: any) =>
   );
 
 const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData, refetch }: any = useContractRead(makeOwnedIdsConfig(accountAddress || '0x0000000000000000000000000000000000000000'));
+  const { data: ownedIdsData, refetch }: any = useContractRead(
+    makeOwnedIdsConfig(accountAddress || '0x0000000000000000000000000000000000000000')
+  );
   const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const onMintEvent = () => refetch();
 
