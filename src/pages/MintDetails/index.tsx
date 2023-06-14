@@ -8,14 +8,8 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import {
-  nextIdConfig,
-  mintPrice,
-  mintEventConfig,
-  batchMintEventConfig,
-  maxSupply,
-  makeBalanceOfConfig,
-} from './data/contracts';
+import { nextIdConfig, mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
+import { balanceOfConfig } from '../../contracts/frontPageReader';
 
 const styles = {
   stack: {
@@ -29,12 +23,19 @@ const styles = {
   divider: { borderStyle: 'dashed' },
 };
 
+const rumasFrontPage: `0x${string}` = '0xBaB2a8210F788E30972F085831498A01CF0C36E7';
+const rumasFrontPageReader: `0x${string}` = '0xc5f0ac87d1c80651434afad4635a48d726e8527f';
+const mintPrice = '0.069';
+const maxSupply = '12345';
+
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const { address } = useAccount();
-  const { data: nextId, refetch: nextIdRefetch }: any = useContractRead(nextIdConfig);
+  const { data: nextId, refetch: nextIdRefetch }: any = useContractRead(
+    nextIdConfig(rumasFrontPage)
+  );
   const { data: balance, refetch: balanceOfRefetch }: any = useContractRead(
-    makeBalanceOfConfig(address || '0x0000000000000000000000000000000000000000')
+    balanceOfConfig(rumasFrontPageReader, address)
   );
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();
@@ -45,8 +46,8 @@ const MintDetails = () => {
     balanceOfRefetch();
   };
 
-  useContractEvent(mintEventConfig(onMintEvent));
-  useContractEvent(batchMintEventConfig(onMintEvent));
+  useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
+  useContractEvent(batchMintEventConfig(rumasFrontPage, onMintEvent));
 
   return (
     <Stack spacing={3} sx={styles.stack}>
