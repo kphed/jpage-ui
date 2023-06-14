@@ -88,3 +88,97 @@ export const batchMintEventConfig = (contractAddress: `0x${string}`, listener: a
   eventName: 'BatchMint',
   listener,
 });
+
+export const listConfig = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint96',
+          name: 'price',
+          type: 'uint96',
+        },
+      ],
+      name: 'list',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  functionName: 'list',
+  args: [BigInt(id), parseEther(price)],
+});
+
+export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice: `${number}`) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint96',
+          name: 'newPrice',
+          type: 'uint96',
+        },
+      ],
+      stateMutability: 'nonpayable',
+      type: 'function',
+      name: 'edit',
+    },
+  ],
+  functionName: 'edit',
+  args: [id, parseEther(newPrice)],
+});
+
+export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+      ],
+      name: 'cancel',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  functionName: 'cancel',
+  args: [id],
+});
+
+export const buyConfig = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+      ],
+      name: 'buy',
+      outputs: [],
+      stateMutability: 'payable',
+      type: 'function',
+    },
+  ],
+  functionName: 'buy',
+  args: [id],
+  value: parseEther(price),
+});
