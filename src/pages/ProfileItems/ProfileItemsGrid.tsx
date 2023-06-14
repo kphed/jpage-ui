@@ -33,39 +33,81 @@ const calculateGridColumnCount = (width: any) => {
 };
 
 const calculateGridRowHeight = (width: any) => {
+  console.log('width', width);
+
   // LG
+  if (width >= 1820) {
+    return 530 + ((width - 1820) / 100) * 25;
+  }
+
+  if (width >= 1620) {
+    return 510 + ((width - 1620) / 100) * 25;
+  }
+
   if (width >= 1320) {
-    return 420 + ((width - 1220) / 100) * 25;
+    return 440 + ((width - 1220) / 100) * 25;
   }
 
   if (width >= 1240) {
-    return 425 + ((width - 1240) / 20) * 5;
+    return 450 + ((width - 1240) / 20) * 5;
   }
 
   // MD
   if (width >= 1120) {
-    return 390 + ((width - 1120) / 20) * 5;
+    return 430 + ((width - 1120) / 20) * 5;
+  }
+
+  if (width >= 1020) {
+    return 470 + ((width - 1020) / 20) * 5;
   }
 
   if (width >= 860) {
-    return 400 + ((width - 860) / 20) * 7.5;
+    return 430 + ((width - 860) / 20) * 7.5;
   }
 
   if (width >= 820) {
-    return 380 + ((width - 820) / 20) * 10;
+    return 430 + ((width - 820) / 20) * 10;
   }
 
   // SM
+  if (width >= 720) {
+    return 480 + ((width - 720) / 20) * 10;
+  }
+
+  if (width >= 620) {
+    return 450 + ((width - 620) / 20) * 10;
+  }
+
   if (width >= 520) {
-    return 375 + ((width - 520) / 20) * 10;
+    return 420 + ((width - 520) / 20) * 10;
   }
 
   // XS
-  if (width >= 280) {
-    return 400 + ((width - 280) / 20) * 20;
+  if (width >= 500) {
+    return 560 + ((width - 500) / 20) * 20;
   }
 
-  return 380;
+  if (width >= 460) {
+    return 540 + ((width - 460) / 20) * 20;
+  }
+
+  if (width >= 400) {
+    return 500 + ((width - 400) / 20) * 20;
+  }
+
+  if (width >= 360) {
+    return 470 + ((width - 360) / 20) * 20;
+  }
+
+  if (width >= 320) {
+    return 450 + ((width - 320) / 20) * 20;
+  }
+
+  if (width >= 280) {
+    return 430 + ((width - 280) / 20) * 20;
+  }
+
+  return 420;
 };
 
 const styles = {
