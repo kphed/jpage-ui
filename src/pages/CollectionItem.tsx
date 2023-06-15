@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import { useParams } from 'react-router-dom';
-import { useAccount } from 'wagmi';
-import { Stack, Divider, Typography, Button, Grid, Container } from '@mui/material';
-import Label from '../components/label';
-import Image from './Image';
+import { useContractRead } from 'wagmi';
+import { Container } from '@mui/material';
+import { rumasFrontPage } from '../contracts/constants';
+import { nextIdConfig } from '../contracts/frontPage';
+import Item from './Item';
 
-const attributes = [
+const unrevealedAttributes = [
   {
     trait_type: 'Blessing',
     value: 'Unrevealed',
@@ -34,87 +35,28 @@ const attributes = [
 
 const styles = {
   container: { paddingBottom: '48px' },
-  stack: {
-    p: (theme: any) => ({
-      md: theme.spacing(0, 5, 0, 2),
-    }),
-  },
-  link: { textDecoration: 'none' },
-  collectionTypography: { color: '#2065d1' },
-  mintDetails: { textTransform: 'uppercase', mt: 1 },
-  divider: { borderStyle: 'dashed' },
-  typography: { color: 'text.secondary' },
-  label: { textTransform: 'uppercase', mr: 'auto' },
+};
+
+// TODO: Replace with valid check
+const isValidCollection = (collectionAddress: string | `0x${string}`) => {
+  return collectionAddress.toLowerCase() === rumasFrontPage.toLowerCase();
 };
 
 const CollectionItem = () => {
-  const { collectionAddress, tokenId } = useParams();
-  const { address } = useAccount();
-
-  console.log('collectionAddress', collectionAddress);
-  console.log('tokenId', tokenId);
-  console.log('address', address);
+  const { collectionAddress = '0x', tokenId = '0' } = useParams();
+  const { data: nextId }: any = useContractRead(nextIdConfig(rumasFrontPage));
+  const parsedTokenId = parseInt(tokenId, 10);
+  const _isValidCollection = isValidCollection(collectionAddress);
+  const _isValidToken = parsedTokenId && BigInt(parsedTokenId) < nextId;
+  const isValid = _isValidCollection && _isValidToken;
+  const name = _isValidCollection ? 'J.Page Rumas' : 'Invalid Collection';
+  const id = _isValidToken ? `#${tokenId}` : 'Invalid Token ID';
+  const image = isValid ? '/assets/mint/unrevealed.png' : '/assets/invalid_item.png';
+  const attributes = isValid ? unrevealedAttributes : [];
 
   return (
     <Container maxWidth={false} style={styles.container}>
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6} lg={7}>
-          <Image alt="product" src="/assets/mint/unrevealed.png" ratio="1/1" />
-        </Grid>
-        <Grid item xs={12} md={6} lg={5}>
-          <Stack spacing={3} sx={styles.stack}>
-            <Stack spacing={2}>
-              <Stack>
-                <Typography variant="overline" component="div" sx={styles.collectionTypography}>
-                  Official J.Page Collection: Rumas
-                </Typography>
-                <Typography variant="h3">Beta Mint</Typography>
-                <Stack direction="row">
-                  <Label variant="soft" color="error" sx={{ ...styles.mintDetails, mr: 1 }}>
-                    0 Minted
-                  </Label>
-                  <Label variant="soft" color="info" sx={{ ...styles.mintDetails, mr: 1 }}>
-                    0 Supply
-                  </Label>
-                  <Label variant="soft" color="success" sx={styles.mintDetails}>
-                    0 Owned By You
-                  </Label>
-                </Stack>
-              </Stack>
-              <Stack direction="column" spacing={2}>
-                <Typography variant="h5">Price: 0 ETH</Typography>
-              </Stack>
-            </Stack>
-            <Button fullWidth size="large" type="submit" variant="contained" onClick={() => null}>
-              Test
-            </Button>
-            <Divider sx={styles.divider} />
-            <Typography variant="overline" sx={styles.typography}>
-              ATTRIBUTES
-            </Typography>
-
-            {attributes.map((attribute: any) => {
-              const { trait_type, value } = attribute;
-
-              return (
-                <Stack
-                  key={`${trait_type}: ${value}`}
-                  direction="row"
-                  alignItems="center"
-                  justifyContent="space-between"
-                >
-                  <Typography variant="subtitle2">{trait_type}</Typography>
-                  <div>
-                    <Label variant="soft" color="warning" sx={styles.label}>
-                      {value || 'None'}
-                    </Label>
-                  </div>
-                </Stack>
-              );
-            })}
-          </Stack>
-        </Grid>
-      </Grid>
+      <Item name={name} id={id} image={image} attributes={attributes} />
     </Container>
   );
 };
