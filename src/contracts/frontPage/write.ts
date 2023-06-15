@@ -134,3 +134,30 @@ export const buyConfig = (contractAddress: `0x${string}`, id: number, price: `${
   args: [id],
   value: parseEther(price),
 });
+
+export const transferConfig = (contractAddress: `0x${string}`, id: number, to: `0x${string}`) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+      ],
+      name: 'transfer',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  function: 'transfer',
+  args: [id, to],
+});
+
