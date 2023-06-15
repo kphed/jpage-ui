@@ -1,10 +1,11 @@
 import { memo } from 'react';
 import { useAccount, useContractRead } from 'wagmi';
+import { formatUnits } from 'viem';
 import { Stack, Divider, Typography, Button, Grid } from '@mui/material';
 import Label from '../../components/label';
 import Image from '../../components/Image';
 import { rumasFrontPage } from '../../contracts/constants';
-import { ownerOfConfig } from '../../contracts/frontPage';
+import { ownerOfConfig, listingsConfig } from '../../contracts/frontPage';
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -34,6 +35,10 @@ const ItemOwner = ({ id }: any) => {
 };
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
+  const { data: listing }: any = useContractRead(listingsConfig(rumasFrontPage, id));
+  const isListed = listing && listing[1] !== BigInt(0);
+  const listingPrice = listing && formatUnits(listing[1], 18);
+
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6} lg={7}>
@@ -52,7 +57,9 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
               </Stack>
             </Stack>
             <Stack direction="column" spacing={2}>
-              <Typography variant="h5">Price: 0 ETH</Typography>
+              <Typography variant="h5">
+                Price: {isListed ? `${listingPrice} ETH` : 'N/A'}
+              </Typography>
             </Stack>
           </Stack>
           {attributes.length ? (

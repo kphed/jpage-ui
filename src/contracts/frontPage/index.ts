@@ -7,7 +7,7 @@ import {
   buyConfig,
   transferConfig,
 } from './write';
-import { nextIdConfig } from './read';
+import { nextIdConfig, ownerOfConfig, listingsConfig } from './read';
 import {
   mintEventConfig,
   batchMintEventConfig,
@@ -26,6 +26,8 @@ export {
   buyConfig,
   transferConfig,
   nextIdConfig,
+  ownerOfConfig,
+  listingsConfig,
   mintEventConfig,
   batchMintEventConfig,
   listEventConfig,
