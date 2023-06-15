@@ -22,17 +22,19 @@ const styles = {
   label: { textTransform: 'uppercase', mr: 'auto' },
 };
 
-const ItemOwner = ({ id }: any) => {
+const ItemOwner = memo(({ id, listingOwner }: any) => {
   const { address } = useAccount();
   const { data: ownerOf }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
-  const ownedByText = ownerOf ? `Owned By ${ownerOf === address ? 'You' : ownerOf}` : '';
+  const _ownerOf = listingOwner || ownerOf;
+  const isRedeemed = ownerOf === '0x0000000000000000000000000000000000000000';
+  const ownedByText = _ownerOf ? `Owned By ${_ownerOf === address ? 'You' : _ownerOf}` : '';
 
   return (
     <Label variant="soft" color="success" sx={styles.mintDetails}>
-      {ownedByText}
+      {isRedeemed ? 'Redeemed' : ownedByText}
     </Label>
   );
-};
+});
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const { data: listing }: any = useContractRead(listingsConfig(rumasFrontPage, id));
@@ -53,7 +55,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
               </Typography>
               <Typography variant="h3">#{id}</Typography>
               <Stack direction="row">
-                <ItemOwner id={id} />
+                <ItemOwner id={id} listingOwner={isListed ? listing[0] : ''} />
               </Stack>
             </Stack>
             <Stack direction="column" spacing={2}>
