@@ -5,25 +5,33 @@ import EditButton from './buttons/EditButton';
 import CancelButton from './buttons/CancelButton';
 import RedeemButton from './buttons/RedeemButton';
 import DepositButton from './buttons/DepositButton';
+import BuyButton from './buttons/BuyButton';
 
-const UnlistedButtons = () => (
+const UnlistedButtons = ({ connected }: any) => (
   <Stack direction="row" spacing={2}>
-    <ListButton />
-    <RedeemButton />
+    <ListButton connected={connected} />
+    <RedeemButton connected={connected} />
   </Stack>
 );
 
-const ListedButtons = () => (
+const ListedButtons = ({ connected }: any) => (
   <Stack direction="row" spacing={2}>
-    <EditButton />
-    <CancelButton />
+    <EditButton connected={connected} />
+    <CancelButton connected={connected} />
   </Stack>
 );
 
-const UnredeemedButtons = ({ isListed }: any) =>
-  isListed ? <ListedButtons /> : <UnlistedButtons />;
+const UnredeemedButtons = ({ connected, isListed }: any) =>
+  isListed ? <ListedButtons connected={connected} /> : <UnlistedButtons connected={connected} />;
 
-const Buttons = ({ isRedeemed, isListed }: any) =>
-  isRedeemed ? <DepositButton /> : <UnredeemedButtons isListed={isListed} />;
+const OwnerButtons = ({ connected, isRedeemed, isListed }: any) =>
+  isRedeemed ? <DepositButton /> : <UnredeemedButtons connected={connected} isListed={isListed} />;
+
+const Buttons = ({ connected, connectedOwner, isRedeemed, isListed }: any) =>
+  connectedOwner ? (
+    <OwnerButtons connected={connected} isRedeemed={isRedeemed} isListed={isListed} />
+  ) : (
+    <BuyButton connected={connected} />
+  );
 
 export default memo(Buttons);

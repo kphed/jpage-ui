@@ -6,6 +6,7 @@ import { rumasFrontPage } from '../contracts/constants';
 import { nextIdConfig } from '../contracts/frontPage';
 import Item from './Item';
 import InvalidItem from './Item/InvalidItem';
+import LoadingScreen from '../components/loading-screen';
 
 const unrevealedAttributes = [
   {
@@ -45,13 +46,15 @@ const isValidCollection = (collectionAddress: string | `0x${string}`) => {
 
 const CollectionItem = () => {
   const { collectionAddress = '0x', tokenId = '0' } = useParams();
-  const { data: nextId }: any = useContractRead(nextIdConfig(rumasFrontPage));
+  const { data: nextId, isLoading }: any = useContractRead(nextIdConfig(rumasFrontPage));
   const parsedTokenId = parseInt(tokenId, 10);
   const _isValidCollection = isValidCollection(collectionAddress);
   const _isValidToken = parsedTokenId && BigInt(parsedTokenId) < nextId;
   const isValid = _isValidCollection && _isValidToken;
 
-  return (
+  return isLoading ? (
+    <LoadingScreen />
+  ) : (
     <Container maxWidth={false} style={styles.container}>
       {isValid ? (
         <Item

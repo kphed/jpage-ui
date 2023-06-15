@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { Button } from '@mui/material';
 
-const ListButton = () => {
+const ListButton = ({ connected }: any) => {
   return (
-    <Button fullWidth size="large" type="submit" variant="contained" onClick={() => null}>
+    <Button fullWidth size="large" type="submit" variant="contained" disabled={!connected} onClick={() => null}>
       List
     </Button>
   );

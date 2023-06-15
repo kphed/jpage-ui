@@ -7,6 +7,7 @@ import { ownerOfConfig, listingsConfig } from '../../contracts/frontPage';
 import Label from '../../components/label';
 import Image from '../../components/Image';
 import Buttons from './Buttons';
+import BuyButton from './buttons/BuyButton';
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -41,6 +42,8 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const listingOwner = isListed ? listing[0] : null;
   const listingPrice = listing && formatUnits(listing[1], 18);
   const owner = listingOwner || ownerOf;
+  const connected = !!address;
+  const connectedOwner = address && address.toLowerCase() === owner.toLowerCase();
   const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
 
   return (
@@ -68,7 +71,12 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
           </Stack>
           {attributes.length ? (
             <>
-              <Buttons isRedeemed={isRedeemed} isListed={isListed} />
+              <Buttons
+                connected={connected}
+                connectedOwner={connectedOwner}
+                isRedeemed={isRedeemed}
+                isListed={isListed}
+              />
               <Divider sx={styles.divider} />
               <Typography variant="overline" sx={styles.typography}>
                 ATTRIBUTES
