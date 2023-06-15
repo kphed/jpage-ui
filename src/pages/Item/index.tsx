@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import { useAccount, useContractRead } from 'wagmi';
 import { formatUnits } from 'viem';
-import { Stack, Divider, Typography, Button, Grid } from '@mui/material';
-import Label from '../../components/label';
-import Image from '../../components/Image';
+import { Stack, Divider, Typography, Grid } from '@mui/material';
 import { rumasFrontPage } from '../../contracts/constants';
 import { ownerOfConfig, listingsConfig } from '../../contracts/frontPage';
+import Label from '../../components/label';
+import Image from '../../components/Image';
+import Buttons from './Buttons';
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -22,12 +23,8 @@ const styles = {
   label: { textTransform: 'uppercase', mr: 'auto' },
 };
 
-const ItemOwner = memo(({ id, listingOwner }: any) => {
-  const { address } = useAccount();
-  const { data: ownerOf }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
-  const _ownerOf = listingOwner || ownerOf;
-  const isRedeemed = ownerOf === '0x0000000000000000000000000000000000000000';
-  const ownedByText = _ownerOf ? `Owned By ${_ownerOf === address ? 'You' : _ownerOf}` : '';
+const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
+  const ownedByText = owner ? `Owned By ${owner === address ? 'You' : owner}` : '';
 
   return (
     <Label variant="soft" color="success" sx={styles.mintDetails}>
@@ -37,9 +34,14 @@ const ItemOwner = memo(({ id, listingOwner }: any) => {
 });
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
+  const { address } = useAccount();
   const { data: listing }: any = useContractRead(listingsConfig(rumasFrontPage, id));
+  const { data: ownerOf }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
   const isListed = listing && listing[1] !== BigInt(0);
+  const listingOwner = isListed ? listing[0] : null;
   const listingPrice = listing && formatUnits(listing[1], 18);
+  const owner = listingOwner || ownerOf;
+  const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
 
   return (
     <Grid container spacing={3}>
@@ -55,7 +57,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
               </Typography>
               <Typography variant="h3">#{id}</Typography>
               <Stack direction="row">
-                <ItemOwner id={id} listingOwner={isListed ? listing[0] : ''} />
+                <ItemOwner address={address} owner={owner} isRedeemed={isRedeemed} />
               </Stack>
             </Stack>
             <Stack direction="column" spacing={2}>
@@ -66,9 +68,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
           </Stack>
           {attributes.length ? (
             <>
-              <Button fullWidth size="large" type="submit" variant="contained" onClick={() => null}>
-                Test
-              </Button>
+              <Buttons isRedeemed={isRedeemed} isListed={isListed} />
               <Divider sx={styles.divider} />
               <Typography variant="overline" sx={styles.typography}>
                 ATTRIBUTES
