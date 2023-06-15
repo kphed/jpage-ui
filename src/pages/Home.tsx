@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
-import Image from './Image';
+import Image from '../components/Image';
 
 const CARDS = [
   {

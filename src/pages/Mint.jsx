@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Grid, Container } from '@mui/material';
 import MintDetails from './MintDetails';
-import Image from './Image';
+import Image from '../components/Image';
 
 const styles = {
   container: { paddingBottom: '48px' },

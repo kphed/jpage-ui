@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Stack, IconButton } from '@mui/material';
-import Iconify from '../Iconify';
+import Iconify from '../../components/Iconify';
 import { maxSupply } from '../../contracts/constants';
 
 interface Props {

@@ -3,7 +3,7 @@ import { IconButton, IconButtonProps } from '@mui/material';
 import useResponsive from '../../hooks/useResponsive';
 import { bgBlur } from '../../utils/cssStyles';
 import { NAV } from '../../config-global';
-import Iconify from '../../pages/Iconify';
+import Iconify from '../../components/Iconify';
 import { useSettingsContext } from '../../components/settings';
 
 export default function NavToggleButton({ sx, ...other }: IconButtonProps) {

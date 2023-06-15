@@ -2,7 +2,7 @@ import { memo, useRef } from 'react';
 import { SnackbarProvider as NotistackProvider, SnackbarKey } from 'notistack';
 import { alpha } from '@mui/material/styles';
 import { Box, IconButton } from '@mui/material';
-import Iconify from '../../pages/Iconify';
+import Iconify from '../Iconify';
 import StyledNotistack from './styles';
 
 const SnackbarIcon = memo(({ icon, color }: any) => (

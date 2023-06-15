@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Stack, Divider, Typography, Button, Grid, Container } from '@mui/material';
 import Label from '../../components/label';
-import Image from '../Image';
+import Image from '../../components/Image';
 
 const styles = {
   container: { paddingBottom: '48px' },

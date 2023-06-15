@@ -8,7 +8,7 @@ import { bgBlur } from '../../utils/cssStyles';
 import useResponsive from '../../hooks/useResponsive';
 import { HEADER } from '../../config-global';
 import Logo from '../../components/logo';
-import Iconify from '../../pages/Iconify';
+import Iconify from '../../components/Iconify';
 import { useSnackbar } from '../../components/snackbar';
 import { NavSectionHorizontal } from '../../components/nav-section';
 import navConfig from '../nav/config-navigation';
