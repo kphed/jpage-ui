@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Button } from '@mui/material';
 
-const RedeemButton = ({ connected }: any) => {
+const RedeemButton = ({ connected, id }: any) => {
   return (
     <Button
       fullWidth

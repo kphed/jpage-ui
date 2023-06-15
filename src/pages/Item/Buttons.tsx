@@ -7,31 +7,39 @@ import RedeemButton from './buttons/RedeemButton';
 import DepositButton from './buttons/DepositButton';
 import BuyButton from './buttons/BuyButton';
 
-const UnlistedButtons = ({ connected }: any) => (
+const UnlistedButtons = ({ connected, id }: any) => (
   <Stack direction="row" spacing={2}>
-    <ListButton connected={connected} />
-    <RedeemButton connected={connected} />
+    <ListButton connected={connected} id={id} />
+    <RedeemButton connected={connected} id={id} />
   </Stack>
 );
 
-const ListedButtons = ({ connected }: any) => (
+const ListedButtons = ({ connected, id }: any) => (
   <Stack direction="row" spacing={2}>
-    <EditButton connected={connected} />
-    <CancelButton connected={connected} />
+    <EditButton connected={connected} id={id} />
+    <CancelButton connected={connected} id={id} />
   </Stack>
 );
 
-const UnredeemedButtons = ({ connected, isListed }: any) =>
-  isListed ? <ListedButtons connected={connected} /> : <UnlistedButtons connected={connected} />;
-
-const OwnerButtons = ({ connected, isRedeemed, isListed }: any) =>
-  isRedeemed ? <DepositButton /> : <UnredeemedButtons connected={connected} isListed={isListed} />;
-
-const Buttons = ({ connected, connectedOwner, isRedeemed, isListed }: any) =>
-  connectedOwner ? (
-    <OwnerButtons connected={connected} isRedeemed={isRedeemed} isListed={isListed} />
+const UnredeemedButtons = ({ connected, id, isListed }: any) =>
+  isListed ? (
+    <ListedButtons connected={connected} id={id} />
   ) : (
-    <BuyButton connected={connected} />
+    <UnlistedButtons connected={connected} id={id} />
+  );
+
+const OwnerButtons = ({ id, connected, isRedeemed, isListed }: any) =>
+  isRedeemed ? (
+    <DepositButton />
+  ) : (
+    <UnredeemedButtons connected={connected} id={id} isListed={isListed} />
+  );
+
+const Buttons = ({ id, connected, connectedOwner, isRedeemed, isListed }: any) =>
+  connectedOwner ? (
+    <OwnerButtons id={id} connected={connected} isRedeemed={isRedeemed} isListed={isListed} />
+  ) : (
+    <BuyButton connected={connected} id={id} isListed={isListed} />
   );
 
 export default memo(Buttons);

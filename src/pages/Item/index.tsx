@@ -43,7 +43,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const listingPrice = listing && formatUnits(listing[1], 18);
   const owner = listingOwner || ownerOf;
   const connected = !!address;
-  const connectedOwner = address && address.toLowerCase() === owner.toLowerCase();
+  const connectedOwner = (address && address.toLowerCase()) === (owner && owner.toLowerCase());
   const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
 
   return (
@@ -72,6 +72,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
           {attributes.length ? (
             <>
               <Buttons
+                id={id}
                 connected={connected}
                 connectedOwner={connectedOwner}
                 isRedeemed={isRedeemed}
