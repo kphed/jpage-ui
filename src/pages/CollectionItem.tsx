@@ -5,6 +5,7 @@ import { Container } from '@mui/material';
 import { rumasFrontPage } from '../contracts/constants';
 import { nextIdConfig } from '../contracts/frontPage';
 import Item from './Item';
+import InvalidItem from './Item/InvalidItem';
 
 const unrevealedAttributes = [
   {
@@ -49,14 +50,19 @@ const CollectionItem = () => {
   const _isValidCollection = isValidCollection(collectionAddress);
   const _isValidToken = parsedTokenId && BigInt(parsedTokenId) < nextId;
   const isValid = _isValidCollection && _isValidToken;
-  const name = _isValidCollection ? 'J.Page Rumas' : 'Invalid Collection';
-  const id = _isValidToken ? `#${tokenId}` : 'Invalid Token ID';
-  const image = isValid ? '/assets/mint/unrevealed.png' : '/assets/invalid_item.png';
-  const attributes = isValid ? unrevealedAttributes : [];
 
   return (
     <Container maxWidth={false} style={styles.container}>
-      <Item name={name} id={id} image={image} attributes={attributes} />
+      {isValid ? (
+        <Item
+          name="J.Page Rumas"
+          id={parsedTokenId}
+          image="/assets/mint/unrevealed.png"
+          attributes={unrevealedAttributes}
+        />
+      ) : (
+        <InvalidItem />
+      )}
     </Container>
   );
 };
