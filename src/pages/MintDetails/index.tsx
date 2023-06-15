@@ -8,7 +8,12 @@ import Description from './Description';
 import Attributes from './Attributes';
 import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
-import { rumasFrontPage, rumasFrontPageReader, mintPrice, maxSupply } from '../../contracts/constants';
+import {
+  rumasFrontPage,
+  rumasFrontPageReader,
+  mintPrice,
+  maxSupply,
+} from '../../contracts/constants';
 import { nextIdConfig, mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
 import { balanceOfConfig } from '../../contracts/frontPageReader';
 
@@ -36,7 +41,7 @@ const MintDetails = () => {
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
-  const balanceOf = !Number(balance) ? '0' : Number(balance).toLocaleString();
+  const balanceOf = !address || !Number(balance) ? '0' : Number(balance).toLocaleString();
   const onMintEvent = () => {
     nextIdRefetch();
     balanceOfRefetch();

@@ -50,7 +50,7 @@ const ProfileItems = ({ accountAddress }: any) => {
   const { data: ownedIdsData, refetch }: any = useContractRead(
     ownedIdsConfig(rumasFrontPageReader, accountAddress)
   );
-  const ownedIds = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const ownedIds = accountAddress && ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const onMintEvent = () => refetch();
 
   useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
