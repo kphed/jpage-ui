@@ -13,3 +13,5 @@ export const Home = Loadable(lazy(() => import('../pages/Home')));
 export const Mint = Loadable(lazy(() => import('../pages/Mint')));
 
 export const Profile = Loadable(lazy(() => import('../pages/Profile')));
+
+export const CollectionItem = Loadable(lazy(() => import('../pages/CollectionItem')));
