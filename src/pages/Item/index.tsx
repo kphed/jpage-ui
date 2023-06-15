@@ -6,8 +6,8 @@ import { rumasFrontPage } from '../../contracts/constants';
 import { ownerOfConfig, listingsConfig } from '../../contracts/frontPage';
 import Label from '../../components/label';
 import Image from '../../components/Image';
+import LoadingScreen from '../../components/loading-screen';
 import Buttons from './Buttons';
-import BuyButton from './buttons/BuyButton';
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -36,8 +36,12 @@ const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const { address } = useAccount();
-  const { data: listing }: any = useContractRead(listingsConfig(rumasFrontPage, id));
-  const { data: ownerOf }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
+  const { data: listing, isLoading: listingIsLoading }: any = useContractRead(
+    listingsConfig(rumasFrontPage, id)
+  );
+  const { data: ownerOf, isLoading: ownerIsLoading }: any = useContractRead(
+    ownerOfConfig(rumasFrontPage, id)
+  );
   const isListed = listing && listing[1] !== BigInt(0);
   const listingOwner = isListed ? listing[0] : null;
   const listingPrice = listing && formatUnits(listing[1], 18);
@@ -46,7 +50,9 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const connectedOwner = (address && address.toLowerCase()) === (owner && owner.toLowerCase());
   const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
 
-  return (
+  return listingIsLoading || ownerIsLoading ? (
+    <LoadingScreen />
+  ) : (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6} lg={7}>
         <Image alt="Collection item" src={image} ratio="1/1" />
