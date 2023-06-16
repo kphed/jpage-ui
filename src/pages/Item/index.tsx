@@ -33,7 +33,9 @@ const styles = {
 };
 
 const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
-  const ownedByText = owner ? `Owned By ${owner === address ? 'You' : owner}` : '';
+  const ownedByText = owner
+    ? `Owned By ${owner === address ? 'You' : `${owner.slice(0, 8)}...${owner.slice(36)}`}`
+    : '';
 
   return (
     <Label variant="soft" color="success" sx={styles.mintDetails}>
