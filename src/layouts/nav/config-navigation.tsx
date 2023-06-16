@@ -4,6 +4,7 @@ const navConfig = [
     items: [
       { title: 'Mint', path: '/mint' },
       { title: 'Profile', path: '/profile' },
+      { title: 'Market', path: '/market' },
     ],
   },
 ];
