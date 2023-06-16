@@ -6,7 +6,14 @@ import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItemCard from './ProfileItemCard';
 import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
 import { decodeListingsByAccount } from '../../contracts/utils';
-import { mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
+import {
+  mintEventConfig,
+  batchMintEventConfig,
+  listEventConfig,
+  editEventConfig,
+  cancelEventConfig,
+  buyEventConfig,
+} from '../../contracts/frontPage';
 import { ownedIdsConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
 
 const idsBufferParser = (ids: string) => {
@@ -51,10 +58,10 @@ const Connected = ({ ownedIds, listedPrices }: any) =>
   );
 
 const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData, refetch }: any = useContractRead(
+  const { data: ownedIdsData, refetch: refetchOwnedIds }: any = useContractRead(
     ownedIdsConfig(rumasFrontPageReader, accountAddress)
   );
-  const { data: listingsData }: any = useContractRead(
+  const { data: listingsData, refetch: refetchListings }: any = useContractRead(
     listingsByAccountConfig(rumasFrontPageReader, accountAddress)
   );
   const decodedListingsData: any =
@@ -76,10 +83,17 @@ const ProfileItems = ({ accountAddress }: any) => {
       )
     : {};
   const allOwnedIds = [...ownedIds, ...listedIds].sort();
-  const onMintEvent = () => refetch();
+  const eventHandler = () => {
+    refetchOwnedIds();
+    refetchListings();
+  };
 
-  useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
-  useContractEvent(batchMintEventConfig(rumasFrontPage, onMintEvent));
+  useContractEvent(mintEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(batchMintEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
 
   return accountAddress ? (
     <Connected ownedIds={allOwnedIds} listedPrices={listedPrices} />
