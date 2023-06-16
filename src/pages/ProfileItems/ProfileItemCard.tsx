@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Avatar, Divider, Typography, Stack } from '@mui/material';
+import { rumasFrontPage } from 'src/contracts/constants';
 import ProfileItemCardImage from './ProfileItemCardImage';
 
 const styles = {
@@ -15,7 +16,7 @@ const styles = {
     position: 'absolute',
   },
   name: { mt: 6, mb: 0.5 },
-  id: { color: 'text.secondary' },
+  id: { color: 'text.secondary', textDecoration: 'underline' },
   buttonStack: { mt: 1, mb: 3 },
   divider: { borderStyle: 'dashed' },
   textGrid: { py: 3 },
@@ -38,7 +39,10 @@ const ProfileItemCard = ({ id, name, image }: any) => {
   const rarity = 'N/A';
 
   return (
-    <Card sx={{ textAlign: 'center' }}>
+    <Card
+      sx={{ textAlign: 'center' }}
+      onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
+    >
       <Box sx={{ position: 'relative' }}>
         <Avatar alt={name} src="/assets/mint/unrevealed.png" sx={styles.avatar} />
         <StyledOverlay />
