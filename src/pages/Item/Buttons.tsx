@@ -29,11 +29,11 @@ const OwnerButtons = ({ id, connected, isRedeemed, isListed }: any) =>
     <UnredeemedButtons connected={connected} id={id} isListed={isListed} />
   );
 
-const Buttons = ({ id, connected, connectedOwner, isRedeemed, isListed }: any) =>
+const Buttons = ({ id, connected, connectedOwner, isRedeemed, isListed, listingPrice }: any) =>
   connectedOwner ? (
     <OwnerButtons id={id} connected={connected} isRedeemed={isRedeemed} isListed={isListed} />
   ) : (
-    <BuyButton connected={connected} id={id} isListed={isListed} />
+    <BuyButton connected={connected} id={id} isListed={isListed} listingPrice={listingPrice} />
   );
 
 export default memo(Buttons);

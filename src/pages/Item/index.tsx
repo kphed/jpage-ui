@@ -1,9 +1,16 @@
 import { memo } from 'react';
-import { useAccount, useContractRead } from 'wagmi';
+import { useAccount, useContractRead, useContractEvent } from 'wagmi';
 import { formatUnits } from 'viem';
 import { Stack, Divider, Typography, Grid } from '@mui/material';
 import { rumasFrontPage } from '../../contracts/constants';
-import { ownerOfConfig, listingsConfig } from '../../contracts/frontPage';
+import {
+  ownerOfConfig,
+  listingsConfig,
+  listEventConfig,
+  editEventConfig,
+  cancelEventConfig,
+  buyEventConfig,
+} from '../../contracts/frontPage';
 import Label from '../../components/label';
 import Image from '../../components/Image';
 import LoadingScreen from '../../components/loading-screen';
@@ -36,10 +43,12 @@ const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const { address } = useAccount();
-  const { data: listing, isLoading: listingIsLoading }: any = useContractRead(
-    listingsConfig(rumasFrontPage, id)
-  );
-  const { data: ownerOf, isLoading: ownerIsLoading }: any = useContractRead(
+  const {
+    data: listing,
+    isLoading: listingIsLoading,
+    refetch: refetchListing,
+  }: any = useContractRead(listingsConfig(rumasFrontPage, id));
+  const { data: ownerOf, isLoading: ownerIsLoading, refetch: refetchOwnerOf }: any = useContractRead(
     ownerOfConfig(rumasFrontPage, id)
   );
   const isListed = listing && listing[1] !== BigInt(0);
@@ -49,6 +58,20 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const connected = !!address;
   const connectedOwner = (address && address.toLowerCase()) === (owner && owner.toLowerCase());
   const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
+  const eventHandler = (logs: any) => {
+    const [log] = logs;
+    const listedId = log && log.args && log.args.id;
+
+    if (BigInt(id) === listedId) {
+      refetchListing();
+      refetchOwnerOf();
+    }
+  };
+
+  useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
 
   return listingIsLoading || ownerIsLoading ? (
     <LoadingScreen />
@@ -83,6 +106,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
                 connectedOwner={connectedOwner}
                 isRedeemed={isRedeemed}
                 isListed={isListed}
+                listingPrice={listingPrice}
               />
               <Divider sx={styles.divider} />
               <Typography variant="overline" sx={styles.typography}>

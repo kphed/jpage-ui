@@ -114,7 +114,7 @@ export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({
   args: [id],
 });
 
-export const buyConfig = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
+export const buyConfig: any = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
   address: contractAddress,
   abi: [
     {
