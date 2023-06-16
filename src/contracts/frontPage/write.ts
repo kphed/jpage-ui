@@ -64,7 +64,7 @@ export const listConfig = (contractAddress: `0x${string}`, id: number, price: `$
     },
   ],
   functionName: 'list',
-  args: [BigInt(id), parseEther(price)],
+  args: [id, parseEther(price)],
 });
 
 export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice: `${number}`) => ({
