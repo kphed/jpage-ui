@@ -14,8 +14,9 @@ import {
   mintPrice,
   maxSupply,
 } from '../../contracts/constants';
+import { decodeListingsByAccount } from '../../contracts/utils';
 import { nextIdConfig, mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
-import { balanceOfConfig } from '../../contracts/frontPageReader';
+import { balanceOfConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
 
 const styles = {
   stack: {
@@ -38,10 +39,15 @@ const MintDetails = () => {
   const { data: balance, refetch: balanceOfRefetch }: any = useContractRead(
     balanceOfConfig(rumasFrontPageReader, address)
   );
+  const { data: listings, refetch: listingsRefetch }: any = useContractRead(
+    listingsByAccountConfig(rumasFrontPageReader, address)
+  );
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
-  const balanceOf = !address || !Number(balance) ? '0' : Number(balance).toLocaleString();
+  const listingsCount: any =
+    listings && listings.data !== '0x' ? decodeListingsByAccount(listings.data)?.length : 0;
+  const balanceOf = address && (Number(balance) + listingsCount).toLocaleString();
   const onMintEvent = () => {
     nextIdRefetch();
     balanceOfRefetch();

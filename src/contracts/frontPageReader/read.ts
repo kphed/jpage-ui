@@ -94,7 +94,7 @@ export const allListingsConfig = (contractAddress: `0x${string}`) => ({
 
 export const listingsByAccountConfig = (
   contractAddress: `0x${string}`,
-  address: `0x${string}`
+  address: `0x${string}` = '0x0000000000000000000000000000000000000000'
 ) => ({
   address: contractAddress,
   abi: [
