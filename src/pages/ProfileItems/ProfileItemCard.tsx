@@ -17,7 +17,7 @@ const styles = {
   },
   name: { mt: 6, mb: 0.5 },
   id: { color: 'text.secondary', textDecoration: 'underline' },
-  buttonStack: { mt: 1, mb: 3 },
+  buttonStack: { mt: 0.25, mb: 3 },
   divider: { borderStyle: 'dashed' },
   textGrid: { py: 3 },
   text: { mb: 1, color: 'text.disabled' },
@@ -33,35 +33,31 @@ const StyledOverlay = styled('div')(({ theme }) => ({
   backgroundColor: alpha(theme.palette.grey[900], 0.64),
 }));
 
-const ProfileItemCard = ({ id, name, image, price }: any) => {
-  const last = 0;
-  const rarity = 'N/A';
+const ProfileItemCard = ({ id, name, image, price }: any) => (
+  <Card
+    sx={{ textAlign: 'center' }}
+    onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
+  >
+    <Box sx={{ position: 'relative' }}>
+      <Avatar alt={name} src={image} sx={styles.avatar} />
+      <StyledOverlay />
+      <ProfileItemCardImage
+        src="/assets/mint/rumas_banner.png"
+        alt={`${name} banner`}
+        ratio="16/9"
+      />
+    </Box>
 
-  return (
-    <Card
-      sx={{ textAlign: 'center' }}
-      onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
-    >
-      <Box sx={{ position: 'relative' }}>
-        <Avatar alt={name} src={image} sx={styles.avatar} />
-        <StyledOverlay />
-        <ProfileItemCardImage
-          src="/assets/mint/rumas_banner.png"
-          alt={`${name} banner`}
-          ratio="16/9"
-        />
-      </Box>
+    <Typography variant="subtitle1" sx={styles.name}>
+      {name}
+    </Typography>
 
-      <Typography variant="subtitle1" sx={styles.name}>
-        {name}
-      </Typography>
+    <Typography variant="body2" sx={styles.id}>
+      #{id}
+    </Typography>
 
-      <Typography variant="body2" sx={styles.id}>
-        #{id}
-      </Typography>
-
-      <Stack direction="row" alignItems="center" justifyContent="center" sx={styles.buttonStack}>
-        {/* {_socials.map((social) => (
+    <Stack direction="row" alignItems="center" justifyContent="center" sx={styles.buttonStack}>
+      {/* {_socials.map((social) => (
           <IconButton
             key={social.name}
             sx={{
@@ -74,20 +70,21 @@ const ProfileItemCard = ({ id, name, image, price }: any) => {
             <Iconify icon={social.icon} />
           </IconButton>
         ))} */}
-      </Stack>
+    </Stack>
 
-      <Divider sx={styles.divider} />
+    <Divider sx={styles.divider} />
 
-      <Box display="grid" justifyContent="center" sx={styles.textGrid}>
-        <div>
-          <Typography variant="caption" component="div" sx={styles.text}>
-            Price
-          </Typography>
-          <Typography variant="subtitle1">{price} ETH</Typography>
-        </div>
-      </Box>
-    </Card>
-  );
-};
+    <Box display="grid" justifyContent="center" sx={styles.textGrid}>
+      <div>
+        <Typography variant="caption" component="div" sx={styles.text}>
+          Price
+        </Typography>
+        <Typography variant="subtitle1">
+          {price && price !== '0' ? `${price} ETH` : 'N/A'}
+        </Typography>
+      </div>
+    </Box>
+  </Card>
+);
 
 export default memo(ProfileItemCard);
