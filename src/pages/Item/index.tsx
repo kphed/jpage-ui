@@ -29,6 +29,7 @@ const styles = {
   divider: { borderStyle: 'dashed' },
   typography: { color: 'text.secondary' },
   label: { textTransform: 'uppercase', mr: 'auto' },
+  descriptionTypography: { color: 'text.secondary' },
 };
 
 const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
@@ -48,9 +49,11 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
     isLoading: listingIsLoading,
     refetch: refetchListing,
   }: any = useContractRead(listingsConfig(rumasFrontPage, id));
-  const { data: ownerOf, isLoading: ownerIsLoading, refetch: refetchOwnerOf }: any = useContractRead(
-    ownerOfConfig(rumasFrontPage, id)
-  );
+  const {
+    data: ownerOf,
+    isLoading: ownerIsLoading,
+    refetch: refetchOwnerOf,
+  }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
   const isListed = listing && listing[1] !== BigInt(0);
   const listingOwner = isListed ? listing[0] : null;
   const listingPrice = listing && formatUnits(listing[1], 18);
@@ -108,6 +111,16 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
                 isListed={isListed}
                 listingPrice={listingPrice}
               />
+              <Divider sx={styles.divider} />
+              <Typography variant="overline" sx={styles.descriptionTypography}>
+                DESCRIPTION
+              </Typography>
+              <Typography paragraph>
+                Dive into Rumas, a technicolor collection where each blessed talisman is an
+                invitation to join our team on a journey to make NFTs more efficient, composable,
+                and extensible. Acquire 1 or all 7 colors, and anticipate on-chain blessings when we
+                launch on our production release on mainnet.
+              </Typography>
               <Divider sx={styles.divider} />
               <Typography variant="overline" sx={styles.typography}>
                 ATTRIBUTES
