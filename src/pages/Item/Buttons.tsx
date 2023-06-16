@@ -3,16 +3,10 @@ import { Stack } from '@mui/material';
 import ListButton from './buttons/ListButton';
 import EditButton from './buttons/EditButton';
 import CancelButton from './buttons/CancelButton';
-import RedeemButton from './buttons/RedeemButton';
 import DepositButton from './buttons/DepositButton';
 import BuyButton from './buttons/BuyButton';
 
-const UnlistedButtons = ({ connected, id }: any) => (
-  <Stack direction="row" spacing={2}>
-    <ListButton connected={connected} id={id} />
-    <RedeemButton connected={connected} id={id} />
-  </Stack>
-);
+const UnlistedButtons = ({ connected, id }: any) => <ListButton connected={connected} id={id} />;
 
 const ListedButtons = ({ connected, id }: any) => (
   <Stack direction="row" spacing={2}>
