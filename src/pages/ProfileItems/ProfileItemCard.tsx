@@ -33,8 +33,7 @@ const StyledOverlay = styled('div')(({ theme }) => ({
   backgroundColor: alpha(theme.palette.grey[900], 0.64),
 }));
 
-const ProfileItemCard = ({ id, name, image }: any) => {
-  const price = 0;
+const ProfileItemCard = ({ id, name, image, price }: any) => {
   const last = 0;
   const rarity = 'N/A';
 
@@ -44,7 +43,7 @@ const ProfileItemCard = ({ id, name, image }: any) => {
       onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
     >
       <Box sx={{ position: 'relative' }}>
-        <Avatar alt={name} src="/assets/mint/unrevealed.png" sx={styles.avatar} />
+        <Avatar alt={name} src={image} sx={styles.avatar} />
         <StyledOverlay />
         <ProfileItemCardImage
           src="/assets/mint/rumas_banner.png"
@@ -79,27 +78,12 @@ const ProfileItemCard = ({ id, name, image }: any) => {
 
       <Divider sx={styles.divider} />
 
-      <Box display="grid" gridTemplateColumns="repeat(3, 1fr)" sx={styles.textGrid}>
+      <Box display="grid" justifyContent="center" sx={styles.textGrid}>
         <div>
           <Typography variant="caption" component="div" sx={styles.text}>
             Price
           </Typography>
           <Typography variant="subtitle1">{price} ETH</Typography>
-        </div>
-
-        <div>
-          <Typography variant="caption" component="div" sx={styles.text}>
-            Last Sale
-          </Typography>
-
-          <Typography variant="subtitle1">{last} ETH</Typography>
-        </div>
-
-        <div>
-          <Typography variant="caption" component="div" sx={styles.text}>
-            Rarity
-          </Typography>
-          <Typography variant="subtitle1">{rarity}</Typography>
         </div>
       </Box>
     </Card>

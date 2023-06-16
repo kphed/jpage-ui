@@ -1,11 +1,13 @@
 import { memo } from 'react';
 import { useContractRead, useContractEvent } from 'wagmi';
+import { formatUnits } from 'viem';
 import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItemCard from './ProfileItemCard';
-import { mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
 import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
-import { ownedIdsConfig } from '../../contracts/frontPageReader';
+import { decodeListingsByAccount } from '../../contracts/utils';
+import { mintEventConfig, batchMintEventConfig } from '../../contracts/frontPage';
+import { ownedIdsConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
 
 const idsBufferParser = (ids: string) => {
   return ids
@@ -20,20 +22,22 @@ const NotConnected = () => (
   </Box>
 );
 
-const Connected = ({ ownedIds }: any) =>
+const Connected = ({ ownedIds, listedPrices }: any) =>
   ownedIds ? (
     <ProfileItemsGrid items={ownedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
-        const productRow = data[rowIndex];
-        const product = productRow && productRow[columnIndex];
+        const idRow = data[rowIndex];
+        const id = idRow && idRow[columnIndex];
+        const price = listedPrices && listedPrices[id] ? listedPrices[id] : '0';
 
         return (
           <div style={{ ...style, padding: 12 }}>
-            {product ? (
+            {id ? (
               <ProfileItemCard
-                id={product}
+                id={id}
                 name="J.Page Rumas"
                 image="/assets/mint/unrevealed.png"
+                price={price}
               />
             ) : null}
           </div>
@@ -50,13 +54,34 @@ const ProfileItems = ({ accountAddress }: any) => {
   const { data: ownedIdsData, refetch }: any = useContractRead(
     ownedIdsConfig(rumasFrontPageReader, accountAddress)
   );
-  const ownedIds = accountAddress && ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const { data: listingsData }: any = useContractRead(
+    listingsByAccountConfig(rumasFrontPageReader, accountAddress)
+  );
+  const decodedListingsData: any = listingsData ? decodeListingsByAccount(listingsData.data) : [];
+  const ownedIds: any = accountAddress && ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const listedIds: any = decodedListingsData
+    ? decodedListingsData.map(({ id }: { id: bigint }) => Number(id))
+    : [];
+  const listedPrices: any = decodedListingsData
+    ? decodedListingsData.reduce(
+        (acc: any, { id, price }: any) => ({
+          ...acc,
+          [id]: formatUnits(price, 18),
+        }),
+        {}
+      )
+    : {};
+  const allOwnedIds = [...ownedIds, ...listedIds].sort();
   const onMintEvent = () => refetch();
 
   useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
   useContractEvent(batchMintEventConfig(rumasFrontPage, onMintEvent));
 
-  return accountAddress ? <Connected ownedIds={ownedIds} /> : <NotConnected />;
+  return accountAddress ? (
+    <Connected ownedIds={allOwnedIds} listedPrices={listedPrices} />
+  ) : (
+    <NotConnected />
+  );
 };
 
 export default memo(ProfileItems);
