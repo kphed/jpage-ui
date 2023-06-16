@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import BigNumber from 'bignumber.js';
 import { useAccount, useContractRead, useContractEvent } from 'wagmi';
 import { Stack, Divider, Typography, Button } from '@mui/material';
+import LoadingScreen from 'src/components/loading-screen/LoadingScreen';
 import Label from '../../components/label';
 import Details from './Details';
 import Description from './Description';
@@ -33,30 +34,39 @@ const styles = {
 const MintDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const { address } = useAccount();
-  const { data: nextId, refetch: nextIdRefetch }: any = useContractRead(
-    nextIdConfig(rumasFrontPage)
-  );
-  const { data: balance, refetch: balanceOfRefetch }: any = useContractRead(
-    balanceOfConfig(rumasFrontPageReader, address)
-  );
-  const { data: listings, refetch: listingsRefetch }: any = useContractRead(
-    listingsByAccountConfig(rumasFrontPageReader, address)
-  );
+  const {
+    data: nextId,
+    refetch: nextIdRefetch,
+    isLoading: nextIdIsLoading,
+  }: any = useContractRead(nextIdConfig(rumasFrontPage));
+  const {
+    data: balance,
+    refetch: balanceOfRefetch,
+    isLoading: balanceIsLoading,
+  }: any = useContractRead(balanceOfConfig(rumasFrontPageReader, address));
+  const {
+    data: listings,
+    refetch: listingsRefetch,
+    isLoading: listingsIsLoading,
+  }: any = useContractRead(listingsByAccountConfig(rumasFrontPageReader, address));
   const price = new BigNumber(mintPrice).multipliedBy(quantity).toFixed();
   const minted = !Number(nextId) ? '0' : (Number(nextId) - 1).toLocaleString();
   const totalSupply = parseInt(maxSupply, 10).toLocaleString();
   const listingsCount: any =
     listings && listings.data !== '0x' ? decodeListingsByAccount(listings.data)?.length : 0;
-  const balanceOf = address && (Number(balance) + listingsCount).toLocaleString();
+  const balanceOf = address ? (Number(balance) + listingsCount).toLocaleString() : '0';
   const onMintEvent = () => {
     nextIdRefetch();
     balanceOfRefetch();
+    listingsRefetch();
   };
 
   useContractEvent(mintEventConfig(rumasFrontPage, onMintEvent));
   useContractEvent(batchMintEventConfig(rumasFrontPage, onMintEvent));
 
-  return (
+  return nextIdIsLoading || balanceIsLoading || listingsIsLoading ? (
+    <LoadingScreen />
+  ) : (
     <Stack spacing={3} sx={styles.stack}>
       <Stack spacing={2}>
         <Stack>

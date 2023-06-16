@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useContractRead, useContractEvent } from 'wagmi';
 import { formatUnits } from 'viem';
 import { Box, Typography } from '@mui/material';
+import LoadingScreen from 'src/components/loading-screen';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItemCard from './ProfileItemCard';
 import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
@@ -57,13 +58,24 @@ const Connected = ({ ownedIds, listedPrices }: any) =>
     </Box>
   );
 
+const LoadedProfileItems = ({ accountAddress, allOwnedIds, listedPrices }: any) =>
+  accountAddress ? (
+    <Connected ownedIds={allOwnedIds} listedPrices={listedPrices} />
+  ) : (
+    <NotConnected />
+  );
+
 const ProfileItems = ({ accountAddress }: any) => {
-  const { data: ownedIdsData, refetch: refetchOwnedIds }: any = useContractRead(
-    ownedIdsConfig(rumasFrontPageReader, accountAddress)
-  );
-  const { data: listingsData, refetch: refetchListings }: any = useContractRead(
-    listingsByAccountConfig(rumasFrontPageReader, accountAddress)
-  );
+  const {
+    data: ownedIdsData,
+    refetch: refetchOwnedIds,
+    isLoading: ownedIdsIsLoading,
+  }: any = useContractRead(ownedIdsConfig(rumasFrontPageReader, accountAddress));
+  const {
+    data: listingsData,
+    refetch: refetchListings,
+    isLoading: listingsIsLoading,
+  }: any = useContractRead(listingsByAccountConfig(rumasFrontPageReader, accountAddress));
   const decodedListingsData: any =
     listingsData && listingsData.data !== '0x' ? decodeListingsByAccount(listingsData.data) : [];
   const ownedIds: any =
@@ -95,10 +107,14 @@ const ProfileItems = ({ accountAddress }: any) => {
   useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
 
-  return accountAddress ? (
-    <Connected ownedIds={allOwnedIds} listedPrices={listedPrices} />
+  return ownedIdsIsLoading || listingsIsLoading ? (
+    <LoadingScreen />
   ) : (
-    <NotConnected />
+    <LoadedProfileItems
+      accountAddress={accountAddress}
+      allOwnedIds={allOwnedIds}
+      listedPrices={listedPrices}
+    />
   );
 };
 
