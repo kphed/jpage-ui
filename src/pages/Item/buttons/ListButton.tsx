@@ -56,7 +56,7 @@ const ListButton = ({ connected, id }: any) => {
     <Stack direction="row" spacing={2}>
       <TextField
         fullWidth
-        label="ETH"
+        label="Price (ETH)"
         value={price}
         disabled={!connected}
         onChange={(e) => setPrice(parseFloat(e.target.value))}

@@ -83,9 +83,10 @@ export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice:
           type: 'uint96',
         },
       ],
+      name: 'edit',
+      outputs: [],
       stateMutability: 'nonpayable',
       type: 'function',
-      name: 'edit',
     },
   ],
   functionName: 'edit',
@@ -160,4 +161,3 @@ export const transferConfig = (contractAddress: `0x${string}`, id: number, to: `
   function: 'transfer',
   args: [id, to],
 });
-
