@@ -15,6 +15,7 @@ import Label from '../../components/label';
 import Image from '../../components/Image';
 import LoadingScreen from '../../components/loading-screen';
 import Buttons from './Buttons';
+import RumasImage from './RumasImage';
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -76,7 +77,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
 
   useEffect(() => {
     const fetchAttributes = async () => {
-      const response = await fetch(`https://egap.j.page/rumas/${id}`);
+      const response = await fetch(`https://egap.j.page/rumas/${id - 1}`);
       const data = await response.json();
       const formattedData = [
         {
@@ -96,12 +97,12 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
           value: data.face,
         },
         {
-          trait_type: 'Hat',
-          value: data.hat,
-        },
-        {
           trait_type: 'Shell',
           value: data.shell,
+        },
+        {
+          trait_type: 'Hat',
+          value: data.hat,
         },
       ];
 
@@ -122,12 +123,20 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
 
+  const [color, _, background, face, shell, hat] = revealedAttributes;
+
   return listingIsLoading || ownerIsLoading ? (
     <LoadingScreen />
   ) : (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6} lg={7}>
-        <Image alt="Collection item" src={image} ratio="1/1" />
+        <RumasImage
+          color={color.value}
+          background={background.value}
+          face={face.value}
+          shell={shell.value}
+          hat={hat.value}
+        />
       </Grid>
       <Grid item xs={12} md={6} lg={5}>
         <Stack spacing={3} sx={styles.stack}>
