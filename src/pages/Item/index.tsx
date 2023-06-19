@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { useAccount, useContractRead, useContractEvent } from 'wagmi';
 import { formatUnits } from 'viem';
 import { Stack, Divider, Typography, Grid } from '@mui/material';
@@ -46,6 +46,7 @@ const ItemOwner = memo(({ address, owner, isRedeemed }: any) => {
 
 const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   const { address } = useAccount();
+  const [revealedAttributes, setRevealedAttributes] = useState(attributes);
   const {
     data: listing,
     isLoading: listingIsLoading,
@@ -72,6 +73,49 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
       refetchOwnerOf();
     }
   };
+
+  useEffect(() => {
+    const fetchAttributes = async () => {
+      const response = await fetch(`https://egap.j.page/rumas/${id}`);
+      const data = await response.json();
+      const formattedData = [
+        {
+          trait_type: 'Color',
+          value: data.color,
+        },
+        {
+          trait_type: 'Blessing',
+          value: data.blessing,
+        },
+        {
+          trait_type: 'Background',
+          value: data.background,
+        },
+        {
+          trait_type: 'Face',
+          value: data.face,
+        },
+        {
+          trait_type: 'Hat',
+          value: data.hat,
+        },
+        {
+          trait_type: 'Shell',
+          value: data.shell,
+        },
+      ];
+
+      return formattedData;
+    };
+
+    if (id) {
+      (async function () {
+        const res = await fetchAttributes();
+
+        setRevealedAttributes(res);
+      })();
+    }
+  }, [id]);
 
   useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
@@ -103,7 +147,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
               </Typography>
             </Stack>
           </Stack>
-          {attributes.length ? (
+          {revealedAttributes.length ? (
             <>
               <Buttons
                 id={id}
@@ -128,7 +172,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
                 ATTRIBUTES
               </Typography>
 
-              {attributes.map((attribute: any) => {
+              {revealedAttributes.map((attribute: any) => {
                 const { trait_type, value } = attribute;
 
                 return (

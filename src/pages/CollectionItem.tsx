@@ -10,6 +10,10 @@ import LoadingScreen from '../components/loading-screen';
 
 const unrevealedAttributes = [
   {
+    trait_type: 'Color',
+    value: 'Unrevealed',
+  },
+  {
     trait_type: 'Blessing',
     value: 'Unrevealed',
   },
@@ -19,10 +23,6 @@ const unrevealedAttributes = [
   },
   {
     trait_type: 'Face',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Glasses',
     value: 'Unrevealed',
   },
   {
