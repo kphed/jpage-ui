@@ -42,7 +42,7 @@ interface Attribute {
 const Attributes = () => (
   <>
     <Typography variant="overline" sx={styles.typography}>
-      ATTRIBUTES (REVEALED ON JUNE 16, 2023)
+      ATTRIBUTES (MINT TO REVEAL)
     </Typography>
 
     {attributes.map((attribute: Attribute) => {
