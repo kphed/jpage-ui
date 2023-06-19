@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { useContractRead, useContractEvent } from 'wagmi';
 import { formatUnits } from 'viem';
 import { Box, Typography } from '@mui/material';
@@ -30,8 +30,8 @@ const NotConnected = () => (
   </Box>
 );
 
-const Connected = ({ ownedIds, listedPrices }: any) =>
-  ownedIds ? (
+const Connected = ({ ownedIds, listedPrices, revealedAttributes }: any) =>
+  ownedIds && ownedIds.length ? (
     <ProfileItemsGrid items={ownedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
         const idRow = data[rowIndex];
@@ -46,6 +46,7 @@ const Connected = ({ ownedIds, listedPrices }: any) =>
                 name="J.Page Rumas"
                 image="/assets/mint/unrevealed.png"
                 price={price}
+                attributes={revealedAttributes[id]}
               />
             ) : null}
           </div>
@@ -58,14 +59,24 @@ const Connected = ({ ownedIds, listedPrices }: any) =>
     </Box>
   );
 
-const LoadedProfileItems = ({ accountAddress, allOwnedIds, listedPrices }: any) =>
+const LoadedProfileItems = ({
+  accountAddress,
+  allOwnedIds,
+  listedPrices,
+  revealedAttributes,
+}: any) =>
   accountAddress ? (
-    <Connected ownedIds={allOwnedIds} listedPrices={listedPrices} />
+    <Connected
+      ownedIds={allOwnedIds}
+      listedPrices={listedPrices}
+      revealedAttributes={revealedAttributes}
+    />
   ) : (
     <NotConnected />
   );
 
 const ProfileItems = ({ accountAddress }: any) => {
+  const [revealedAttributes, setRevealedAttributes] = useState({});
   const {
     data: ownedIdsData,
     refetch: refetchOwnedIds,
@@ -100,6 +111,58 @@ const ProfileItems = ({ accountAddress }: any) => {
     refetchListings();
   };
 
+  useEffect(() => {
+    const fetchAttributes = async () => {
+      const allOwnedIdsReq = allOwnedIds.map((id) => id - 1).join(',');
+      const response = await fetch(`https://egap.j.page/rumas/many/${allOwnedIdsReq}`);
+      const data = await response.json();
+      const formattedData = data
+        ? data.reduce(
+            (acc: any, { color, blessing, background, face, shell, hat }: any, index: any) => ({
+              ...acc,
+              [allOwnedIds[index]]: [
+                {
+                  trait_type: 'Color',
+                  value: color,
+                },
+                {
+                  trait_type: 'Blessing',
+                  value: blessing,
+                },
+                {
+                  trait_type: 'Background',
+                  value: background,
+                },
+                {
+                  trait_type: 'Face',
+                  value: face,
+                },
+                {
+                  trait_type: 'Shell',
+                  value: shell,
+                },
+                {
+                  trait_type: 'Hat',
+                  value: hat,
+                },
+              ],
+            }),
+            {}
+          )
+        : {};
+
+      return formattedData;
+    };
+
+    if (allOwnedIds && allOwnedIds.length && !Object.keys(revealedAttributes).length) {
+      (async function () {
+        const res = await fetchAttributes();
+
+        setRevealedAttributes(res);
+      })();
+    }
+  }, [allOwnedIds, revealedAttributes]);
+
   useContractEvent(mintEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(batchMintEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
@@ -114,6 +177,7 @@ const ProfileItems = ({ accountAddress }: any) => {
       accountAddress={accountAddress}
       allOwnedIds={allOwnedIds}
       listedPrices={listedPrices}
+      revealedAttributes={revealedAttributes}
     />
   );
 };

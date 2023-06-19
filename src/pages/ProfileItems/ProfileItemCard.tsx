@@ -3,6 +3,7 @@ import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Avatar, Divider, Typography, Stack } from '@mui/material';
 import { rumasFrontPage } from 'src/contracts/constants';
 import ProfileItemCardImage from './ProfileItemCardImage';
+import RumasImage from '../Item/RumasImage';
 
 const styles = {
   avatar: {
@@ -14,6 +15,7 @@ const styles = {
     bottom: -32,
     mx: 'auto',
     position: 'absolute',
+    borderRadius: '50%'
   },
   name: { mt: 6, mb: 0.5 },
   id: { color: 'text.secondary', textDecoration: 'underline' },
@@ -33,58 +35,73 @@ const StyledOverlay = styled('div')(({ theme }) => ({
   backgroundColor: alpha(theme.palette.grey[900], 0.64),
 }));
 
-const ProfileItemCard = ({ id, name, image, price }: any) => (
-  <Card
-    sx={{ textAlign: 'center' }}
-    onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
-  >
-    <Box sx={{ position: 'relative' }}>
-      <Avatar alt={name} src={image} sx={styles.avatar} />
-      <StyledOverlay />
-      <ProfileItemCardImage
-        src="/assets/mint/rumas_banner.png"
-        alt={`${name} banner`}
-        ratio="16/9"
-      />
-    </Box>
+const ProfileItemCard = ({ id, name, image, price, attributes }: any) => {
+  return (
+    <Card
+      sx={{ textAlign: 'center' }}
+      onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
+    >
+      <Box sx={{ position: 'relative' }}>
+        {attributes ? (
+          <Box sx={styles.avatar}>
+            <RumasImage
+              color={attributes[0].value}
+              background={attributes[2].value}
+              face={attributes[3].value}
+              shell={attributes[4].value}
+              hat={attributes[5].value}
+              isAvatar
+            />
+          </Box>
+        ) : (
+          <Avatar alt={name} src={image} sx={styles.avatar} />
+        )}
+        <StyledOverlay />
+        <ProfileItemCardImage
+          src="/assets/mint/rumas_banner.png"
+          alt={`${name} banner`}
+          ratio="16/9"
+        />
+      </Box>
 
-    <Typography variant="subtitle1" sx={styles.name}>
-      {name}
-    </Typography>
+      <Typography variant="subtitle1" sx={styles.name}>
+        {name}
+      </Typography>
 
-    <Typography variant="body2" sx={styles.id}>
-      #{id}
-    </Typography>
+      <Typography variant="body2" sx={styles.id}>
+        #{id}
+      </Typography>
 
-    <Stack direction="row" alignItems="center" justifyContent="center" sx={styles.buttonStack}>
-      {/* {_socials.map((social) => (
-          <IconButton
-            key={social.name}
-            sx={{
-              color: social.color,
-              '&:hover': {
-                bgcolor: alpha(social.color, 0.08),
-              },
-            }}
-          >
-            <Iconify icon={social.icon} />
-          </IconButton>
-        ))} */}
-    </Stack>
+      <Stack direction="row" alignItems="center" justifyContent="center" sx={styles.buttonStack}>
+        {/* {_socials.map((social) => (
+            <IconButton
+              key={social.name}
+              sx={{
+                color: social.color,
+                '&:hover': {
+                  bgcolor: alpha(social.color, 0.08),
+                },
+              }}
+            >
+              <Iconify icon={social.icon} />
+            </IconButton>
+          ))} */}
+      </Stack>
 
-    <Divider sx={styles.divider} />
+      <Divider sx={styles.divider} />
 
-    <Box display="grid" justifyContent="center" sx={styles.textGrid}>
-      <div>
-        <Typography variant="caption" component="div" sx={styles.text}>
-          Price
-        </Typography>
-        <Typography variant="subtitle1">
-          {price && price !== '0' ? `${price} ETH` : 'N/A'}
-        </Typography>
-      </div>
-    </Box>
-  </Card>
-);
+      <Box display="grid" justifyContent="center" sx={styles.textGrid}>
+        <div>
+          <Typography variant="caption" component="div" sx={styles.text}>
+            Price
+          </Typography>
+          <Typography variant="subtitle1">
+            {price && price !== '0' ? `${price} ETH` : 'N/A'}
+          </Typography>
+        </div>
+      </Box>
+    </Card>
+  );
+};
 
 export default memo(ProfileItemCard);

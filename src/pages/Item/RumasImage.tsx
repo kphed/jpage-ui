@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import Image from '../../components/Image';
 
-const RumasImage = ({ color, background, face, shell, hat }: any) => {
+const RumasImage = ({ color, background, face, shell, hat, isAvatar }: any) => {
   const imageBackground = background.replaceAll(' ', '_');
   const imageFace = face.replaceAll(' ', '_');
   const imageShell = color === 'None' ? shell : `${shell}_${color}`;
@@ -17,6 +17,7 @@ const RumasImage = ({ color, background, face, shell, hat }: any) => {
         alt="Collection item"
         src={`/assets/rumas/backgrounds/${imageBackground}.png`}
         ratio="1/1"
+        {...isAvatar ? { style: { borderRadius: '50%' } } : {} }
       />
       <div
         style={{
