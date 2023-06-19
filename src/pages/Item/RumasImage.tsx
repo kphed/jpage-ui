@@ -11,7 +11,6 @@ const RumasImage = ({ color, background, face, shell, hat, isAvatar }: any) => {
     <div
       style={{
         position: 'relative',
-        ...(isAvatar ? { borderRadius: '50%' } : {}),
       }}
     >
       <Image
