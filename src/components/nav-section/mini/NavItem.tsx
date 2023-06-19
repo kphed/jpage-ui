@@ -82,7 +82,7 @@ const NavItem = forwardRef<HTMLDivElement, NavItemProps>(
 
       // Default
       return (
-        <Link component={RouterLink} to={path} underline="none">
+        <Link component={RouterLink} to={path} underline="none" reloadDocument>
           {renderContent}
         </Link>
       );

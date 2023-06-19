@@ -3,7 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Box, Link } from '@mui/material';
 
 const Logo = forwardRef<HTMLDivElement, any>(({ sx, ...other }, ref) => (
-  <Link component={RouterLink} to="/" sx={{ display: 'contents' }}>
+  <Link component={RouterLink} to="/" sx={{ display: 'contents' }} reloadDocument>
     <Box
       ref={ref}
       component="div"
