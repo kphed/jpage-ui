@@ -11,13 +11,14 @@ const RumasImage = ({ color, background, face, shell, hat, isAvatar }: any) => {
     <div
       style={{
         position: 'relative',
+        ...(isAvatar ? { borderRadius: '50%' } : {}),
       }}
     >
       <Image
         alt="Collection item"
         src={`/assets/rumas/backgrounds/${imageBackground}.png`}
         ratio="1/1"
-        {...isAvatar ? { style: { borderRadius: '50%' } } : {} }
+        {...(isAvatar ? { style: { borderRadius: '50%' } } : {})}
       />
       <div
         style={{

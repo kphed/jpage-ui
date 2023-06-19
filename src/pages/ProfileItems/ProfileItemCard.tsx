@@ -42,7 +42,7 @@ const ProfileItemCard = ({ id, name, image, price, attributes }: any) => {
       onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
     >
       <Box sx={{ position: 'relative' }}>
-        {attributes ? (
+        {attributes && attributes.length ? (
           <Box sx={styles.avatar}>
             <RumasImage
               color={attributes[0].value}

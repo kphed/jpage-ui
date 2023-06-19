@@ -3,6 +3,7 @@ import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Avatar, Divider, Typography, Stack } from '@mui/material';
 import { rumasFrontPage } from 'src/contracts/constants';
 import MarketItemCardImage from './MarketItemCardImage';
+import RumasImage from '../Item/RumasImage';
 
 const styles = {
   avatar: {
@@ -33,13 +34,26 @@ const StyledOverlay = styled('div')(({ theme }) => ({
   backgroundColor: alpha(theme.palette.grey[900], 0.64),
 }));
 
-const MarketItemCard = ({ id, name, image, price }: any) => (
+const MarketItemCard = ({ id, name, image, price, attributes }: any) => (
   <Card
     sx={{ textAlign: 'center' }}
     onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
   >
     <Box sx={{ position: 'relative' }}>
-      <Avatar alt={name} src={image} sx={styles.avatar} />
+      {attributes && attributes.length ? (
+        <Box sx={styles.avatar}>
+          <RumasImage
+            color={attributes[0].value}
+            background={attributes[2].value}
+            face={attributes[3].value}
+            shell={attributes[4].value}
+            hat={attributes[5].value}
+            isAvatar
+          />
+        </Box>
+      ) : (
+        <Avatar alt={name} src={image} sx={styles.avatar} />
+      )}
       <StyledOverlay />
       <MarketItemCardImage
         src="/assets/mint/rumas_banner.png"
