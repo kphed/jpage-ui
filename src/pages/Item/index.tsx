@@ -109,7 +109,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
     };
 
     if (id) {
-      (async function () {
+      (async () => {
         const res = await fetchAttributes();
 
         setRevealedAttributes(res);
@@ -122,7 +122,7 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
 
-  const [color, _, background, face, shell, hat] = revealedAttributes;
+  const [color, , background, face, shell, hat] = revealedAttributes;
 
   return listingIsLoading || ownerIsLoading ? (
     <LoadingScreen />
