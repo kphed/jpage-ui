@@ -3,13 +3,13 @@ import { Box, Typography } from '@mui/material';
 import ProfileItemsGrid from './ProfileItemsGrid';
 import ProfileItemCard from './ProfileItemCard';
 
-const Connected = ({ ownedIds, listedPrices, revealedAttributes }: any) =>
+const Connected = ({ ownedIds, listingPrices, revealedAttributes }: any) =>
   ownedIds && ownedIds.length ? (
     <ProfileItemsGrid items={ownedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
         const idRow = data[rowIndex];
         const id = idRow && idRow[columnIndex];
-        const price = listedPrices && listedPrices[id] ? listedPrices[id] : '0';
+        const price = listingPrices && listingPrices[id] ? listingPrices[id] : '0';
 
         return (
           <div style={{ ...style, padding: 12 }}>
