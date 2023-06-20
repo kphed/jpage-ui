@@ -19,8 +19,8 @@ const ProfileItems = ({ accountAddress }: { accountAddress: `0x${string}` }) => 
   const { data: listingsData, isLoading: listingsIsLoading }: any = useContractRead(
     listingsByAccountConfig(rumasFrontPageReader, accountAddress)
   );
-  const parsedOwnedIds: any = ownedIdsData && idsBufferParser(ownedIdsData.data);
-  const decodedListingsData: any = listingsData && decodeListingsByAccount(listingsData.data);
+  const parsedOwnedIds: any = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
+  const decodedListingsData: any = listingsData ? decodeListingsByAccount(listingsData.data) : [];
   const listingPrices: any = decodedListingsData && formatListingPrices(decodedListingsData);
   const ownedIds = [...parsedOwnedIds, ...Object.keys(listingPrices)].sort();
   const isLoading = ownedIdsIsLoading || listingsIsLoading;
