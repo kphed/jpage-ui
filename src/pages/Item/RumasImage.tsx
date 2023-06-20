@@ -4,7 +4,8 @@ import Image from '../../components/Image';
 const RumasImage = ({ color, background, face, shell, hat, isAvatar }: any) => {
   const imageBackground = background.replaceAll(' ', '_');
   const imageFace = face.replaceAll(' ', '_');
-  const imageShell = color === 'None' ? shell : `${shell}_${color}`;
+  const imageShell =
+    color === 'None' ? shell.replaceAll(' ', '_') : `${shell.replaceAll(' ', '_')}_${color}`;
   const imageHat = hat.replaceAll(' ', '_');
 
   return (

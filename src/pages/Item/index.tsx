@@ -12,7 +12,6 @@ import {
   buyEventConfig,
 } from '../../contracts/frontPage';
 import Label from '../../components/label';
-import Image from '../../components/Image';
 import LoadingScreen from '../../components/loading-screen';
 import Buttons from './Buttons';
 import RumasImage from './RumasImage';
