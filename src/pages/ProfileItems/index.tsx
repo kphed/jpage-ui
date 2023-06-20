@@ -1,12 +1,9 @@
 import { memo, useEffect, useState } from 'react';
 import { useContractRead, useContractEvent } from 'wagmi';
 import { formatUnits } from 'viem';
-import { Box, Typography } from '@mui/material';
 import LoadingScreen from 'src/components/loading-screen';
-import ProfileItemsGrid from './ProfileItemsGrid';
-import ProfileItemCard from './ProfileItemCard';
 import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
-import { decodeListingsByAccount } from '../../contracts/utils';
+import { decodeListingsByAccount, idsBufferParser } from '../../contracts/utils';
 import {
   mintEventConfig,
   batchMintEventConfig,
@@ -16,64 +13,7 @@ import {
   buyEventConfig,
 } from '../../contracts/frontPage';
 import { ownedIdsConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
-
-const idsBufferParser = (ids: string) => {
-  return ids
-    .slice(2)
-    .match(/.{1,64}/g)
-    ?.map((id) => parseInt(id, 16));
-};
-
-const NotConnected = () => (
-  <Box style={{ display: 'flex' }} justifyContent="center">
-    <Typography align="center">Your account is not connected.</Typography>
-  </Box>
-);
-
-const Connected = ({ ownedIds, listedPrices, revealedAttributes }: any) =>
-  ownedIds && ownedIds.length ? (
-    <ProfileItemsGrid items={ownedIds}>
-      {({ columnIndex, rowIndex, style, data }: any) => {
-        const idRow = data[rowIndex];
-        const id = idRow && idRow[columnIndex];
-        const price = listedPrices && listedPrices[id] ? listedPrices[id] : '0';
-
-        return (
-          <div style={{ ...style, padding: 12 }}>
-            {id ? (
-              <ProfileItemCard
-                id={id}
-                name="J.Page Rumas"
-                image="/assets/mint/unrevealed.png"
-                price={price}
-                attributes={revealedAttributes[id]}
-              />
-            ) : null}
-          </div>
-        );
-      }}
-    </ProfileItemsGrid>
-  ) : (
-    <Box style={{ display: 'flex' }} justifyContent="center">
-      <Typography align="center">The connected account does not have any J.Page Tokens.</Typography>
-    </Box>
-  );
-
-const LoadedProfileItems = ({
-  accountAddress,
-  allOwnedIds,
-  listedPrices,
-  revealedAttributes,
-}: any) =>
-  accountAddress ? (
-    <Connected
-      ownedIds={allOwnedIds}
-      listedPrices={listedPrices}
-      revealedAttributes={revealedAttributes}
-    />
-  ) : (
-    <NotConnected />
-  );
+import Connected from './Connected';
 
 const ProfileItems = ({ accountAddress }: any) => {
   const [revealedAttributes, setRevealedAttributes] = useState({});
@@ -155,7 +95,7 @@ const ProfileItems = ({ accountAddress }: any) => {
     };
 
     if (allOwnedIds && allOwnedIds.length && !Object.keys(revealedAttributes).length) {
-      (async function () {
+      (async () => {
         const res = await fetchAttributes();
 
         setRevealedAttributes(res);
@@ -173,9 +113,8 @@ const ProfileItems = ({ accountAddress }: any) => {
   return ownedIdsIsLoading || listingsIsLoading ? (
     <LoadingScreen />
   ) : (
-    <LoadedProfileItems
-      accountAddress={accountAddress}
-      allOwnedIds={allOwnedIds}
+    <Connected
+      ownedIds={allOwnedIds}
       listedPrices={listedPrices}
       revealedAttributes={revealedAttributes}
     />
