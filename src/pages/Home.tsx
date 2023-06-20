@@ -31,117 +31,119 @@ const StyledRoot = styled('div')(({ theme }) => ({
   },
 }));
 
-const StyledCard = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-  textAlign: 'center',
-  padding: theme.spacing(10, 5),
-  [theme.breakpoints.up('md')]: {
-    boxShadow: 'none',
+const styles = {
+  stack: {
+    textAlign: 'center',
+    mb: { xs: 5, md: 10 },
   },
-}));
-
-const TwitterStyledChip = styled(Chip)(({ theme }) => ({
-  backgroundColor: '#28a8e7',
-}));
-
-const Home = () => {
-  return (
-    <StyledRoot>
-      <Container>
-        <Stack
-          spacing={3}
-          sx={{
-            textAlign: 'center',
-            mb: { xs: 5, md: 10 },
-          }}
-        >
-          <Typography variant="h2">J.PAGE</Typography>
-          <Box style={{ display: 'flex' }} justifyContent="center" alignItems="center">
-            <Box style={{ maxWidth: '590px' }}>
-              <Typography sx={{ color: 'grey.500' }}>
-                Make any ERC-721 NFT more cost-efficient and extensible with J.Page Overlay, a
-                rent-free public good that mints NFT-secured tokens with a tiny gas footprint.
-              </Typography>
-            </Box>
-          </Box>
-          <Stack
-            spacing={1.5}
-            direction="row"
-            style={{ justifyContent: 'center', alignItems: 'center' }}
-          >
-            <Chip
-              onClick={() => window.open('/mint')}
-              color="primary"
-              avatar={
-                <Avatar
-                  srcSet="/assets/icons/components/ic_art.svg"
-                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
-                />
-              }
-              style={{ fontWeight: 'bold' }}
-              label="Mint"
-            />
-            <Chip
-              color="warning"
-              onClick={() => window.open('https://docs.j.page', '_blank')}
-              avatar={
-                <Avatar
-                  srcSet="/assets/icons/files/ic_file.svg"
-                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
-                />
-              }
-              style={{ fontWeight: 'bold', color: '#fff' }}
-              label="Docs"
-            />
-            <TwitterStyledChip
-              onClick={() => window.open('https://twitter.com/jpvge', '_blank')}
-              avatar={
-                <Avatar
-                  srcSet="/assets/icons/apps/ic_twitter.svg"
-                  style={{ backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' }}
-                />
-              }
-              style={{ fontWeight: 'bold' }}
-              label="jpvge"
-            />
-          </Stack>
-        </Stack>
-
-        <Box
-          gap={{ xs: 3, lg: 10 }}
-          display="grid"
-          alignItems="center"
-          gridTemplateColumns={{
-            xs: 'repeat(1, 1fr)',
-            md: 'repeat(3, 1fr)',
-          }}
-        >
-          {CARDS.map((card, index) => (
-            <StyledCard
-              key={card.title}
-              sx={{
-                ...(index === 1 && {
-                  boxShadow: (theme) => ({
-                    md: `-40px 40px 80px ${
-                      theme.palette.mode === 'light'
-                        ? alpha(theme.palette.grey[500], 0.16)
-                        : alpha(theme.palette.common.black, 0.4)
-                    }`,
-                  }),
-                }),
-              }}
-            >
-              <Image src={card.icon} alt={card.title} sx={{ mx: 'auto', width: 48, height: 48 }} />
-              <Typography variant="h5" sx={{ mt: 8, mb: 2 }}>
-                {card.title}
-              </Typography>
-              <Typography sx={{ color: 'text.secondary' }}>{card.description}</Typography>
-            </StyledCard>
-          ))}
-        </Box>
-      </Container>
-    </StyledRoot>
-  );
+  box: { display: 'flex' },
+  typographyBox: { maxWidth: '590px' },
+  headerTypography: { color: 'grey.500' },
+  chipStack: { justifyContent: 'center', alignItems: 'center' },
+  chipAvatar: { backgroundColor: 'transparent', padding: '4px', marginRight: '-8px' },
+  chipFontBold: { fontWeight: 'bold' },
+  cardBox: { xs: 3, lg: 10 },
+  boxShadow: {
+    boxShadow: (theme: any) => ({
+      md: `-40px 40px 80px ${
+        theme.palette.mode === 'light'
+          ? alpha(theme.palette.grey[500], 0.16)
+          : alpha(theme.palette.common.black, 0.4)
+      }`,
+    }),
+  },
+  cardImage: { mx: 'auto', width: 48, height: 48 },
+  cardTitle: { mt: 8, mb: 2 },
+  cardDescription: { color: 'text.secondary' },
+  gridTemplateColumns: {
+    xs: 'repeat(1, 1fr)',
+    md: 'repeat(3, 1fr)',
+  },
 };
+
+const StyledCard = memo(
+  styled(Card)(({ theme }) => ({
+    backgroundColor: theme.palette.background.default,
+    textAlign: 'center',
+    padding: theme.spacing(10, 5),
+    [theme.breakpoints.up('md')]: {
+      boxShadow: 'none',
+    },
+  }))
+);
+
+const TwitterStyledChip = memo(
+  styled(Chip)(() => ({
+    backgroundColor: '#28a8e7',
+  }))
+);
+
+const HomeCard = memo(({ card, index }: any) => (
+  <StyledCard
+    key={card.title}
+    sx={{
+      ...(index === 1 && styles.boxShadow),
+    }}
+  >
+    <Image src={card.icon} alt={card.title} sx={styles.cardImage} />
+    <Typography variant="h5" sx={styles.cardTitle}>
+      {card.title}
+    </Typography>
+    <Typography sx={styles.cardDescription}>{card.description}</Typography>
+  </StyledCard>
+));
+
+const Home = () => (
+  <StyledRoot>
+    <Container>
+      <Stack spacing={3} sx={styles.stack}>
+        <Typography variant="h2">J.PAGE</Typography>
+        <Box style={styles.box} justifyContent="center" alignItems="center">
+          <Box style={styles.typographyBox}>
+            <Typography sx={styles.headerTypography}>
+              Make any ERC-721 NFT more cost-efficient and extensible with J.Page Overlay, a
+              rent-free public good that mints NFT-secured tokens with a tiny gas footprint.
+            </Typography>
+          </Box>
+        </Box>
+        <Stack spacing={1.5} direction="row" style={styles.chipStack}>
+          <Chip
+            onClick={() => window.open('/mint')}
+            color="primary"
+            avatar={
+              <Avatar srcSet="/assets/icons/components/ic_art.svg" style={styles.chipAvatar} />
+            }
+            style={styles.chipFontBold}
+            label="Mint"
+          />
+          <Chip
+            color="warning"
+            onClick={() => window.open('https://docs.j.page', '_blank')}
+            avatar={<Avatar srcSet="/assets/icons/files/ic_file.svg" style={styles.chipAvatar} />}
+            style={{ ...styles.chipFontBold, color: '#fff' }}
+            label="Docs"
+          />
+          <TwitterStyledChip
+            onClick={() => window.open('https://twitter.com/jpvge', '_blank')}
+            avatar={<Avatar srcSet="/assets/icons/apps/ic_twitter.svg" style={styles.chipAvatar} />}
+            style={styles.chipFontBold}
+            label="jpvge"
+          />
+        </Stack>
+      </Stack>
+
+      <Box
+        gap={styles.cardBox}
+        display="grid"
+        alignItems="center"
+        gridTemplateColumns={styles.gridTemplateColumns}
+      >
+        {CARDS.map((card, index) => (
+          <HomeCard card={card} index={index} />
+        ))}
+      </Box>
+    </Container>
+  </StyledRoot>
+);
 
 export default memo(Home);
