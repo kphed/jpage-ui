@@ -35,61 +35,29 @@ const styles = {
     // In the future, if this changes, update to call getRatio
     pt: '100%',
   },
-  box: {
-    lineHeight: 1,
-    display: 'block',
-    overflow: 'hidden',
-    position: 'relative',
-    '& .wrapper': {
-      width: 1,
-      height: 1,
-      backgroundSize: 'cover !important',
-    },
-  },
 };
 
 const Image = forwardRef<HTMLSpanElement, any>(
-  ({ ratio, disabledEffect = false, effect = 'blur', sx, contentSx, ...other }, ref) => {
-    const content = (
+  ({ ratio, disabledEffect = false, effect = 'blur', sx, contentSx, ...other }, ref) => (
+    <Box
+      ref={ref}
+      component="span"
+      sx={{
+        ...styles.ratioBox,
+        ...sx,
+        pt: getRatio(ratio),
+      }}
+    >
       <Box
         component={LazyLoadImage}
         wrapperClassName="wrapper"
         effect={disabledEffect ? undefined : effect}
-        placeholderSrc={disabledEffect ? '/assets/transparent.png' : '/assets/placeholder.svg'}
+        placeholderSrc="/assets/placeholder.svg"
         sx={{ ...styles.content, ...contentSx }}
         {...other}
       />
-    );
-
-    if (ratio) {
-      return (
-        <Box
-          ref={ref}
-          component="span"
-          sx={{
-            ...styles.ratioBox,
-            ...sx,
-            pt: getRatio(ratio),
-          }}
-        >
-          {content}
-        </Box>
-      );
-    }
-
-    return (
-      <Box
-        ref={ref}
-        component="span"
-        sx={{
-          ...styles.box,
-          ...sx,
-        }}
-      >
-        {content}
-      </Box>
-    );
-  }
+    </Box>
+  )
 );
 
 export default memo(Image);
