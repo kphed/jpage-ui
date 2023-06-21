@@ -25,6 +25,8 @@ const BuyButton = ({ connected, id, isListed, listingPrice }: any) => {
     [dispatch, data, error, status, waitData, waitError]
   );
   const hasError = !!(error || waitError || configError);
+  const insufficientBalanceError =
+    configError && configError.shortMessage.match('exceeds the balance');
 
   // Reset the transaction if the user rejects the transaction
   if (error && error.shortMessage === 'User rejected the request.') {
@@ -44,7 +46,7 @@ const BuyButton = ({ connected, id, isListed, listingPrice }: any) => {
       disabled={!connected || !isListed || hasError}
       onClick={() => write?.()}
     >
-      Buy
+      {insufficientBalanceError ? 'Insufficient Funds' : 'Buy'}
     </Button>
   );
 };
