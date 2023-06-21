@@ -11,36 +11,34 @@ import {
 import { ownedIdsConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
 import Connected from './Connected';
 
-const ProfileItems = ({ accountAddress }: { accountAddress: `0x${string}` }) => {
-  const [revealedAttributes, setRevealedAttributes] = useState({});
+const ProfileItems = ({ address }: { address: `0x${string}` }) => {
+  const [attributes, setAttributes] = useState({});
   const { data: ownedIdsData, isLoading: ownedIdsIsLoading }: any = useContractRead(
-    ownedIdsConfig(rumasFrontPageReader, accountAddress)
+    ownedIdsConfig(rumasFrontPageReader, address)
   );
   const { data: listingsData, isLoading: listingsIsLoading }: any = useContractRead(
-    listingsByAccountConfig(rumasFrontPageReader, accountAddress)
+    listingsByAccountConfig(rumasFrontPageReader, address)
   );
   const parsedOwnedIds: any = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const decodedListingsData: any = listingsData ? decodeListingsByAccount(listingsData.data) : [];
   const listingPrices: any = decodedListingsData && formatListingPrices(decodedListingsData);
-  const ownedIds = [...parsedOwnedIds, ...Object.keys(listingPrices)].sort();
+  const ownedIds = [...parsedOwnedIds, ...Object.keys(listingPrices)]
+    .sort()
+    .map((id) => parseInt(id, 10));
   const isLoading = ownedIdsIsLoading || listingsIsLoading;
 
   useEffect(() => {
-    if (ownedIds && ownedIds.length && !Object.keys(revealedAttributes).length) {
+    if (ownedIds.length && !Object.keys(attributes).length) {
       (async () => {
-        setRevealedAttributes(await fetchAttributes(ownedIds));
+        setAttributes(await fetchAttributes(ownedIds));
       })();
     }
-  }, [ownedIds, revealedAttributes]);
+  }, [ownedIds, attributes]);
 
   return isLoading ? (
     <LoadingScreen />
   ) : (
-    <Connected
-      ownedIds={ownedIds}
-      listingPrices={listingPrices}
-      revealedAttributes={revealedAttributes}
-    />
+    <Connected ownedIds={ownedIds} listingPrices={listingPrices} attributes={attributes} />
   );
 };
 

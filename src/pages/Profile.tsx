@@ -9,7 +9,7 @@ const Profile = () => {
 
   return (
     <Container maxWidth={false}>
-      { address ? <ProfileItems accountAddress={address} /> : <NotConnected /> }
+      { address ? <ProfileItems address={address} /> : <NotConnected /> }
     </Container>
   );
 };

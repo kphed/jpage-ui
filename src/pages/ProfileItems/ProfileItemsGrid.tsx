@@ -105,7 +105,7 @@ const styles = {
   },
 };
 
-const ProfileItemsGrid = ({ items, children }: any) => (
+const ProfileItemsGrid = ({ items, children }: { items: number[]; children: any }) => (
   <div style={styles.gridContainer}>
     <AutoSizer>
       {({ height, width }: any) => {
