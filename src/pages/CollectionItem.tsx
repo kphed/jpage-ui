@@ -41,7 +41,9 @@ const styles = {
 
 // TODO: Replace with valid check
 const isValidCollection = (collectionAddress: string | `0x${string}`) => {
-  return collectionAddress.toLowerCase() === rumasFrontPage.toLowerCase();
+  return (
+    collectionAddress === '0x' || collectionAddress.toLowerCase() === rumasFrontPage.toLowerCase()
+  );
 };
 
 const CollectionItem = () => {

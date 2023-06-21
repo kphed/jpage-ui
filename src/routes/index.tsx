@@ -28,5 +28,10 @@ export default function Router() {
       element: <DashboardLayout />,
       children: [{ path: '', element: <CollectionItem /> }],
     },
+    {
+      path: '/collection/rumas/:tokenId',
+      element: <DashboardLayout />,
+      children: [{ path: '', element: <CollectionItem /> }],
+    },
   ]);
 }
