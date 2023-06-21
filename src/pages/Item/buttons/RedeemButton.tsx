@@ -1,16 +1,9 @@
 import { memo } from 'react';
 import { Button } from '@mui/material';
 
-const RedeemButton = ({ connected, id }: any) => {
+const RedeemButton = ({ id }: any) => {
   return (
-    <Button
-      fullWidth
-      size="large"
-      type="submit"
-      variant="contained"
-      disabled={!connected}
-      onClick={() => null}
-    >
+    <Button fullWidth size="large" type="submit" variant="contained" onClick={() => null}>
       Redeem
     </Button>
   );

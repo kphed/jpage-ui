@@ -49,7 +49,7 @@ const PreparedListButton = ({ id, price }: any) => {
   );
 };
 
-const ListButton = ({ connected, id }: any) => {
+const ListButton = ({ id }: any) => {
   const [price, setPrice] = useState(0);
 
   return (
@@ -58,7 +58,6 @@ const ListButton = ({ connected, id }: any) => {
         fullWidth
         label="Price (ETH)"
         value={price}
-        disabled={!connected}
         onChange={(e) => setPrice(parseFloat(e.target.value))}
         type="number"
         inputProps={{
@@ -70,7 +69,7 @@ const ListButton = ({ connected, id }: any) => {
       {price ? (
         <PreparedListButton id={id} price={price} />
       ) : (
-        <Button fullWidth size="large" type="submit" variant="contained" disabled={!connected}>
+        <Button fullWidth size="large" type="submit" variant="contained">
           List
         </Button>
       )}

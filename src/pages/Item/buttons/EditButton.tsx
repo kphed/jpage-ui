@@ -49,7 +49,7 @@ const PreparedEditButton = ({ id, price }: any) => {
   );
 };
 
-const EditButton = ({ connected, id }: any) => {
+const EditButton = ({ id }: any) => {
   const [price, setPrice] = useState(0);
 
   return (
@@ -58,7 +58,6 @@ const EditButton = ({ connected, id }: any) => {
         fullWidth
         label="New Price (ETH)"
         value={price}
-        disabled={!connected}
         onChange={(e) => setPrice(parseFloat(e.target.value))}
         type="number"
         inputProps={{
@@ -70,7 +69,7 @@ const EditButton = ({ connected, id }: any) => {
       {price ? (
         <PreparedEditButton id={id} price={price} />
       ) : (
-        <Button fullWidth size="large" type="submit" variant="contained" disabled={!connected}>
+        <Button fullWidth size="large" type="submit" variant="contained">
           Update
         </Button>
       )}

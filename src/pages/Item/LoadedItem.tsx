@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { formatUnits } from 'viem';
-import { Stack, Divider, Typography, Grid } from '@mui/material';
+import { Stack, Divider, Typography, Grid, Button } from '@mui/material';
 import Label from '../../components/label';
 import Buttons from './Buttons';
 import RumasImage from './RumasImage';
@@ -58,14 +58,19 @@ const LoadedItem = ({ id, listing, ownerOf, address, attributes }: any) => {
               </Typography>
             </Stack>
           </Stack>
-          <Buttons
-            id={id}
-            connected={connected}
-            connectedOwner={connectedOwner}
-            isRedeemed={isRedeemed}
-            isListed={isListed}
-            listingPrice={listingPrice}
-          />
+          {connected ? (
+            <Buttons
+              id={id}
+              connectedOwner={connectedOwner}
+              isRedeemed={isRedeemed}
+              isListed={isListed}
+              listingPrice={listingPrice}
+            />
+          ) : (
+            <Button fullWidth size="large" type="submit" variant="contained" disabled>
+              Not Connected
+            </Button>
+          )}
           <Divider sx={styles.divider} />
           <Typography variant="overline" sx={styles.descriptionTypography}>
             DESCRIPTION

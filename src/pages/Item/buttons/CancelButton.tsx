@@ -7,7 +7,7 @@ import { cancelConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const CancelButton = ({ connected, id }: any) => {
+const CancelButton = ({ id }: any) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     cancelConfig(rumasFrontPage, id)
   );
@@ -42,7 +42,7 @@ const CancelButton = ({ connected, id }: any) => {
       type="submit"
       variant="contained"
       style={{ backgroundColor: '#919EAB' }}
-      disabled={!connected || hasError}
+      disabled={hasError}
       onClick={() => write?.()}
     >
       Cancel

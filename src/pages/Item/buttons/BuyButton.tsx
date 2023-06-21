@@ -7,7 +7,7 @@ import { buyConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const BuyButton = ({ connected, id, isListed, listingPrice }: any) => {
+const BuyButton = ({ id, isListed, listingPrice }: any) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     buyConfig(rumasFrontPage, id, listingPrice)
   );
@@ -43,7 +43,7 @@ const BuyButton = ({ connected, id, isListed, listingPrice }: any) => {
       size="large"
       type="submit"
       variant="contained"
-      disabled={!connected || !isListed || hasError}
+      disabled={!isListed || hasError}
       onClick={() => write?.()}
     >
       {insufficientBalanceError ? 'Insufficient Funds' : 'Buy'}
