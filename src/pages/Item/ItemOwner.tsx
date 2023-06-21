@@ -7,9 +7,9 @@ const styles = {
 
 const ItemOwner = ({ address, owner, isRedeemed }: any) => {
   const ownerIsConnected = owner === address;
-  const ownedByText = owner
-    ? `Owned By ${ownerIsConnected ? 'You' : `${owner.slice(0, 8)}...${owner.slice(36)}`}`
-    : '';
+  const ownedByText = `Owned By ${
+    ownerIsConnected ? 'You' : `${owner.slice(0, 8)}...${owner.slice(36)}`
+  }`;
 
   return (
     <Label variant="soft" color="success" sx={styles.mintDetails}>

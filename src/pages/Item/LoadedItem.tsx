@@ -38,6 +38,7 @@ const LoadedItem = ({ id, listing, ownerOf, address, attributes }: any) => {
           face={face.value}
           shell={shell.value}
           hat={hat.value}
+          isAvatar={false}
         />
       </Grid>
       <Grid item xs={12} md={6} lg={5}>

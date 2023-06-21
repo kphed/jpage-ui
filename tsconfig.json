@@ -4,7 +4,8 @@
     "target": "es5",
     "lib": [
       "es6",
-      "dom"
+      "dom",
+      "ES2021.String"
     ],
     "strict": true,
     "noEmit": true,
