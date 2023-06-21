@@ -56,12 +56,7 @@ const CollectionItem = () => {
   return (
     <Container maxWidth={false} style={styles.container}>
       {isValid ? (
-        <Item
-          name="J.Page Rumas"
-          id={parsedTokenId}
-          image="/assets/mint/unrevealed.png"
-          attributes={unrevealedAttributes}
-        />
+        <Item id={parsedTokenId} attributes={unrevealedAttributes} />
       ) : (
         <InvalidItem />
       )}
