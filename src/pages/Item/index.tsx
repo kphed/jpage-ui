@@ -11,6 +11,7 @@ import {
   cancelEventConfig,
   buyEventConfig,
 } from '../../contracts/frontPage';
+import { fetchAttribute } from '../../contracts/utils';
 import Label from '../../components/label';
 import LoadingScreen from '../../components/loading-screen';
 import Buttons from './Buttons';
@@ -75,42 +76,9 @@ const Item = ({ name = '', id = null, image = '', attributes = [] }: any) => {
   };
 
   useEffect(() => {
-    const fetchAttributes = async () => {
-      const response = await fetch(`https://egap.j.page/rumas/${id - 1}`);
-      const data = await response.json();
-      const formattedData = [
-        {
-          trait_type: 'Color',
-          value: data.color,
-        },
-        {
-          trait_type: 'Blessing',
-          value: data.blessing,
-        },
-        {
-          trait_type: 'Background',
-          value: data.background,
-        },
-        {
-          trait_type: 'Face',
-          value: data.face,
-        },
-        {
-          trait_type: 'Shell',
-          value: data.shell,
-        },
-        {
-          trait_type: 'Hat',
-          value: data.hat,
-        },
-      ];
-
-      return formattedData;
-    };
-
     if (id) {
       (async () => {
-        const res = await fetchAttributes();
+        const res = await fetchAttribute(id);
 
         setRevealedAttributes(res);
       })();

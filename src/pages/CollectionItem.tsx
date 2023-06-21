@@ -48,15 +48,12 @@ const isValidCollection = (collectionAddress: string | `0x${string}`) => {
 
 const CollectionItem = () => {
   const { collectionAddress = '0x', tokenId = '0' } = useParams();
-  const { data: nextId, isLoading }: any = useContractRead(nextIdConfig(rumasFrontPage));
+  const { data: nextId }: any = useContractRead(nextIdConfig(rumasFrontPage));
   const parsedTokenId = parseInt(tokenId, 10);
-  const _isValidCollection = isValidCollection(collectionAddress);
-  const _isValidToken = parsedTokenId && BigInt(parsedTokenId) < nextId;
-  const isValid = _isValidCollection && _isValidToken;
+  const isValid =
+    isValidCollection(collectionAddress) && parsedTokenId && BigInt(parsedTokenId) < nextId;
 
-  return isLoading ? (
-    <LoadingScreen />
-  ) : (
+  return (
     <Container maxWidth={false} style={styles.container}>
       {isValid ? (
         <Item

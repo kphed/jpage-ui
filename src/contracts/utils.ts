@@ -129,3 +129,40 @@ export const fetchAttributes = async (ids: number[]) => {
     return {};
   }
 };
+
+export const fetchAttribute = async (id: number) => {
+  try {
+    const { color, blessing, background, face, shell, hat } = await (
+      await fetch(`https://egap.j.page/rumas/${id - 1}`)
+    ).json();
+
+    return [
+      {
+        trait_type: 'Color',
+        value: color,
+      },
+      {
+        trait_type: 'Blessing',
+        value: blessing,
+      },
+      {
+        trait_type: 'Background',
+        value: background,
+      },
+      {
+        trait_type: 'Face',
+        value: face,
+      },
+      {
+        trait_type: 'Shell',
+        value: shell,
+      },
+      {
+        trait_type: 'Hat',
+        value: hat,
+      },
+    ];
+  } catch (err) {
+    return {};
+  }
+};
