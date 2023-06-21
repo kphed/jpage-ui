@@ -4,6 +4,10 @@ import Label from '../../components/label';
 
 const attributes = [
   {
+    trait_type: 'Color',
+    value: 'Unrevealed',
+  },
+  {
     trait_type: 'Blessing',
     value: 'Unrevealed',
   },
@@ -16,15 +20,11 @@ const attributes = [
     value: 'Unrevealed',
   },
   {
-    trait_type: 'Glasses',
+    trait_type: 'Shell',
     value: 'Unrevealed',
   },
   {
     trait_type: 'Hat',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Shell',
     value: 'Unrevealed',
   },
 ];
