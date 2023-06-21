@@ -7,7 +7,7 @@ import { cancelConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const CancelButton = ({ id }: any) => {
+const CancelButton = ({ id }: { id: number }) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     cancelConfig(rumasFrontPage, id)
   );

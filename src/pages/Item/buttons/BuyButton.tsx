@@ -7,7 +7,15 @@ import { buyConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const BuyButton = ({ id, isListed, listingPrice }: any) => {
+const BuyButton = ({
+  id,
+  isListed,
+  listingPrice,
+}: {
+  id: number;
+  isListed: boolean;
+  listingPrice: string;
+}) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     buyConfig(rumasFrontPage, id, listingPrice)
   );

@@ -7,7 +7,7 @@ import { editConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const PreparedEditButton = ({ id, price }: any) => {
+const PreparedEditButton = ({ id, price }: { id: number; price: number }) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     editConfig(rumasFrontPage, id, `${price}`)
   );
@@ -49,7 +49,7 @@ const PreparedEditButton = ({ id, price }: any) => {
   );
 };
 
-const EditButton = ({ id }: any) => {
+const EditButton = ({ id }: { id: number }) => {
   const [price, setPrice] = useState(0);
 
   return (

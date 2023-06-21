@@ -7,7 +7,7 @@ import { listConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
 
-const PreparedListButton = ({ id, price }: any) => {
+const PreparedListButton = ({ id, price }: { id: number; price: number }) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     listConfig(rumasFrontPage, id, `${price}`)
   );
@@ -49,7 +49,7 @@ const PreparedListButton = ({ id, price }: any) => {
   );
 };
 
-const ListButton = ({ id }: any) => {
+const ListButton = ({ id }: { id: number }) => {
   const [price, setPrice] = useState(0);
 
   return (

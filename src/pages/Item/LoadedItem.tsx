@@ -19,13 +19,25 @@ const styles = {
   descriptionTypography: { color: 'text.secondary' },
 };
 
-const LoadedItem = ({ id, listing, ownerOf, address, attributes }: any) => {
+const LoadedItem = ({
+  id,
+  listing,
+  ownerOf,
+  address,
+  attributes,
+}: {
+  id: number;
+  listing: [`0x${string}`, bigint];
+  ownerOf: `0x${string}`;
+  address: `0x${string}` | undefined;
+  attributes: { trait_type: string; value: string }[];
+}) => {
   const [seller, price] = listing;
   const isListed = price !== BigInt(0);
   const listingPrice = formatUnits(price, 18);
   const owner = isListed ? seller : ownerOf;
   const connected = !!address;
-  const connectedOwner = address && address.toLowerCase() === owner.toLowerCase();
+  const connectedOwner = address ? address.toLowerCase() === owner.toLowerCase() : false;
   const isRedeemed = owner === '0x0000000000000000000000000000000000000000';
   const [color, , background, face, shell, hat] = attributes;
 

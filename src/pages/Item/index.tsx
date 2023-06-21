@@ -13,7 +13,7 @@ import { fetchAttribute } from '../../contracts/utils';
 import LoadingScreen from '../../components/loading-screen';
 import LoadedItem from './LoadedItem';
 
-const Item = ({ id }: any) => {
+const Item = ({ id }: { id: number }) => {
   const { address } = useAccount();
   const [attributes, setAttributes] = useState([]);
   const {
