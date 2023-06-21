@@ -6,34 +6,6 @@ import { rumasFrontPage } from '../contracts/constants';
 import { nextIdConfig } from '../contracts/frontPage';
 import Item from './Item';
 import InvalidItem from './Item/InvalidItem';
-import LoadingScreen from '../components/loading-screen';
-
-const unrevealedAttributes = [
-  {
-    trait_type: 'Color',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Blessing',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Background',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Face',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Hat',
-    value: 'Unrevealed',
-  },
-  {
-    trait_type: 'Shell',
-    value: 'Unrevealed',
-  },
-];
 
 const styles = {
   container: { paddingBottom: '48px' },
@@ -51,15 +23,14 @@ const CollectionItem = () => {
   const { data: nextId }: any = useContractRead(nextIdConfig(rumasFrontPage));
   const parsedTokenId = parseInt(tokenId, 10);
   const isValid =
-    isValidCollection(collectionAddress) && parsedTokenId && BigInt(parsedTokenId) < nextId;
+    isValidCollection(collectionAddress) &&
+    parsedTokenId &&
+    !Number.isNaN(parsedTokenId) &&
+    BigInt(parsedTokenId) < nextId;
 
   return (
     <Container maxWidth={false} style={styles.container}>
-      {isValid ? (
-        <Item id={parsedTokenId} attributes={unrevealedAttributes} />
-      ) : (
-        <InvalidItem />
-      )}
+      {isValid ? <Item id={parsedTokenId} /> : <InvalidItem />}
     </Container>
   );
 };

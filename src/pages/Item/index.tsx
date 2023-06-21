@@ -13,9 +13,9 @@ import { fetchAttribute } from '../../contracts/utils';
 import LoadingScreen from '../../components/loading-screen';
 import LoadedItem from './LoadedItem';
 
-const Item = ({ id = null, attributes = [] }: any) => {
+const Item = ({ id }: any) => {
   const { address } = useAccount();
-  const [revealedAttributes, setRevealedAttributes] = useState(attributes);
+  const [attributes, setAttributes] = useState([]);
   const {
     data: listing,
     isLoading: listingIsLoading,
@@ -26,7 +26,7 @@ const Item = ({ id = null, attributes = [] }: any) => {
     isLoading: ownerOfIsLoading,
     refetch: refetchOwnerOf,
   }: any = useContractRead(ownerOfConfig(rumasFrontPage, id));
-  const isLoading = listingIsLoading || ownerOfIsLoading;
+  const isLoading = listingIsLoading || ownerOfIsLoading || !attributes.length;
   const eventHandler = (logs: any) => {
     const [log] = logs;
     const listedId = log && log.args && log.args.id;
@@ -40,9 +40,9 @@ const Item = ({ id = null, attributes = [] }: any) => {
   useEffect(() => {
     if (id) {
       (async () => {
-        const res = await fetchAttribute(id);
+        const res: any = await fetchAttribute(id);
 
-        setRevealedAttributes(res);
+        setAttributes(res);
       })();
     }
   }, [id]);
@@ -60,7 +60,7 @@ const Item = ({ id = null, attributes = [] }: any) => {
       listing={listing}
       ownerOf={ownerOf}
       address={address}
-      attributes={revealedAttributes}
+      attributes={attributes}
     />
   );
 };

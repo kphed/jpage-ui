@@ -5,7 +5,6 @@ import Label from '../../components/label';
 import Buttons from './Buttons';
 import RumasImage from './RumasImage';
 import ItemOwner from './ItemOwner';
-import Image from '../../components/Image';
 
 const styles = {
   stack: {
@@ -33,17 +32,13 @@ const LoadedItem = ({ id, listing, ownerOf, address, attributes }: any) => {
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6} lg={7}>
-        {attributes.length ? (
-          <RumasImage
-            color={color.value}
-            background={background.value}
-            face={face.value}
-            shell={shell.value}
-            hat={hat.value}
-          />
-        ) : (
-          <Image alt="product" src="/assets/mint/unrevealed.png" ratio="1/1" />
-        )}
+        <RumasImage
+          color={color.value}
+          background={background.value}
+          face={face.value}
+          shell={shell.value}
+          hat={hat.value}
+        />
       </Grid>
       <Grid item xs={12} md={6} lg={5}>
         <Stack spacing={3} sx={styles.stack}>
@@ -63,52 +58,47 @@ const LoadedItem = ({ id, listing, ownerOf, address, attributes }: any) => {
               </Typography>
             </Stack>
           </Stack>
-          {attributes.length ? (
-            <>
-              <Buttons
-                id={id}
-                connected={connected}
-                connectedOwner={connectedOwner}
-                isRedeemed={isRedeemed}
-                isListed={isListed}
-                listingPrice={listingPrice}
-              />
-              <Divider sx={styles.divider} />
-              <Typography variant="overline" sx={styles.descriptionTypography}>
-                DESCRIPTION
-              </Typography>
-              <Typography paragraph>
-                Dive into Rumas, a technicolor collection where each blessed talisman is an
-                invitation to join our team on a journey to make NFTs more efficient, composable,
-                and extensible. Acquire 1 or all 7 colors, and anticipate on-chain blessings when we
-                launch on our production release on mainnet.
-              </Typography>
-              <Divider sx={styles.divider} />
-              <Typography variant="overline" sx={styles.typography}>
-                ATTRIBUTES
-              </Typography>
+          <Buttons
+            id={id}
+            connected={connected}
+            connectedOwner={connectedOwner}
+            isRedeemed={isRedeemed}
+            isListed={isListed}
+            listingPrice={listingPrice}
+          />
+          <Divider sx={styles.divider} />
+          <Typography variant="overline" sx={styles.descriptionTypography}>
+            DESCRIPTION
+          </Typography>
+          <Typography paragraph>
+            Dive into Rumas, a technicolor collection where each blessed talisman is an invitation
+            to join our team on a journey to make NFTs more efficient, composable, and extensible.
+            Acquire 1 or all 7 colors, and anticipate on-chain blessings when we launch on our
+            production release on mainnet.
+          </Typography>
+          <Divider sx={styles.divider} />
+          <Typography variant="overline" sx={styles.typography}>
+            ATTRIBUTES
+          </Typography>
+          {attributes.map((attribute: any) => {
+            const { trait_type, value } = attribute;
 
-              {attributes.map((attribute: any) => {
-                const { trait_type, value } = attribute;
-
-                return (
-                  <Stack
-                    key={`${trait_type}: ${value}`}
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                  >
-                    <Typography variant="subtitle2">{trait_type}</Typography>
-                    <div>
-                      <Label variant="soft" color="warning" sx={styles.label}>
-                        {value || 'None'}
-                      </Label>
-                    </div>
-                  </Stack>
-                );
-              })}
-            </>
-          ) : null}
+            return (
+              <Stack
+                key={`${trait_type}: ${value}`}
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Typography variant="subtitle2">{trait_type}</Typography>
+                <div>
+                  <Label variant="soft" color="warning" sx={styles.label}>
+                    {value || 'None'}
+                  </Label>
+                </div>
+              </Stack>
+            );
+          })}
         </Stack>
       </Grid>
     </Grid>
