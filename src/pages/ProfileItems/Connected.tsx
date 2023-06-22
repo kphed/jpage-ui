@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import ProfileItemsGrid from './ProfileItemsGrid';
+import ItemGrid from '../ItemGrid';
 import ItemCard from '../ItemCard';
 import NoTokens from './NoTokens';
 
@@ -15,7 +15,7 @@ const Connected = ({
   };
 }) =>
   ownedIds.length ? (
-    <ProfileItemsGrid items={ownedIds}>
+    <ItemGrid items={ownedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
         const idRow = data[rowIndex];
         const id = idRow && idRow[columnIndex];
@@ -27,7 +27,7 @@ const Connected = ({
           </div>
         ) : null;
       }}
-    </ProfileItemsGrid>
+    </ItemGrid>
   ) : (
     <NoTokens />
   );
