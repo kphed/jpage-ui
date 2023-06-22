@@ -3,7 +3,7 @@ import { formatUnits } from 'viem';
 import { Stack, Divider, Typography, Grid, Button } from '@mui/material';
 import Label from '../../components/label';
 import Buttons from './Buttons';
-import RumasImage from './RumasImage';
+import ItemImage from './ItemImage';
 import ItemOwner from './ItemOwner';
 
 const styles = {
@@ -44,7 +44,8 @@ const LoadedItem = ({
   return (
     <Grid container spacing={3}>
       <Grid item xs={12} md={6} lg={7}>
-        <RumasImage
+        <ItemImage
+          id={id}
           color={color.value}
           background={background.value}
           face={face.value}
