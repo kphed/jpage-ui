@@ -26,19 +26,15 @@ const ItemImage = ({
   shell: string;
   hat: string;
   isAvatar: boolean;
-}) => {
-  const requestId = id - 1;
-
-  return (
-    <Box sx={styles.container}>
-      <Image
-        alt="Collection item"
-        src={`https://egap.j.page/rumas/image/${requestId}.png`}
-        ratio="1/1"
-        {...(isAvatar ? { style: { borderRadius: '50%' } } : {})}
-      />
-    </Box>
-  );
-};
+}) => (
+  <Box sx={styles.container}>
+    <Image
+      alt="Collection item"
+      src={`https://egap.j.page/rumas/image/${id}.png`}
+      ratio="1/1"
+      {...(isAvatar ? { style: { borderRadius: '50%' } } : {})}
+    />
+  </Box>
+);
 
 export default memo(ItemImage);
