@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { Box, Card, Divider, Typography, Stack } from '@mui/material';
 import { rumasFrontPage } from 'src/contracts/constants';
-import ProfileItemCardImage from './ProfileItemCardImage';
-import RumasAvatar from './RumasAvatar';
-import StyledOverlay from './StyledOverlay';
+import ItemCardImage from './ItemCardImage';
+import ItemCardAvatar from './ItemCardAvatar';
+import ItemCardOverlay from './ItemCardOverlay';
 
 const styles = {
   name: { mt: 6, mb: 0.5 },
@@ -16,7 +16,7 @@ const styles = {
   box: { position: 'relative' },
 };
 
-const ProfileItemCard = ({
+const ItemCard = ({
   id,
   price,
   attributes,
@@ -30,9 +30,9 @@ const ProfileItemCard = ({
     onClick={() => window.open(`/collection/${rumasFrontPage}/${id}`, '_self')}
   >
     <Box sx={styles.box}>
-      <RumasAvatar attributes={attributes} />
-      <StyledOverlay />
-      <ProfileItemCardImage src="/assets/mint/rumas_banner.png" alt="Rumas banner" ratio="16/9" />
+      <ItemCardAvatar attributes={attributes} />
+      <ItemCardOverlay />
+      <ItemCardImage src="/assets/mint/rumas_banner.png" alt="Rumas banner" ratio="16/9" />
     </Box>
     <Typography variant="subtitle1" sx={styles.name}>
       J.Page Rumas
@@ -55,4 +55,4 @@ const ProfileItemCard = ({
   </Card>
 );
 
-export default memo(ProfileItemCard);
+export default memo(ItemCard);

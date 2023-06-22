@@ -16,7 +16,7 @@ const styles = {
   },
 };
 
-const RumasAvatar = ({
+const ItemCardAvatar = ({
   attributes,
 }: {
   attributes: {
@@ -46,4 +46,4 @@ const RumasAvatar = ({
   );
 };
 
-export default memo(RumasAvatar);
+export default memo(ItemCardAvatar);

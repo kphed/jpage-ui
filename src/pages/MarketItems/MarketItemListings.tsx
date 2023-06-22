@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Box, Typography } from '@mui/material';
 import MarketItemsGrid from './MarketItemsGrid';
-import MarketItemCard from './MarketItemCard';
+import ItemCard from '../ItemCard';
 
 const MarketItemListings = ({
   listedIds,
@@ -19,15 +19,9 @@ const MarketItemListings = ({
         const id = idRow && idRow[columnIndex];
         const price = listedPrices && listedPrices[id] ? listedPrices[id] : '0';
 
-        return id ? (
+        return id && listedPrices[id] && attributes[id] ? (
           <div style={{ ...style, padding: 12 }}>
-            <MarketItemCard
-              id={id}
-              name="J.Page Rumas"
-              image="/assets/mint/unrevealed.png"
-              price={price}
-              attributes={attributes ? attributes[id] : []}
-            />
+            <ItemCard id={id} price={price} attributes={attributes[id]} />
           </div>
         ) : null;
       }}

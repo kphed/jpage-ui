@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import ProfileItemsGrid from './ProfileItemsGrid';
-import ProfileItemCard from './ProfileItemCard';
+import ItemCard from '../ItemCard';
 import NoTokens from './NoTokens';
 
 const Connected = ({
@@ -23,7 +23,7 @@ const Connected = ({
 
         return id && attributes[id] ? (
           <div style={{ ...style, padding: 12 }}>
-            <ProfileItemCard id={id} price={price} attributes={attributes[id]} />
+            <ItemCard id={id} price={price} attributes={attributes[id]} />
           </div>
         ) : null;
       }}
