@@ -39,6 +39,8 @@ export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
 };
 
 export const decodeAllListings = (listings: string) => {
+  if (listings === '0x') return [];
+
   const abiCoder = AbiCoder.defaultAbiCoder();
   const listingsWithoutPrefix = listings.slice(2).match(/.{1,192}/g);
 
@@ -77,14 +79,18 @@ export const idsBufferParser = (ids: string) =>
         .match(/.{1,64}/g)
         ?.map((id) => parseInt(id, 16));
 
-export const formatListingPrices = (decodedListings = []) =>
-  decodedListings.reduce(
-    (acc: any, { id, price }: any) => ({
-      ...acc,
-      [id]: formatUnits(price, 18),
-    }),
-    {}
-  );
+export const formatListingPrices = (
+  decodedListings: { id: bigint; price: bigint; seller: `0x${string}` }[] | undefined
+) =>
+  decodedListings
+    ? decodedListings.reduce(
+        (acc: any, { id, price }: any) => ({
+          ...acc,
+          [id]: formatUnits(price, 18),
+        }),
+        {}
+      )
+    : {};
 
 export const fetchAttributes = async (ids: number[]) => {
   // Decrement IDs by 1 to match the API, and join them into a comma-separated string

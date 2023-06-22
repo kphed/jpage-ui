@@ -3,8 +3,16 @@ import { Box, Typography } from '@mui/material';
 import MarketItemsGrid from './MarketItemsGrid';
 import MarketItemCard from './MarketItemCard';
 
-const MarketItemListings = ({ listedIds, listedPrices, revealedAttributes }: any) =>
-  listedIds && listedIds.length ? (
+const MarketItemListings = ({
+  listedIds,
+  listedPrices,
+  attributes,
+}: {
+  listedIds: number[];
+  listedPrices: { [key: number]: `${number}` };
+  attributes: { [key: number]: { trait_type: string; value: string }[] };
+}) =>
+  listedIds.length ? (
     <MarketItemsGrid items={listedIds}>
       {({ columnIndex, rowIndex, style, data }: any) => {
         const idRow = data[rowIndex];
@@ -18,7 +26,7 @@ const MarketItemListings = ({ listedIds, listedPrices, revealedAttributes }: any
               name="J.Page Rumas"
               image="/assets/mint/unrevealed.png"
               price={price}
-              attributes={revealedAttributes ? revealedAttributes[id] : []}
+              attributes={attributes ? attributes[id] : []}
             />
           </div>
         ) : null;
