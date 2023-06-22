@@ -1,50 +1,22 @@
-import { memo, useEffect, useState } from 'react';
-import { useContractRead, useContractEvent } from 'wagmi';
-import LoadingScreen from 'src/components/loading-screen/LoadingScreen';
-import { rumasFrontPage, rumasFrontPageReader } from '../../contracts/constants';
-import { decodeAllListings, formatListingPrices, fetchAttributes } from '../../contracts/utils';
-import {
-  listEventConfig,
-  editEventConfig,
-  cancelEventConfig,
-  buyEventConfig,
-} from '../../contracts/frontPage';
-import { allListingsConfig } from '../../contracts/frontPageReader';
-import MarketItemListings from './MarketItemListings';
+import { memo } from 'react';
+import Items from '../Items';
+import NoListings from './NoListings';
 
-const MarketItems = () => {
-  const [attributes, setAttributes] = useState({});
-  const {
-    data: listingsData,
-    refetch,
-    isLoading,
-  }: any = useContractRead(allListingsConfig(rumasFrontPageReader));
-  const decodedListingsData: { id: bigint; price: bigint; seller: `0x${string}` }[] | undefined =
-    listingsData ? decodeAllListings(listingsData.data) : [];
-  const listedPrices: { [key: number]: `${number}` } =
-    decodedListingsData && formatListingPrices(decodedListingsData);
-  const listedIds: number[] = Object.keys(listedPrices).map((id: string) => parseInt(id, 10));
-  const eventHandler = () => refetch();
-
-  useEffect(() => {
-    if (listedIds.length && !Object.keys(attributes).length) {
-      (async () => {
-        const res = await fetchAttributes(listedIds);
-
-        setAttributes(res);
-      })();
-    }
-  }, [listedIds, attributes]);
-
-  useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
-  useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
-  useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
-  useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
-
-  return isLoading ? (
-    <LoadingScreen />
+const MarketItems = ({
+  listedIds,
+  listedPrices,
+  attributes,
+}: {
+  listedIds: number[];
+  listedPrices: { [key: number]: `${number}` };
+  attributes: {
+    [key: number]: { trait_type: string; value: string }[];
+  };
+}) => {
+  return listedIds.length ? (
+    <Items listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
   ) : (
-    <MarketItemListings listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
+    <NoListings />
   );
 };
 
