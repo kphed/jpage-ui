@@ -71,13 +71,16 @@ export const decodeListingsByAccount = (listings: string) => {
   });
 };
 
-export const idsBufferParser = (ids: string) =>
-  ids === '0x'
+export const idsBufferParser = (ids: string) => {
+  if (!ids) return [];
+
+  return ids === '0x'
     ? []
     : ids
         .slice(2)
         .match(/.{1,64}/g)
         ?.map((id) => parseInt(id, 16));
+};
 
 export const formatListingPrices = (
   decodedListings: { id: bigint; price: bigint; seller: `0x${string}` }[] | undefined

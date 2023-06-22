@@ -1,6 +1,5 @@
 import { memo } from 'react';
-import ItemGrid from '../ItemGrid';
-import ItemCard from '../ItemCard';
+import Items from '../Items';
 import NoTokens from './NoTokens';
 
 const Connected = ({
@@ -15,19 +14,7 @@ const Connected = ({
   };
 }) =>
   ownedIds.length ? (
-    <ItemGrid items={ownedIds}>
-      {({ columnIndex, rowIndex, style, data }: any) => {
-        const idRow = data[rowIndex];
-        const id = idRow && idRow[columnIndex];
-        const price = listingPrices && listingPrices[id] ? listingPrices[id] : '0';
-
-        return id && attributes[id] ? (
-          <div style={{ ...style, padding: 12 }}>
-            <ItemCard id={id} price={price} attributes={attributes[id]} />
-          </div>
-        ) : null;
-      }}
-    </ItemGrid>
+    <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
   ) : (
     <NoTokens />
   );

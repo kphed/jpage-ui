@@ -14,7 +14,7 @@ const MarketItems = ({
   };
 }) => {
   return listedIds.length ? (
-    <Items listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
+    <Items ids={listedIds} prices={listedPrices} attributes={attributes} />
   ) : (
     <NoListings />
   );
