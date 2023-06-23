@@ -67,6 +67,36 @@ export const listConfig = (contractAddress: `0x${string}`, id: number, price: `$
   args: [id, parseEther(price)],
 });
 
+export const batchListConfig = (
+  contractAddress: `0x${string}`,
+  ids: number[],
+  prices: `${number}`[]
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+        {
+          internalType: 'uint96[]',
+          name: 'prices',
+          type: 'uint96[]',
+        },
+      ],
+      name: 'batchList',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  functionName: 'batchList',
+  args: [ids, prices.map((price) => parseEther(price))],
+});
+
 export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice: `${number}`) => ({
   address: contractAddress,
   abi: [
@@ -93,6 +123,36 @@ export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice:
   args: [id, parseEther(newPrice)],
 });
 
+export const batchEditConfig = (
+  contractAddress: `0x${string}`,
+  ids: number[],
+  newPrices: `${number}`[]
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+        {
+          internalType: 'uint96[]',
+          name: 'newPrices',
+          type: 'uint96[]',
+        },
+      ],
+      name: 'batchEdit',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  functionName: 'batchEdit',
+  args: [ids, newPrices.map((newPrice) => parseEther(newPrice))],
+});
+
 export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({
   address: contractAddress,
   abi: [
@@ -112,6 +172,27 @@ export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({
   ],
   functionName: 'cancel',
   args: [id],
+});
+
+export const batchCancelConfig = (contractAddress: `0x${string}`, ids: number[]) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'batchCancel',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  functionName: 'batchCancel',
+  args: [ids],
 });
 
 export const buyConfig: any = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
@@ -134,6 +215,32 @@ export const buyConfig: any = (contractAddress: `0x${string}`, id: number, price
   functionName: 'buy',
   args: [id],
   value: parseEther(price),
+});
+
+export const batchBuyConfig: any = (
+  contractAddress: `0x${string}`,
+  ids: number[],
+  totalPrice: `${number}`
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'batchBuy',
+      outputs: [],
+      stateMutability: 'payable',
+      type: 'function',
+    },
+  ],
+  functionName: 'buy',
+  args: [ids],
+  value: parseEther(totalPrice),
 });
 
 export const transferConfig = (contractAddress: `0x${string}`, id: number, to: `0x${string}`) => ({
