@@ -243,7 +243,7 @@ export const batchBuyConfig: any = (
   value: parseEther(totalPrice),
 });
 
-export const transferConfig = (contractAddress: `0x${string}`, id: number, to: `0x${string}`) => ({
+export const transferConfig = (contractAddress: `0x${string}`, to: `0x${string}`, id: number) => ({
   address: contractAddress,
   abi: [
     {
@@ -266,5 +266,131 @@ export const transferConfig = (contractAddress: `0x${string}`, id: number, to: `
     },
   ],
   function: 'transfer',
-  args: [id, to],
+  args: [to, id],
+});
+
+export const batchTransferConfig = (
+  contractAddress: `0x${string}`,
+  to: `0x${string}`,
+  ids: number[]
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'address[]',
+          name: 'to',
+          type: 'address[]',
+        },
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'batchTransfer',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  function: 'batchTransfer',
+  args: [to, ids],
+});
+
+export const makeOfferConfig = (
+  contractAddress: `0x${string}`,
+  offer: `${number}`,
+  quantity: number
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'offer',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint256',
+          name: 'quantity',
+          type: 'uint256',
+        },
+      ],
+      name: 'makeOffer',
+      outputs: [],
+      stateMutability: 'payable',
+      type: 'function',
+    },
+  ],
+  function: 'makeOffer',
+  args: [parseEther(offer), quantity],
+});
+
+export const cancelOfferConfig = (
+  contractAddress: `0x${string}`,
+  offer: `${number}`,
+  quantity: number
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'offer',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint256',
+          name: 'quantity',
+          type: 'uint256',
+        },
+      ],
+      name: 'cancelOffer',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  function: 'cancelOffer',
+  args: [parseEther(offer), quantity],
+});
+
+export const takeOfferConfig = (
+  contractAddress: `0x${string}`,
+  ids: number[],
+  maker: `0${string}`,
+  offer: `${number}`
+) => ({
+  address: contractAddress,
+  abi: [
+    {
+      inputs: [
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+        {
+          internalType: 'address',
+          name: 'maker',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'offer',
+          type: 'uint256',
+        },
+      ],
+      name: 'takeOffer',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ],
+  function: 'takeOffer',
+  args: [ids, maker, parseEther(offer)],
 });
