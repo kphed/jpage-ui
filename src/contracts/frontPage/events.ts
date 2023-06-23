@@ -109,3 +109,150 @@ export const buyEventConfig = (contractAddress: `0x${string}`, listener: any) =>
   eventName: 'Buy',
   listener,
 });
+
+export const batchListEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'BatchList',
+      type: 'event',
+    },
+  ],
+  eventName: 'BatchList',
+  listener,
+});
+
+export const batchEditEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'BatchEdit',
+      type: 'event',
+    },
+  ],
+  eventName: 'BatchEdit',
+  listener,
+});
+
+export const batchCancelEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'BatchCancel',
+      type: 'event',
+    },
+  ],
+  eventName: 'BatchCancel',
+  listener,
+});
+
+export const batchBuyEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'BatchBuy',
+      type: 'event',
+    },
+  ],
+  eventName: 'BatchBuy',
+  listener,
+});
+
+export const makeOfferEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'address',
+          name: 'maker',
+          type: 'address',
+        },
+      ],
+      name: 'MakeOffer',
+      type: 'event',
+    },
+  ],
+  eventName: 'MakeOffer',
+  listener,
+});
+
+export const cancelOfferEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'address',
+          name: 'maker',
+          type: 'address',
+        },
+      ],
+      name: 'CancelOffer',
+      type: 'event',
+    },
+  ],
+  eventName: 'CancelOffer',
+  listener,
+});
+
+export const takeOfferEventConfig = (contractAddress: `0x${string}`, listener: any) => ({
+  address: contractAddress,
+  abi: [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'address',
+          name: 'taker',
+          type: 'address',
+        },
+      ],
+      name: 'TakeOffer',
+      type: 'event',
+    },
+  ],
+  eventName: 'TakeOffer',
+  listener,
+});
