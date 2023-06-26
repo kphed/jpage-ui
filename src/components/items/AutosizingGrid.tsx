@@ -105,7 +105,7 @@ const styles = {
   },
 };
 
-const ItemGrid = ({ items, children }: any) => (
+const AutosizingGrid = ({ items, children }: any) => (
   <div style={styles.gridContainer}>
     <AutoSizer>
       {({ height, width }: any) => {
@@ -133,4 +133,4 @@ const ItemGrid = ({ items, children }: any) => (
   </div>
 );
 
-export default memo(ItemGrid);
+export default memo(AutosizingGrid);

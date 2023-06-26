@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import Items from '../Items';
+import Items from '../../components/items';
 import NoTokens from './NoTokens';
 
 const Connected = ({

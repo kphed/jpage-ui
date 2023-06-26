@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Box, Avatar } from '@mui/material';
-import RumasImage from '../Item/RumasImage';
+import RumasImage from '../../../pages/Item/RumasImage';
 
 const styles = {
   avatar: {

@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import Items from '../Items';
+import Items from '../../components/items';
 import NoListings from './NoListings';
 
 const MarketItems = ({

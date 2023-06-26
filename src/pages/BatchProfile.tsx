@@ -94,7 +94,7 @@ const UserListPage = () => {
 
   const [filterRole, setFilterRole] = useState('all');
 
-  const [openConfirm, setOpenConfirm] = useState(false);
+  const [, setOpenConfirm] = useState(false);
 
   const [filterStatus, setFilterStatus] = useState('all');
 
@@ -121,14 +121,14 @@ const UserListPage = () => {
     setOpenConfirm(true);
   };
 
-  const handleCloseConfirm = () => {
-    setOpenConfirm(false);
-  };
+  // const handleCloseConfirm = () => {
+  //   setOpenConfirm(false);
+  // };
 
-  const handleFilterStatus = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {
-    setPage(0);
-    setFilterStatus(newValue);
-  };
+  // const handleFilterStatus = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {
+  //   setPage(0);
+  //   setFilterStatus(newValue);
+  // };
 
   const handleFilterName = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPage(0);
@@ -152,22 +152,22 @@ const UserListPage = () => {
     }
   };
 
-  const handleDeleteRows = (selectedRows: string[]) => {
-    const deleteRows = tableData.filter((row: any) => !selectedRows.includes(row.id));
-    setSelected([]);
-    setTableData(deleteRows);
+  // const handleDeleteRows = (selectedRows: string[]) => {
+  //   const deleteRows = tableData.filter((row: any) => !selectedRows.includes(row.id));
+  //   setSelected([]);
+  //   setTableData(deleteRows);
 
-    if (page > 0) {
-      if (selectedRows.length === dataInPage.length) {
-        setPage(page - 1);
-      } else if (selectedRows.length === dataFiltered.length) {
-        setPage(0);
-      } else if (selectedRows.length > dataInPage.length) {
-        const newPage = Math.ceil((tableData.length - selectedRows.length) / rowsPerPage) - 1;
-        setPage(newPage);
-      }
-    }
-  };
+  //   if (page > 0) {
+  //     if (selectedRows.length === dataInPage.length) {
+  //       setPage(page - 1);
+  //     } else if (selectedRows.length === dataFiltered.length) {
+  //       setPage(0);
+  //     } else if (selectedRows.length > dataInPage.length) {
+  //       const newPage = Math.ceil((tableData.length - selectedRows.length) / rowsPerPage) - 1;
+  //       setPage(newPage);
+  //     }
+  //   }
+  // };
 
   const handleEditRow = (id: string) => {
     navigate('');

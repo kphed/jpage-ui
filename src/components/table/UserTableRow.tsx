@@ -22,7 +22,7 @@ export default function UserTableRow({
 }: any) {
   const { name, avatarUrl, company, role, isVerified, status } = row;
 
-  const [openConfirm, setOpenConfirm] = useState(false);
+  const [, setOpenConfirm] = useState(false);
 
   const [openPopover, setOpenPopover] = useState<HTMLElement | null>(null);
 
@@ -30,9 +30,9 @@ export default function UserTableRow({
     setOpenConfirm(true);
   };
 
-  const handleCloseConfirm = () => {
-    setOpenConfirm(false);
-  };
+  // const handleCloseConfirm = () => {
+  //   setOpenConfirm(false);
+  // };
 
   const handleOpenPopover = (event: React.MouseEvent<HTMLElement>) => {
     setOpenPopover(event.currentTarget);

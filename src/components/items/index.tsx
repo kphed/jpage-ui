@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import ItemGrid from './ItemGrid';
+import ItemGrid from './AutosizingGrid';
 import ItemCard from './ItemCard';
 
 const Items = ({

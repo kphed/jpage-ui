@@ -3,7 +3,6 @@ import {
   usePrepareContractWrite,
   useContractWrite,
   useWaitForTransaction,
-  useAccount,
   useBalance,
 } from 'wagmi';
 import { parseEther } from 'viem';
