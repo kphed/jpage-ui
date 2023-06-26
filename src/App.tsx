@@ -7,8 +7,8 @@ import { PersistGate } from 'redux-persist/lib/integration/react';
 import { store, persistor } from './redux/store';
 import Router from './routes';
 import ThemeProvider from './theme';
+import ThemeSettings from './theme/ThemeSettings';
 import SnackbarProvider from './components/snackbar';
-import ThemeSettings from './components/settings/ThemeSettings';
 
 const App = () => (
   <ReduxProvider store={store}>

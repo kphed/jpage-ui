@@ -2,7 +2,7 @@ import { memo } from 'react';
 import merge from 'lodash/merge';
 import { CssBaseline } from '@mui/material';
 import { alpha, ThemeProvider, createTheme, useTheme } from '@mui/material/styles';
-import palette from '../../theme/palette';
+import palette from './palette';
 
 const themePalette = palette('dark');
 

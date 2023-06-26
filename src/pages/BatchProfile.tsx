@@ -11,7 +11,6 @@ import {
 } from '@mui/material';
 import Iconify from '../components/Iconify';
 import Scrollbar from '../components/scrollbar';
-import { useSettingsContext } from '../components/settings';
 import {
   useTable,
   getComparator,
@@ -20,7 +19,6 @@ import {
   TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
-  TablePaginationCustom,
 } from '../components/table';
 import UserTableToolbar from '../components/table/UserTableToolbar';
 import UserTableRow from '../components/table/UserTableRow';
@@ -72,19 +70,12 @@ const UserListPage = () => {
     orderBy,
     rowsPerPage,
     setPage,
-    //
     selected,
     setSelected,
     onSelectRow,
     onSelectAllRows,
-    //
     onSort,
-    onChangeDense,
-    onChangePage,
-    onChangeRowsPerPage,
   } = useTable();
-
-  const { themeStretch } = useSettingsContext();
 
   const navigate = useNavigate();
 
@@ -180,7 +171,7 @@ const UserListPage = () => {
   };
 
   return (
-    <Container maxWidth={themeStretch ? false : 'lg'}>
+    <Container maxWidth="lg">
       <Card>
         <UserTableToolbar
           isFiltered={isFiltered}
@@ -253,17 +244,6 @@ const UserListPage = () => {
             </Table>
           </Scrollbar>
         </TableContainer>
-
-        <TablePaginationCustom
-          count={dataFiltered.length}
-          page={page}
-          rowsPerPage={rowsPerPage}
-          onPageChange={onChangePage}
-          onRowsPerPageChange={onChangeRowsPerPage}
-          //
-          dense={dense}
-          onChangeDense={onChangeDense}
-        />
       </Card>
     </Container>
   );
