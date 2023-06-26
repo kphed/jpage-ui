@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Stack } from '@mui/material';
-import { hideScrollbarY } from '../../../utils/cssStyles';
+import { hideScrollbarY } from '../../../cssStyles';
 import NavList from './NavList';
 
 const Items = memo(({ items }: any) => (

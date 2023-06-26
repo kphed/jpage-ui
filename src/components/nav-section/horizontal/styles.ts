@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { styled, alpha } from '@mui/material/styles';
 import { Popover, ListItemButton, ListItemIcon } from '@mui/material';
-import { bgBlur } from '../../../utils/cssStyles';
+import { bgBlur } from '../../../cssStyles';
 import { NAV, ICON } from '../../../config-global';
 import { NavItemProps } from '../types';
 

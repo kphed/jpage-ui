@@ -8,7 +8,7 @@ import { store, persistor } from './redux/store';
 import Router from './routes';
 import ThemeProvider from './theme';
 import SnackbarProvider from './components/snackbar';
-import { ThemeSettings } from './components/settings';
+import ThemeSettings from './components/settings/ThemeSettings';
 
 const App = () => (
   <ReduxProvider store={store}>

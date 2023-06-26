@@ -2,8 +2,8 @@ import { memo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import useResponsive from '../hooks/useResponsive';
 import Main from './Main';
-import Header from './header';
-import NavVertical from './nav/NavVertical';
+import Header from './Header';
+import NavVertical from './NavVertical';
 
 const DashboardLayout = () => {
   const isDesktop = useResponsive('up', 'sm');

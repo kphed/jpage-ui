@@ -1,18 +1,13 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Box, Stack, Drawer } from '@mui/material';
-import { NAV } from '../../config-global';
-import Logo from '../../components/logo';
-import Scrollbar from '../../components/scrollbar';
-import { NavSectionVertical } from '../../components/nav-section';
+import { NAV } from '../config-global';
+import Logo from '../components/logo';
+import Scrollbar from '../components/scrollbar';
+import { NavSectionVertical } from '../components/nav-section';
 import navConfig from './config-navigation';
 
-type Props = {
-  openNav: boolean;
-  onCloseNav: VoidFunction;
-};
-
-export default function NavVertical({ openNav, onCloseNav }: Props) {
+const NavVertical = ({ openNav, onCloseNav }: any) => {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -73,4 +68,6 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
       </Drawer>
     </Box>
   );
-}
+};
+
+export default memo(NavVertical);
