@@ -108,8 +108,7 @@ const InsufficientFunds = () => (
   </Button>
 );
 
-const MintButton = ({ quantity }: any) => {
-  const { address } = useAccount();
+const MintButton = ({ address, quantity }: any) => {
   const { data: balance } = useBalance({ address });
   const sufficientFunds: boolean = hasSufficientFunds(quantity, balance && balance.value);
   const mintButton = quantity === 1 ? <SingleMint /> : <BatchMint quantity={quantity} />;

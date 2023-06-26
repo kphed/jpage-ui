@@ -96,7 +96,7 @@ const MintDetails = () => {
           Mint
         </Button>
       ) : (
-        <MintButton quantity={quantity} />
+        <MintButton address={address} quantity={quantity} />
       )}
       <Divider sx={styles.divider} />
       <Description />
