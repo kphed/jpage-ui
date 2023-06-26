@@ -1,17 +1,34 @@
-import ThemeContrast from './ThemeContrast';
-import ThemeRtlLayout from './ThemeRtlLayout';
-import ThemeColorPresets from './ThemeColorPresets';
+import { memo } from 'react';
+import merge from 'lodash/merge';
+import { CssBaseline } from '@mui/material';
+import { alpha, ThemeProvider, createTheme, useTheme } from '@mui/material/styles';
+import palette from '../../theme/palette';
 
-type Props = {
-  children: React.ReactNode;
+const themePalette = palette('dark');
+
+const defaultPreset = {
+  name: 'default',
+  ...themePalette.primary,
 };
 
-export default function ThemeSettings({ children }: Props) {
+const ThemeSettings = ({ children }: any) => {
+  const outerTheme = useTheme();
+  const themeOptions = {
+    palette: {
+      primary: defaultPreset,
+    },
+    customShadows: {
+      primary: `0 8px 16px 0 ${alpha(defaultPreset.main, 0.24)}`,
+    },
+  };
+  const theme = createTheme(merge(outerTheme, themeOptions));
+
   return (
-    <ThemeColorPresets>
-      <ThemeContrast>
-        <ThemeRtlLayout>{children}</ThemeRtlLayout>
-      </ThemeContrast>
-    </ThemeColorPresets>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      {children}
+    </ThemeProvider>
   );
-}
+};
+
+export default memo(ThemeSettings);
