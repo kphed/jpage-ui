@@ -114,7 +114,7 @@ const Home = () => (
               <Avatar srcSet="/assets/icons/components/ic_art.svg" style={styles.chipAvatar} />
             }
             style={styles.chipFontBold}
-            label="Mint"
+            label="Beta"
           />
           <Chip
             color="warning"
