@@ -6,7 +6,6 @@ import Logo from '../../components/logo';
 import Scrollbar from '../../components/scrollbar';
 import { NavSectionVertical } from '../../components/nav-section';
 import navConfig from './config-navigation';
-import NavToggleButton from './NavToggleButton';
 
 type Props = {
   openNav: boolean;
@@ -45,9 +44,7 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
       >
         <Logo />
       </Stack>
-
       <NavSectionVertical data={navConfig} />
-
       <Box sx={{ flexGrow: 1 }} />
     </Scrollbar>
   );
@@ -60,7 +57,6 @@ export default function NavVertical({ openNav, onCloseNav }: Props) {
         width: { lg: NAV.W_DASHBOARD },
       }}
     >
-      <NavToggleButton />
       <Drawer
         open={openNav}
         onClose={onCloseNav}
