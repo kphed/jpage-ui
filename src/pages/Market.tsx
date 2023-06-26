@@ -25,6 +25,7 @@ const Market = () => {
   const listedPrices: { [key: number]: `${number}` } =
     decodedListingsData && formatListingPrices(decodedListingsData);
   const listedIds: number[] = Object.keys(listedPrices).map((id: string) => parseInt(id, 10));
+  const loadingAttributes = listedIds.length && !Object.keys(attributes).length;
   const eventHandler = () => refetch();
 
   useEffect(() => {
@@ -44,7 +45,7 @@ const Market = () => {
 
   return (
     <Container maxWidth={false}>
-      {isLoading ? (
+      {isLoading || loadingAttributes ? (
         <LoadingScreen />
       ) : (
         <MarketItems listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />

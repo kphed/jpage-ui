@@ -25,7 +25,8 @@ const ProfileItems = ({ address }: { address: `0x${string}` }) => {
   const ownedIds = [...parsedOwnedIds, ...Object.keys(listingPrices)]
     .sort()
     .map((id) => parseInt(id, 10));
-  const isLoading = ownedIdsIsLoading || listingsIsLoading;
+  const loadingAttributes = ownedIds.length && !Object.keys(attributes).length;
+  const isLoading = ownedIdsIsLoading || listingsIsLoading || loadingAttributes;
 
   useEffect(() => {
     if (ownedIds.length && !Object.keys(attributes).length) {
