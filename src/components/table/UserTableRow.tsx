@@ -13,19 +13,10 @@ import Label from '../label';
 import Iconify from '../Iconify';
 import MenuPopover from '../menu-popover';
 
-export default function UserTableRow({
-  row,
-  selected,
-  onEditRow,
-  onSelectRow,
-  onDeleteRow,
-}: any) {
-  const { name, avatarUrl, company, role, isVerified, status } = row;
-
+export default function UserTableRow({ row, selected, onEditRow, onSelectRow, onDeleteRow }: any) {
+  const { id, collection, price, imageUrl, status } = row;
   const [, setOpenConfirm] = useState(false);
-
   const [openPopover, setOpenPopover] = useState<HTMLElement | null>(null);
-
   const handleOpenConfirm = () => {
     setOpenConfirm(true);
   };
@@ -48,33 +39,20 @@ export default function UserTableRow({
         <TableCell padding="checkbox">
           <Checkbox checked={selected} onClick={onSelectRow} />
         </TableCell>
-
         <TableCell>
           <Stack direction="row" alignItems="center" spacing={2}>
-            <Avatar alt={name} src={avatarUrl} />
+            <Avatar alt={id} src={imageUrl} />
 
             <Typography variant="subtitle2" noWrap>
-              {name}
+              Rumas #{id}
             </Typography>
           </Stack>
         </TableCell>
 
-        <TableCell align="left">{company}</TableCell>
+        <TableCell align="left">{collection}</TableCell>
 
         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-          {role}
-        </TableCell>
-
-        <TableCell align="center">
-          <Iconify
-            icon={isVerified ? 'eva:checkmark-circle-fill' : 'eva:clock-outline'}
-            sx={{
-              width: 20,
-              height: 20,
-              color: 'success.main',
-              ...(!isVerified && { color: 'warning.main' }),
-            }}
-          />
+          {price} ETH
         </TableCell>
 
         <TableCell align="left">
@@ -102,15 +80,13 @@ export default function UserTableRow({
       >
         <MenuItem
           onClick={() => {
-            handleOpenConfirm();
+            onEditRow();
             handleClosePopover();
           }}
-          sx={{ color: 'error.main' }}
         >
-          <Iconify icon="eva:trash-2-outline" />
-          Delete
+          <Iconify icon="eva:edit-fill" />
+          List
         </MenuItem>
-
         <MenuItem
           onClick={() => {
             onEditRow();
@@ -119,6 +95,16 @@ export default function UserTableRow({
         >
           <Iconify icon="eva:edit-fill" />
           Edit
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            handleOpenConfirm();
+            handleClosePopover();
+          }}
+          sx={{ color: 'error.main' }}
+        >
+          <Iconify icon="eva:trash-2-outline" />
+          Cancel
         </MenuItem>
       </MenuPopover>
     </>

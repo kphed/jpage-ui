@@ -25,39 +25,18 @@ import UserTableRow from '../components/table/UserTableRow';
 
 const _userList = [...Array(24)].map((_, index) => ({
   id: index,
-  avatarUrl: '',
-  name: 'Name',
-  email: 'Email',
-  phoneNumber: 'Number',
-  address: '908 Jack Locks',
-  country: 'Country',
-  state: 'Virginia',
-  city: 'Rancho Cordova',
-  zipCode: '85807',
-  company: 'Company',
-  isVerified: 'Is Verified',
+  collection: 'J.Page Rumas',
+  price: '0.069',
+  imageUrl: '/assets/mint/unrevealed.png',
   status: 'Status',
-  role: 'Role',
 }));
 
-const ROLE_OPTIONS = [
-  'all',
-  'ux designer',
-  'full stack designer',
-  'backend developer',
-  'project manager',
-  'leader',
-  'ui designer',
-  'ui/ux designer',
-  'front end developer',
-  'full stack developer',
-];
+const STATUS_OPTIONS = ['all', 'unlisted', 'listed', 'redeemed'];
 
 const TABLE_HEAD = [
-  { id: 'name', label: 'Name', align: 'left' },
-  { id: 'company', label: 'Company', align: 'left' },
-  { id: 'role', label: 'Role', align: 'left' },
-  { id: 'isVerified', label: 'Verified', align: 'center' },
+  { id: 'id', label: 'Token ID', align: 'left' },
+  { id: 'collection', label: 'Collection', align: 'left' },
+  { id: 'price', label: 'Price', align: 'left' },
   { id: 'status', label: 'Status', align: 'left' },
   { id: '' },
 ];
@@ -76,19 +55,12 @@ const UserListPage = () => {
     onSelectAllRows,
     onSort,
   } = useTable();
-
   const navigate = useNavigate();
-
   const [tableData, setTableData] = useState(_userList);
-
   const [filterName, setFilterName] = useState('');
-
   const [filterRole, setFilterRole] = useState('all');
-
   const [, setOpenConfirm] = useState(false);
-
   const [filterStatus, setFilterStatus] = useState('all');
-
   const dataFiltered = applyFilter({
     inputData: tableData,
     comparator: getComparator(order, orderBy),
@@ -96,18 +68,13 @@ const UserListPage = () => {
     filterRole,
     filterStatus,
   });
-
   const dataInPage = dataFiltered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-
   const denseHeight = dense ? 52 : 72;
-
   const isFiltered = filterName !== '' || filterRole !== 'all' || filterStatus !== 'all';
-
   const isNotFound =
     (!dataFiltered.length && !!filterName) ||
     (!dataFiltered.length && !!filterRole) ||
     (!dataFiltered.length && !!filterStatus);
-
   const handleOpenConfirm = () => {
     setOpenConfirm(true);
   };
@@ -171,13 +138,13 @@ const UserListPage = () => {
   };
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth={false}>
       <Card>
         <UserTableToolbar
           isFiltered={isFiltered}
           filterName={filterName}
           filterRole={filterRole}
-          optionsRole={ROLE_OPTIONS}
+          optionsRole={STATUS_OPTIONS}
           onFilterName={handleFilterName}
           onFilterRole={handleFilterRole}
           onResetFilter={handleResetFilter}

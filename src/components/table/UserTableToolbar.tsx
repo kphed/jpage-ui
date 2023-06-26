@@ -37,7 +37,7 @@ export default function UserTableToolbar({
       <TextField
         fullWidth
         select
-        label="Role"
+        label="Status"
         value={filterRole}
         onChange={onFilterRole}
         SelectProps={{
