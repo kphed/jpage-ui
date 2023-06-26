@@ -1,6 +1,6 @@
 import { useRoutes } from 'react-router-dom';
 import DashboardLayout from '../layouts';
-import { Home, Mint, Profile, CollectionItem, Market } from './elements';
+import { Home, Mint, Profile, CollectionItem, Market, BatchProfile } from './elements';
 
 export default function Router() {
   return useRoutes([
@@ -17,6 +17,11 @@ export default function Router() {
       path: '/profile',
       element: <DashboardLayout />,
       children: [{ path: '', element: <Profile /> }],
+    },
+    {
+      path: '/batch-profile',
+      element: <DashboardLayout />,
+      children: [{ path: '', element: <BatchProfile /> }],
     },
     {
       path: '/market',
