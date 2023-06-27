@@ -74,6 +74,7 @@ const ItemsList = ({
                     <UserTableRow
                       key={row.id}
                       row={row}
+                      rowValue={selectedIds[row.id] || 0}
                       selected={isSelected}
                       onSelectRow={() => {
                         dispatch(
