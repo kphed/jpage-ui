@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import { Card, Table, TableBody, Container, TableContainer } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectId, unselectId } from '../../redux/slices/profile';
 import Scrollbar from '../../components/scrollbar';
 import {
   useTable,
@@ -27,6 +29,8 @@ const ItemsList = ({
     [key: number]: { trait_type: string; value: string }[];
   };
 }) => {
+  const dispatch = useDispatch();
+  const { selectedIds } = useSelector((state: any) => state.profile);
   const tableData = Object.keys(attributes).map((id: any) => {
     const price = listingPrices[id];
 
@@ -38,8 +42,7 @@ const ItemsList = ({
       status: price ? 'listed' : 'unlisted',
     };
   });
-  const { page, order, orderBy, rowsPerPage, selected, onSelectRow, onSelectAllRows, onSort } =
-    useTable();
+  const { page, order, orderBy, rowsPerPage, selected, onSelectAllRows, onSort } = useTable();
   const rowHeight = 72;
 
   return (
@@ -55,7 +58,7 @@ const ItemsList = ({
                 rowCount={tableData.length}
                 numSelected={selected.length}
                 onSort={onSort}
-                onSelectAllRows={(checked) =>
+                onSelectAllRows={(checked: boolean) =>
                   onSelectAllRows(
                     checked,
                     tableData.map((row: any) => row.id)
@@ -64,14 +67,27 @@ const ItemsList = ({
               />
 
               <TableBody>
-                {tableData.map((row: any) => (
-                  <UserTableRow
-                    key={row.id}
-                    row={row}
-                    selected={selected.includes(row.id)}
-                    onSelectRow={() => onSelectRow(row.id)}
-                  />
-                ))}
+                {tableData.map((row: any) => {
+                  const isSelected = selectedIds[row.id] !== undefined;
+
+                  return (
+                    <UserTableRow
+                      key={row.id}
+                      row={row}
+                      selected={isSelected}
+                      onSelectRow={() => {
+                        dispatch(
+                          isSelected
+                            ? unselectId(row.id)
+                            : selectId({
+                                id: row.id,
+                                value: 0,
+                              })
+                        );
+                      }}
+                    />
+                  );
+                })}
 
                 <TableEmptyRows
                   height={rowHeight}

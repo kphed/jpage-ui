@@ -1,16 +1,5 @@
-// @mui
-import { Theme } from '@mui/material/styles';
-import {
-  Box,
-  SxProps,
-  Checkbox,
-  TableRow,
-  TableCell,
-  TableHead,
-  TableSortLabel,
-} from '@mui/material';
-
-// ----------------------------------------------------------------------
+import { memo } from 'react';
+import { Box, Checkbox, TableRow, TableCell, TableHead, TableSortLabel } from '@mui/material';
 
 const visuallyHidden = {
   border: 0,
@@ -24,20 +13,7 @@ const visuallyHidden = {
   clip: 'rect(0 0 0 0)',
 } as const;
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  order?: 'asc' | 'desc';
-  orderBy?: string;
-  headLabel: any[];
-  rowCount?: number;
-  numSelected?: number;
-  onSort?: (id: string) => void;
-  onSelectAllRows?: (checked: boolean) => void;
-  sx?: SxProps<Theme>;
-};
-
-export default function TableHeadCustom({
+const TableHeadCustom = ({
   order,
   orderBy,
   rowCount = 0,
@@ -46,7 +22,7 @@ export default function TableHeadCustom({
   onSort,
   onSelectAllRows,
   sx,
-}: Props) {
+}: any) => {
   return (
     <TableHead sx={sx}>
       <TableRow>
@@ -62,7 +38,7 @@ export default function TableHeadCustom({
           </TableCell>
         )}
 
-        {headLabel.map((headCell) => (
+        {headLabel.map((headCell: any) => (
           <TableCell
             key={headCell.id}
             align={headCell.align || 'left'}
@@ -93,4 +69,6 @@ export default function TableHeadCustom({
       </TableRow>
     </TableHead>
   );
-}
+};
+
+export default memo(TableHeadCustom);

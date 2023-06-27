@@ -15,7 +15,7 @@ export const views = {
 const initialState: any = {
   view: views.GRID,
   batchAction: batchActions.LIST,
-  selectedIds: [],
+  selectedIds: {},
 };
 
 const slice = createSlice({
@@ -34,9 +34,28 @@ const slice = createSlice({
         batchAction: action.payload,
       };
     },
+    selectId(state, action) {
+      return {
+        ...state,
+        selectedIds: {
+          ...state.selectedIds,
+          [action.payload.id]: action.payload.value,
+        },
+      };
+    },
+    unselectId(state, action) {
+      const selectedIds = { ...state.selectedIds };
+
+      delete selectedIds[action.payload];
+
+      return {
+        ...state,
+        selectedIds,
+      };
+    },
   },
 });
 
-export const { setView, setBatchAction } = slice.actions;
+export const { setView, setBatchAction, selectId, unselectId } = slice.actions;
 
 export default slice.reducer;
