@@ -10,14 +10,6 @@ import {
 } from '../../components/table';
 import UserTableRow from '../../components/table/UserTableRow';
 
-const _dummyData = [...Array(24)].map((_, index) => ({
-  id: index,
-  collection: 'J.Page Rumas',
-  price: '0.069',
-  imageUrl: '/assets/mint/unrevealed.png',
-  status: 'Status',
-}));
-
 const TABLE_HEAD = [
   { id: 'id', label: 'Token ID', align: 'left' },
   { id: 'collection', label: 'Collection', align: 'left' },
@@ -26,28 +18,34 @@ const TABLE_HEAD = [
   { id: '' },
 ];
 
-const ItemsList = ({ attributes, listingPrices }: any) => {
-  const tableData = attributes
-    ? Object.keys(attributes).map((id) => {
-        const price = listingPrices[id];
+const ItemsList = ({
+  listingPrices,
+  attributes,
+}: {
+  listingPrices: { [key: number]: `${number}` };
+  attributes: {
+    [key: number]: { trait_type: string; value: string }[];
+  };
+}) => {
+  const tableData = Object.keys(attributes).map((id: any) => {
+    const price = listingPrices[id];
 
-        return {
-          id,
-          collection: 'J.Page Rumas',
-          price,
-          attributes: attributes[id],
-          status: price ? 'listed' : 'unlisted',
-        };
-      })
-    : _dummyData;
+    return {
+      id,
+      collection: 'J.Page Rumas',
+      price,
+      attributes: attributes[id],
+      status: price ? 'listed' : 'unlisted',
+    };
+  });
   const { page, order, orderBy, rowsPerPage, selected, onSelectRow, onSelectAllRows, onSort } =
     useTable();
-  const denseHeight = 72;
+  const rowHeight = 72;
 
   return (
     <Container maxWidth={false} style={{ padding: '12px' }}>
       <Card>
-        <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+        <TableContainer sx={{ position: 'relative' }}>
           <Scrollbar>
             <Table size="medium" sx={{ minWidth: 800 }}>
               <TableHeadCustom
@@ -66,19 +64,17 @@ const ItemsList = ({ attributes, listingPrices }: any) => {
               />
 
               <TableBody>
-                {tableData
-                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((row: any) => (
-                    <UserTableRow
-                      key={row.id}
-                      row={row}
-                      selected={selected.includes(row.id)}
-                      onSelectRow={() => onSelectRow(row.id)}
-                    />
-                  ))}
+                {tableData.map((row: any) => (
+                  <UserTableRow
+                    key={row.id}
+                    row={row}
+                    selected={selected.includes(row.id)}
+                    onSelectRow={() => onSelectRow(row.id)}
+                  />
+                ))}
 
                 <TableEmptyRows
-                  height={denseHeight}
+                  height={rowHeight}
                   emptyRows={emptyRows(page, rowsPerPage, tableData.length)}
                 />
 

@@ -1,29 +1,33 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import {
   Stack,
-  Avatar,
   Checkbox,
   TableRow,
   MenuItem,
   TableCell,
   IconButton,
   Typography,
+  Box,
 } from '@mui/material';
 import Label from '../label';
 import Iconify from '../Iconify';
 import MenuPopover from '../menu-popover';
+import RumasImage from '../../pages/collection-item/RumasImage';
 
-export default function UserTableRow({ row, selected, onSelectRow }: any) {
-  const { id, collection, price, imageUrl, status } = row;
+const styles = {
+  avatarContainer: {
+    width: 40,
+    height: 40,
+  },
+};
+
+const UserTableRow = ({ row, selected, onSelectRow }: any) => {
+  const { id, collection, price, attributes, status } = row;
   const [, setOpenConfirm] = useState(false);
   const [openPopover, setOpenPopover] = useState<HTMLElement | null>(null);
   const handleOpenConfirm = () => {
     setOpenConfirm(true);
   };
-
-  // const handleCloseConfirm = () => {
-  //   setOpenConfirm(false);
-  // };
 
   const handleOpenPopover = (event: React.MouseEvent<HTMLElement>) => {
     setOpenPopover(event.currentTarget);
@@ -32,6 +36,11 @@ export default function UserTableRow({ row, selected, onSelectRow }: any) {
   const handleClosePopover = () => {
     setOpenPopover(null);
   };
+  const color = attributes[0].value;
+  const background = attributes[2].value;
+  const face = attributes[3].value;
+  const shell = attributes[4].value;
+  const hat = attributes[5].value;
 
   return (
     <>
@@ -41,7 +50,16 @@ export default function UserTableRow({ row, selected, onSelectRow }: any) {
         </TableCell>
         <TableCell>
           <Stack direction="row" alignItems="center" spacing={2}>
-            <Avatar alt={id} src={imageUrl} />
+            <Box sx={styles.avatarContainer}>
+              <RumasImage
+                color={color}
+                background={background}
+                face={face}
+                shell={shell}
+                hat={hat}
+                isAvatar
+              />
+            </Box>
             <Typography variant="subtitle2" noWrap>
               Rumas #{id}
             </Typography>
@@ -108,4 +126,6 @@ export default function UserTableRow({ row, selected, onSelectRow }: any) {
       </MenuPopover>
     </>
   );
-}
+};
+
+export default memo(UserTableRow);
