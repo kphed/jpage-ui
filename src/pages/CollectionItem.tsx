@@ -4,8 +4,8 @@ import { useContractRead } from 'wagmi';
 import { Container } from '@mui/material';
 import { rumasFrontPage } from '../contracts/constants';
 import { nextIdConfig } from '../contracts/frontPage';
-import Item from './Item';
-import InvalidItem from './Item/InvalidItem';
+import Item from './collection-item/Item';
+import InvalidItem from './collection-item/InvalidItem';
 
 const styles = {
   container: { paddingBottom: '48px' },

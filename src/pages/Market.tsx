@@ -11,7 +11,7 @@ import {
   buyEventConfig,
 } from '../contracts/frontPage';
 import { allListingsConfig } from '../contracts/frontPageReader';
-import MarketItems from './MarketItems';
+import MarketItems from './market/MarketItems';
 
 const Market = () => {
   const [attributes, setAttributes] = useState({});

@@ -11,7 +11,7 @@ import {
 import { ownedIdsConfig, listingsByAccountConfig } from '../../contracts/frontPageReader';
 import Connected from './Connected';
 
-const ProfileItems = ({ address }: { address: `0x${string}` }) => {
+const ItemsGrid = ({ address }: { address: `0x${string}` }) => {
   const [attributes, setAttributes] = useState({});
   const { data: ownedIdsData, isLoading: ownedIdsIsLoading }: any = useContractRead(
     ownedIdsConfig(rumasFrontPageReader, address)
@@ -43,4 +43,4 @@ const ProfileItems = ({ address }: { address: `0x${string}` }) => {
   );
 };
 
-export default memo(ProfileItems);
+export default memo(ItemsGrid);

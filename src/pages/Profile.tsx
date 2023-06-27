@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { useAccount } from 'wagmi';
 import { Container } from '@mui/material';
-import ProfileItems from './ProfileItems';
-import NotConnected from './ProfileItems/NotConnected';
-import ViewToggler from './ProfileItems/ViewToggler';
+import ItemsGrid from './profile/ItemsGrid';
+import NotConnected from './profile/NotConnected';
+import ViewToggler from './profile/ViewToggler';
 
 const Profile = () => {
   const { address } = useAccount();
@@ -11,7 +11,7 @@ const Profile = () => {
   return (
     <Container maxWidth={false}>
       <ViewToggler />
-      {address ? <ProfileItems address={address} /> : <NotConnected />}
+      {address ? <ItemsGrid address={address} /> : <NotConnected />}
     </Container>
   );
 };

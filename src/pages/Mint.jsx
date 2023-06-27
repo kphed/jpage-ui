@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Grid, Container } from '@mui/material';
-import MintDetails from './MintDetails';
+import MintDetails from './mint/MintDetails';
 import Image from '../components/Image';
 
 const styles = {

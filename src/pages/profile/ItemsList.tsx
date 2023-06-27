@@ -9,8 +9,8 @@ import {
   IconButton,
   TableContainer,
 } from '@mui/material';
-import Iconify from '../components/Iconify';
-import Scrollbar from '../components/scrollbar';
+import Iconify from '../../components/Iconify';
+import Scrollbar from '../../components/scrollbar';
 import {
   useTable,
   getComparator,
@@ -19,9 +19,9 @@ import {
   TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
-} from '../components/table';
-import UserTableToolbar from '../components/table/UserTableToolbar';
-import UserTableRow from '../components/table/UserTableRow';
+} from '../../components/table';
+import UserTableToolbar from '../../components/table/UserTableToolbar';
+import UserTableRow from '../../components/table/UserTableRow';
 
 const _userList = [...Array(24)].map((_, index) => ({
   id: index,
@@ -41,7 +41,7 @@ const TABLE_HEAD = [
   { id: '' },
 ];
 
-const UserListPage = () => {
+const ItemsList = () => {
   const {
     dense,
     page,
@@ -244,4 +244,4 @@ const applyFilter = ({ inputData, comparator, filterName, filterStatus, filterRo
   return inputData;
 };
 
-export default memo(UserListPage);
+export default memo(ItemsList);

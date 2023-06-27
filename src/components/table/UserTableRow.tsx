@@ -42,7 +42,6 @@ export default function UserTableRow({ row, selected, onEditRow, onSelectRow, on
         <TableCell>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Avatar alt={id} src={imageUrl} />
-
             <Typography variant="subtitle2" noWrap>
               Rumas #{id}
             </Typography>
