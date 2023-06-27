@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import Items from '../../components/items';
 import NoTokens from './NoTokens';
+import ViewSwitcher from './ViewSwitcher';
 
 const Connected = ({
   ownedIds,
@@ -14,7 +15,10 @@ const Connected = ({
   };
 }) =>
   ownedIds.length ? (
-    <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
+    <>
+      <ViewSwitcher />
+      <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
+    </>
   ) : (
     <NoTokens />
   );

@@ -12,7 +12,7 @@ const styles = {
 
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
-const ViewToggler = () => {
+const ViewSwitcher = () => {
   const dispatch = useDispatch();
   const { view } = useSelector((state: any) => state.profile);
   const isGridView = view === views.GRID;
@@ -50,4 +50,4 @@ const ViewToggler = () => {
   );
 };
 
-export default memo(ViewToggler);
+export default memo(ViewSwitcher);
