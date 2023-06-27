@@ -70,7 +70,7 @@ export const listConfig = (contractAddress: `0x${string}`, id: number, price: `$
 export const batchListConfig = (
   contractAddress: `0x${string}`,
   ids: number[],
-  prices: `${number}`[]
+  prices: any
 ) => ({
   address: contractAddress,
   abi: [
@@ -94,7 +94,7 @@ export const batchListConfig = (
     },
   ],
   functionName: 'batchList',
-  args: [ids, prices.map((price) => parseEther(price))],
+  args: [ids, prices.map((price: `${number}`) => parseEther(price))],
 });
 
 export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice: `${number}`) => ({

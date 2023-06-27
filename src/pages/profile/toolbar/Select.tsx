@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, TextField, MenuItem } from '@mui/material';
-import { batchActions, setBatchAction } from '../../redux/slices/profile';
+import { batchActions, setBatchAction } from '../../../redux/slices/profile';
 
 const styles = {
   container: { display: 'flex', width: '100%' },
@@ -9,8 +9,7 @@ const styles = {
     maxHeight: 260,
   },
   select: {
-    height: 40,
-    maxWidth: { xs: 160, sm: 240 },
+    maxWidth: { xs: 120, sm: 120 },
     textTransform: 'capitalize',
   },
   selectItem: {
@@ -21,7 +20,7 @@ const styles = {
   },
 };
 
-const ToolbarSelect = () => {
+const Select = () => {
   const dispatch = useDispatch();
   const { batchAction } = useSelector((state: any) => state.profile);
 
@@ -41,6 +40,7 @@ const ToolbarSelect = () => {
               sx: styles.selectPaperProps,
             },
           },
+          sx: { height: '48px' },
         }}
         sx={styles.select}
       >
@@ -54,4 +54,4 @@ const ToolbarSelect = () => {
   );
 };
 
-export default memo(ToolbarSelect);
+export default memo(Select);

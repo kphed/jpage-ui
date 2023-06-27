@@ -2,7 +2,8 @@ import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Stack, Button } from '@mui/material';
 import Iconify from '../../components/Iconify';
-import ToolbarSelect from './ToolbarSelect';
+import Select from './toolbar/Select';
+import ListButton from './toolbar/ListButton';
 import { views, setView } from '../../redux/slices/profile';
 
 const styles = {
@@ -15,7 +16,7 @@ const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: sty
 
 const Toolbar = () => {
   const dispatch = useDispatch();
-  const { view } = useSelector((state: any) => state.profile);
+  const { view, selectedIds } = useSelector((state: any) => state.profile);
   const isGridView = view === views.GRID;
   const isListView = view === views.LIST;
 
@@ -47,7 +48,17 @@ const Toolbar = () => {
           />
         </Button>
       </Stack>
-      {isListView ? <ToolbarSelect /> : null}
+      {isListView ? (
+        <Stack
+          style={{ display: 'flex', width: '100%' }}
+          direction="row"
+          justifyContent="flex-end"
+          spacing={1}
+        >
+          <Select />
+          <ListButton ids={Object.keys(selectedIds)} prices={Object.values(selectedIds)} />
+        </Stack>
+      ) : null}
     </Box>
   );
 };
