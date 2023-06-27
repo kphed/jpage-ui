@@ -1,26 +1,13 @@
-import { useState, memo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import {
-  Card,
-  Table,
-  Tooltip,
-  TableBody,
-  Container,
-  IconButton,
-  TableContainer,
-} from '@mui/material';
-import Iconify from '../../components/Iconify';
+import { memo } from 'react';
+import { Card, Table, TableBody, Container, TableContainer } from '@mui/material';
 import Scrollbar from '../../components/scrollbar';
 import {
   useTable,
-  getComparator,
   emptyRows,
   TableNoData,
   TableEmptyRows,
   TableHeadCustom,
-  TableSelectedAction,
 } from '../../components/table';
-import UserTableToolbar from '../../components/table/UserTableToolbar';
 import UserTableRow from '../../components/table/UserTableRow';
 
 const _dummyData = [...Array(24)].map((_, index) => ({
@@ -31,8 +18,6 @@ const _dummyData = [...Array(24)].map((_, index) => ({
   status: 'Status',
 }));
 
-const STATUS_OPTIONS = ['all', 'unlisted', 'listed', 'redeemed'];
-
 const TABLE_HEAD = [
   { id: 'id', label: 'Token ID', align: 'left' },
   { id: 'collection', label: 'Collection', align: 'left' },
@@ -42,144 +27,29 @@ const TABLE_HEAD = [
 ];
 
 const ItemsList = ({ attributes, listingPrices }: any) => {
-  const _userList = attributes
-    ? Object.keys(attributes).map((id) => ({
-        id,
-        collection: 'J.Page Rumas',
-        price: listingPrices[id],
-        attributes: attributes[id],
-      }))
+  const tableData = attributes
+    ? Object.keys(attributes).map((id) => {
+        const price = listingPrices[id];
+
+        return {
+          id,
+          collection: 'J.Page Rumas',
+          price,
+          attributes: attributes[id],
+          status: price ? 'listed' : 'unlisted',
+        };
+      })
     : _dummyData;
-  const {
-    dense,
-    page,
-    order,
-    orderBy,
-    rowsPerPage,
-    setPage,
-    selected,
-    setSelected,
-    onSelectRow,
-    onSelectAllRows,
-    onSort,
-  } = useTable();
-  const navigate = useNavigate();
-  const [tableData, setTableData]: any = useState(_userList);
-  const [filterName, setFilterName] = useState('');
-  const [filterRole, setFilterRole] = useState('all');
-  const [, setOpenConfirm] = useState(false);
-  const [filterStatus, setFilterStatus] = useState('all');
-  const dataFiltered = applyFilter({
-    inputData: tableData,
-    comparator: getComparator(order, orderBy),
-    filterName,
-    filterRole,
-    filterStatus,
-  });
-  const dataInPage = dataFiltered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-  const denseHeight = dense ? 52 : 72;
-  const isFiltered = filterName !== '' || filterRole !== 'all' || filterStatus !== 'all';
-  const isNotFound =
-    (!dataFiltered.length && !!filterName) ||
-    (!dataFiltered.length && !!filterRole) ||
-    (!dataFiltered.length && !!filterStatus);
-  const handleOpenConfirm = () => {
-    setOpenConfirm(true);
-  };
-
-  // const handleCloseConfirm = () => {
-  //   setOpenConfirm(false);
-  // };
-
-  // const handleFilterStatus = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {
-  //   setPage(0);
-  //   setFilterStatus(newValue);
-  // };
-
-  const handleFilterName = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setPage(0);
-    setFilterName(event.target.value);
-  };
-
-  const handleFilterRole = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setPage(0);
-    setFilterRole(event.target.value);
-  };
-
-  const handleDeleteRow = (id: string) => {
-    const deleteRow = tableData.filter((row: any) => row.id !== id);
-    setSelected([]);
-    setTableData(deleteRow);
-
-    if (page > 0) {
-      if (dataInPage.length < 2) {
-        setPage(page - 1);
-      }
-    }
-  };
-
-  // const handleDeleteRows = (selectedRows: string[]) => {
-  //   const deleteRows = tableData.filter((row: any) => !selectedRows.includes(row.id));
-  //   setSelected([]);
-  //   setTableData(deleteRows);
-
-  //   if (page > 0) {
-  //     if (selectedRows.length === dataInPage.length) {
-  //       setPage(page - 1);
-  //     } else if (selectedRows.length === dataFiltered.length) {
-  //       setPage(0);
-  //     } else if (selectedRows.length > dataInPage.length) {
-  //       const newPage = Math.ceil((tableData.length - selectedRows.length) / rowsPerPage) - 1;
-  //       setPage(newPage);
-  //     }
-  //   }
-  // };
-
-  const handleEditRow = (id: string) => {
-    navigate('');
-  };
-
-  const handleResetFilter = () => {
-    setFilterName('');
-    setFilterRole('all');
-    setFilterStatus('all');
-  };
+  const { page, order, orderBy, rowsPerPage, selected, onSelectRow, onSelectAllRows, onSort } =
+    useTable();
+  const denseHeight = 72;
 
   return (
-    <Container maxWidth={false}>
+    <Container maxWidth={false} style={{ padding: '12px' }}>
       <Card>
-        <UserTableToolbar
-          isFiltered={isFiltered}
-          filterName={filterName}
-          filterRole={filterRole}
-          optionsRole={STATUS_OPTIONS}
-          onFilterName={handleFilterName}
-          onFilterRole={handleFilterRole}
-          onResetFilter={handleResetFilter}
-        />
-
         <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
-          <TableSelectedAction
-            dense={dense}
-            numSelected={selected.length}
-            rowCount={tableData.length}
-            onSelectAllRows={(checked) =>
-              onSelectAllRows(
-                checked,
-                tableData.map((row: any) => row.id)
-              )
-            }
-            action={
-              <Tooltip title="Delete">
-                <IconButton color="primary" onClick={handleOpenConfirm}>
-                  <Iconify icon="eva:trash-2-outline" />
-                </IconButton>
-              </Tooltip>
-            }
-          />
-
           <Scrollbar>
-            <Table size={dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+            <Table size="medium" sx={{ minWidth: 800 }}>
               <TableHeadCustom
                 order={order}
                 orderBy={orderBy}
@@ -196,7 +66,7 @@ const ItemsList = ({ attributes, listingPrices }: any) => {
               />
 
               <TableBody>
-                {dataFiltered
+                {tableData
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                   .map((row: any) => (
                     <UserTableRow
@@ -204,8 +74,6 @@ const ItemsList = ({ attributes, listingPrices }: any) => {
                       row={row}
                       selected={selected.includes(row.id)}
                       onSelectRow={() => onSelectRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      onEditRow={() => handleEditRow(row.name)}
                     />
                   ))}
 
@@ -214,7 +82,7 @@ const ItemsList = ({ attributes, listingPrices }: any) => {
                   emptyRows={emptyRows(page, rowsPerPage, tableData.length)}
                 />
 
-                <TableNoData isNotFound={isNotFound} />
+                <TableNoData isNotFound={!tableData.length} />
               </TableBody>
             </Table>
           </Scrollbar>
@@ -222,34 +90,6 @@ const ItemsList = ({ attributes, listingPrices }: any) => {
       </Card>
     </Container>
   );
-};
-
-const applyFilter = ({ inputData, comparator, filterName, filterStatus, filterRole }: any) => {
-  const stabilizedThis = inputData.map((el: any, index: any) => [el, index] as const);
-
-  stabilizedThis.sort((a: any, b: any) => {
-    const order = comparator(a[0], b[0]);
-    if (order !== 0) return order;
-    return a[1] - b[1];
-  });
-
-  inputData = stabilizedThis.map((el: any) => el[0]);
-
-  if (filterName) {
-    inputData = inputData.filter(
-      (user: any) => user.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
-    );
-  }
-
-  if (filterStatus !== 'all') {
-    inputData = inputData.filter((user: any) => user.status === filterStatus);
-  }
-
-  if (filterRole !== 'all') {
-    inputData = inputData.filter((user: any) => user.role === filterRole);
-  }
-
-  return inputData;
 };
 
 export default memo(ItemsList);

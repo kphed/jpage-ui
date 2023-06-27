@@ -13,7 +13,7 @@ import Label from '../label';
 import Iconify from '../Iconify';
 import MenuPopover from '../menu-popover';
 
-export default function UserTableRow({ row, selected, onEditRow, onSelectRow, onDeleteRow }: any) {
+export default function UserTableRow({ row, selected, onSelectRow }: any) {
   const { id, collection, price, imageUrl, status } = row;
   const [, setOpenConfirm] = useState(false);
   const [openPopover, setOpenPopover] = useState<HTMLElement | null>(null);
@@ -79,7 +79,7 @@ export default function UserTableRow({ row, selected, onEditRow, onSelectRow, on
       >
         <MenuItem
           onClick={() => {
-            onEditRow();
+            onSelectRow();
             handleClosePopover();
           }}
         >
@@ -88,7 +88,7 @@ export default function UserTableRow({ row, selected, onEditRow, onSelectRow, on
         </MenuItem>
         <MenuItem
           onClick={() => {
-            onEditRow();
+            onSelectRow();
             handleClosePopover();
           }}
         >
