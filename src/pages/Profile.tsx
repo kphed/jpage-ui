@@ -29,7 +29,10 @@ const Profile = () => {
   );
   const parsedOwnedIds: any = ownedIdsData ? idsBufferParser(ownedIdsData.data) : [];
   const decodedListingsData: any = listingsData ? decodeListingsByAccount(listingsData.data) : [];
-  const listingPrices: any = decodedListingsData.length && formatListingPrices(decodedListingsData);
+  const listingPrices: any = decodedListingsData.length
+    ? formatListingPrices(decodedListingsData)
+    : {};
+
   const ownedIds = [...parsedOwnedIds, ...Object.keys(listingPrices)]
     .sort()
     .map((id) => parseInt(id, 10));

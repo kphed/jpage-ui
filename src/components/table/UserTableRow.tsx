@@ -51,7 +51,7 @@ export default function UserTableRow({ row, selected, onEditRow, onSelectRow, on
         <TableCell align="left">{collection}</TableCell>
 
         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-          {price} ETH
+          {price ? `${price} ETH` : 'N/A'}
         </TableCell>
 
         <TableCell align="left">

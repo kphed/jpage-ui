@@ -23,7 +23,7 @@ import {
 import UserTableToolbar from '../../components/table/UserTableToolbar';
 import UserTableRow from '../../components/table/UserTableRow';
 
-const _userList = [...Array(24)].map((_, index) => ({
+const _dummyData = [...Array(24)].map((_, index) => ({
   id: index,
   collection: 'J.Page Rumas',
   price: '0.069',
@@ -41,7 +41,15 @@ const TABLE_HEAD = [
   { id: '' },
 ];
 
-const ItemsList = () => {
+const ItemsList = ({ attributes, listingPrices }: any) => {
+  const _userList = attributes
+    ? Object.keys(attributes).map((id) => ({
+        id,
+        collection: 'J.Page Rumas',
+        price: listingPrices[id],
+        attributes: attributes[id],
+      }))
+    : _dummyData;
   const {
     dense,
     page,
@@ -56,7 +64,7 @@ const ItemsList = () => {
     onSort,
   } = useTable();
   const navigate = useNavigate();
-  const [tableData, setTableData] = useState(_userList);
+  const [tableData, setTableData]: any = useState(_userList);
   const [filterName, setFilterName] = useState('');
   const [filterRole, setFilterRole] = useState('all');
   const [, setOpenConfirm] = useState(false);

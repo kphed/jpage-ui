@@ -1,7 +1,10 @@
 import { memo } from 'react';
+import { useSelector } from 'react-redux';
+import { views } from '../../redux/slices/profile';
 import Items from '../../components/items';
 import NoTokens from './NoTokens';
 import ViewSwitcher from './ViewSwitcher';
+import ItemsList from './ItemsList';
 
 const Connected = ({
   ownedIds,
@@ -13,14 +16,21 @@ const Connected = ({
   attributes: {
     [key: number]: { trait_type: string; value: string }[];
   };
-}) =>
-  ownedIds.length ? (
+}) => {
+  const { view } = useSelector((state: any) => state.profile);
+
+  return ownedIds.length ? (
     <>
       <ViewSwitcher />
-      <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
+      {view === views.GRID ? (
+        <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
+      ) : (
+        <ItemsList attributes={attributes} listingPrices={listingPrices} />
+      )}
     </>
   ) : (
     <NoTokens />
   );
+};
 
 export default memo(Connected);
