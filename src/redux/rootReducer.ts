@@ -1,5 +1,6 @@
 import { combineReducers } from 'redux';
 import storage from 'redux-persist/lib/storage';
+import profileReducer from './slices/profile';
 import snackbarReducer from './slices/snackbar';
 
 export const rootPersistConfig = {
@@ -10,6 +11,7 @@ export const rootPersistConfig = {
 };
 
 const rootReducer = combineReducers({
+  profile: profileReducer,
   snackbar: snackbarReducer,
 });
 

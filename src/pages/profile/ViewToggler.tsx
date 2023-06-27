@@ -1,6 +1,8 @@
-import { useState, memo } from 'react';
+import { memo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Box, Stack, Button } from '@mui/material';
 import Iconify from '../../components/Iconify';
+import { views, setView } from '../../redux/slices/profile';
 
 const styles = {
   activeButton: { backgroundColor: 'rgba(145, 158, 171,0.2)' },
@@ -8,13 +10,13 @@ const styles = {
   inactiveButtonIcon: { color: '#919eab' },
 };
 
-const profileViewOptions = ['grid', 'list'];
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
 const ViewToggler = () => {
-  const [profileView, setProfileView] = useState(profileViewOptions[0]);
-  const isGridView = profileView === profileViewOptions[0];
-  const isListView = profileView === profileViewOptions[1];
+  const dispatch = useDispatch();
+  const { view } = useSelector((state: any) => state.profile);
+  const isGridView = view === views.GRID;
+  const isListView = view === views.LIST;
 
   return (
     <Box
@@ -25,7 +27,7 @@ const ViewToggler = () => {
       <Stack direction="row">
         <Button
           {...(isGridView ? activeButtonProps : {})}
-          onClick={() => setProfileView(profileViewOptions[0])}
+          onClick={() => view !== views.GRID && dispatch(setView(views.GRID))}
         >
           <Iconify
             icon="entypo:grid"
@@ -35,7 +37,7 @@ const ViewToggler = () => {
         </Button>
         <Button
           {...(isListView ? activeButtonProps : {})}
-          onClick={() => setProfileView(profileViewOptions[1])}
+          onClick={() => view !== views.LIST && dispatch(setView(views.LIST))}
         >
           <Iconify
             icon="pepicons-pop:list"
