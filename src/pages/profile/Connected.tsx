@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { views } from '../../redux/slices/profile';
 import Items from '../../components/items';
 import NoTokens from './NoTokens';
-import ViewSwitcher from './ViewSwitcher';
+import Toolbar from './Toolbar';
 import ItemsList from './ItemsList';
 
 const Connected = ({
@@ -21,7 +21,7 @@ const Connected = ({
 
   return ownedIds.length ? (
     <>
-      <ViewSwitcher />
+      <Toolbar />
       {view === views.GRID ? (
         <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
       ) : (

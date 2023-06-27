@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Stack, Button } from '@mui/material';
 import Iconify from '../../components/Iconify';
+import ToolbarSelect from './ToolbarSelect';
 import { views, setView } from '../../redux/slices/profile';
 
 const styles = {
@@ -12,7 +13,7 @@ const styles = {
 
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
-const ViewSwitcher = () => {
+const Toolbar = () => {
   const dispatch = useDispatch();
   const { view } = useSelector((state: any) => state.profile);
   const isGridView = view === views.GRID;
@@ -20,7 +21,7 @@ const ViewSwitcher = () => {
 
   return (
     <Box
-      style={{ display: 'flex', height: '48px', paddingRight: '12px', marginBottom: '12px' }}
+      style={{ display: 'flex', height: '60px', paddingRight: '12px', marginBottom: '12px' }}
       justifyContent="flex-start"
       alignItems="center"
     >
@@ -46,8 +47,9 @@ const ViewSwitcher = () => {
           />
         </Button>
       </Stack>
+      {isListView ? <ToolbarSelect /> : null}
     </Box>
   );
 };
 
-export default memo(ViewSwitcher);
+export default memo(Toolbar);
