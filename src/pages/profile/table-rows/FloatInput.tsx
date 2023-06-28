@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { TextField } from '@mui/material';
 
 const parseInputValue = (inputValue: string, initialValue: string) => {
@@ -7,8 +7,14 @@ const parseInputValue = (inputValue: string, initialValue: string) => {
   return Number.isNaN(parsedInputValue) ? initialValue : parsedInputValue;
 };
 
-const FloatInput = ({ disabled, label, initialValue, onClick, onBlur }: any) => {
-  const [inputValue, setInputValue] = useState(initialValue);
+const FloatInput = ({ selected, disabled, label, initialValue, onClick, onBlur }: any) => {
+  const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    if (!selected && inputValue !== '') {
+      setInputValue('');
+    }
+  }, [selected, inputValue, initialValue]);
 
   return (
     <TextField
@@ -17,8 +23,13 @@ const FloatInput = ({ disabled, label, initialValue, onClick, onBlur }: any) => 
       label={label}
       value={inputValue}
       onClick={onClick}
-      onChange={(e: any) => setInputValue(e.target.value)}
-      onBlur={() => onBlur(parseInputValue(inputValue, initialValue))}
+      onChange={(e: any) => {
+        onClick();
+        setInputValue(e.target.value);
+      }}
+      onBlur={() =>
+        selected ? onBlur(parseInputValue(inputValue, initialValue)) : setInputValue('')
+      }
       sx={{ width: '200px' }}
       inputProps={{
         style: {
