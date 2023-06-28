@@ -1,11 +1,11 @@
 import { memo, useEffect, useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { usePrepareContractWrite, useContractWrite, useWaitForTransaction } from 'wagmi';
-import { Button } from '@mui/material';
 import { rumasFrontPage } from 'src/contracts/constants';
 import { batchListConfig } from 'src/contracts/frontPage';
 import { transactionStateChangeHandler } from 'src/contracts/utils';
 import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
+import PreparedButton from './PreparedButton';
 
 const ListButton = ({ ids, prices }: any) => {
   const { config, error: configError }: any = usePrepareContractWrite(
@@ -39,18 +39,7 @@ const ListButton = ({ ids, prices }: any) => {
     (async () => onTransactionStateChange())();
   }, [onTransactionStateChange]);
 
-  return (
-    <Button
-      style={{ width: '100px' }}
-      size="large"
-      type="submit"
-      variant="contained"
-      disabled={hasError}
-      onClick={() => write?.()}
-    >
-      Submit
-    </Button>
-  );
+  return <PreparedButton hasError={hasError} contractWrite={write} />;
 };
 
 export default memo(ListButton);
