@@ -100,14 +100,7 @@ const Header = ({ onOpenNav }: any) => {
             ? {
                 action: () => {
                   return (
-                    <Stack
-                      direction="row"
-                      onClick={() => {
-                        window.open(externalLink, '_blank');
-
-                        dispatch(clearSnackbar());
-                      }}
-                    >
+                    <Stack direction="row" spacing={0.5}>
                       <Box
                         sx={{
                           display: 'flex',
@@ -117,8 +110,17 @@ const Header = ({ onOpenNav }: any) => {
                       >
                         <Typography variant="subtitle2">{externalLinkText}</Typography>
                       </Box>
-                      <IconButton>
+                      <IconButton
+                        onClick={() => {
+                          window.open(externalLink, '_blank');
+
+                          dispatch(clearSnackbar());
+                        }}
+                      >
                         <Iconify icon="gg:external" />
+                      </IconButton>
+                      <IconButton onClick={() => dispatch(clearSnackbar())}>
+                        <Iconify icon="eva:close-fill" />
                       </IconButton>
                     </Stack>
                   );
