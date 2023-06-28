@@ -5,6 +5,7 @@ import Iconify from '../../components/Iconify';
 import Select from './toolbar/Select';
 import ListButton from './toolbar/ListButton';
 import EditButton from './toolbar/EditButton';
+import CancelButton from './toolbar/CancelButton';
 import { batchActions, views, setView } from '../../redux/slices/profile';
 
 const styles = {
@@ -16,14 +17,13 @@ const styles = {
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
 const getButton = (action: string, props: any) => {
-  console.log('action', action);
-  console.log('props', props);
-
   switch (action) {
     case batchActions.LIST:
       return <ListButton {...props} />;
     case batchActions.EDIT:
       return <EditButton {...props} />;
+    case batchActions.CANCEL:
+      return <CancelButton {...props} />;
     default:
       return null;
   }
