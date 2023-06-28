@@ -126,7 +126,7 @@ export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice:
 export const batchEditConfig = (
   contractAddress: `0x${string}`,
   ids: number[],
-  newPrices: `${number}`[]
+  newPrices: any
 ) => ({
   address: contractAddress,
   abi: [
@@ -150,7 +150,7 @@ export const batchEditConfig = (
     },
   ],
   functionName: 'batchEdit',
-  args: [ids, newPrices.map((newPrice) => parseEther(newPrice))],
+  args: [ids, newPrices.map((newPrice: any) => parseEther(newPrice))],
 });
 
 export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({

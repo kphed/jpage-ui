@@ -4,7 +4,8 @@ import { Box, Stack, Button } from '@mui/material';
 import Iconify from '../../components/Iconify';
 import Select from './toolbar/Select';
 import ListButton from './toolbar/ListButton';
-import { views, setView } from '../../redux/slices/profile';
+import EditButton from './toolbar/EditButton';
+import { batchActions, views, setView } from '../../redux/slices/profile';
 
 const styles = {
   activeButton: { backgroundColor: 'rgba(145, 158, 171,0.2)' },
@@ -14,9 +15,23 @@ const styles = {
 
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
+const getButton = (action: string, props: any) => {
+  console.log('action', action);
+  console.log('props', props);
+
+  switch (action) {
+    case batchActions.LIST:
+      return <ListButton {...props} />;
+    case batchActions.EDIT:
+      return <EditButton {...props} />;
+    default:
+      return null;
+  }
+};
+
 const Toolbar = () => {
   const dispatch = useDispatch();
-  const { view, selectedIds } = useSelector((state: any) => state.profile);
+  const { batchAction, view, selectedIds } = useSelector((state: any) => state.profile);
   const isGridView = view === views.GRID;
   const isListView = view === views.LIST;
 
@@ -56,7 +71,10 @@ const Toolbar = () => {
           spacing={1}
         >
           <Select />
-          <ListButton ids={Object.keys(selectedIds)} prices={Object.values(selectedIds)} />
+          {getButton(batchAction, {
+            ids: Object.keys(selectedIds),
+            prices: Object.values(selectedIds),
+          })}
         </Stack>
       ) : null}
     </Box>
