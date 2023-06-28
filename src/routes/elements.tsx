@@ -17,5 +17,3 @@ export const Profile = Loadable(lazy(() => import('../pages/Profile')));
 export const CollectionItem = Loadable(lazy(() => import('../pages/CollectionItem')));
 
 export const Market = Loadable(lazy(() => import('../pages/Market')));
-
-export const ItemsList = Loadable(lazy(() => import('../pages/profile/ItemsList')));
