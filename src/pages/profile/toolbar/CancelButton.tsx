@@ -24,7 +24,7 @@ const CancelButton = ({ ids }: any) => {
       }),
     [dispatch, data, error, status, waitData, waitError]
   );
-  const hasError = !!(error || waitError || configError);
+  const hasError = !!(error || waitError || configError || !ids.length);
 
   // Reset the transaction if the user rejects the transaction
   if (error && error.shortMessage === 'User rejected the request.') {
