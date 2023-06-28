@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Box, Checkbox, TableRow, TableCell, TableHead, TableSortLabel } from '@mui/material';
+import { Box, TableRow, TableCell, TableHead, TableSortLabel } from '@mui/material';
 
 const visuallyHidden = {
   border: 0,
