@@ -8,7 +8,7 @@ const CancelRow = ({ id, attributes, price, status }: any) => (
     attributes={attributes}
     price={price}
     status={status}
-    input={<FloatInput disabled label={`${price} ETH`} />}
+    input={<FloatInput disabled label="Price (ETH)" />}
   />
 );
 

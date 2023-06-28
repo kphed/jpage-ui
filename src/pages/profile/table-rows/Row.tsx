@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Stack, Checkbox, TableRow, TableCell, Typography, Box } from '@mui/material';
+import { Stack, Checkbox, TableRow, TableCell, Typography, Box, Tooltip } from '@mui/material';
 import { batchActions, selectId, unselectId, updateId } from '../../../redux/slices/profile';
 import Label from '../../../components/label';
 import RumasImage from '../../collection-item/RumasImage';
@@ -17,7 +17,7 @@ const Row = ({ id, attributes, price, status, input }: any) => {
   const dispatch = useDispatch();
   const { batchAction, selectedIds } = useSelector((state: any) => state.profile);
   const isListed = status === 'listed';
-  const checkboxDisabled =
+  const rowDisabled =
     (batchAction === batchActions.LIST && isListed) ||
     (batchAction === batchActions.EDIT && !isListed) ||
     (batchAction === batchActions.CANCEL && !isListed);
@@ -30,53 +30,55 @@ const Row = ({ id, attributes, price, status, input }: any) => {
   const hat = attributes[5].value;
 
   return (
-    <TableRow hover selected={rowSelected}>
-      <TableCell padding="checkbox">
-        <Checkbox disabled={checkboxDisabled} checked={rowSelected} onClick={onSelectRow} />
-      </TableCell>
-      <TableCell>
-        <Stack direction="row" alignItems="center" spacing={2}>
-          <Box sx={styles.avatarContainer}>
-            <RumasImage
-              color={color}
-              background={background}
-              face={face}
-              shell={shell}
-              hat={hat}
-              isAvatar
+    <Tooltip title={rowDisabled ? `Cannot ${batchAction} Ruma #${id}` : ''} followCursor>
+      <TableRow hover selected={rowSelected}>
+        <TableCell padding="checkbox">
+          <Checkbox disabled={rowDisabled} checked={rowSelected} onClick={onSelectRow} />
+        </TableCell>
+        <TableCell>
+          <Stack direction="row" alignItems="center" spacing={2}>
+            <Box sx={styles.avatarContainer}>
+              <RumasImage
+                color={color}
+                background={background}
+                face={face}
+                shell={shell}
+                hat={hat}
+                isAvatar
+              />
+            </Box>
+            <Typography variant="subtitle2" noWrap>
+              Rumas #{id}
+            </Typography>
+          </Stack>
+        </TableCell>
+        <TableCell align="left">J.Page Rumas</TableCell>
+        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+          {isListed ? `${price} ETH` : 'N/A'}
+        </TableCell>
+        <TableCell align="left">
+          <Label
+            variant="soft"
+            color={isListed ? 'primary' : 'secondary'}
+            sx={{ textTransform: 'capitalize' }}
+          >
+            {status}
+          </Label>
+        </TableCell>
+        <TableCell align="right">
+          {input || (
+            <FloatInput
+              disabled={rowDisabled}
+              selected={rowSelected}
+              label="Price (ETH)"
+              initialValue={0}
+              onBlur={(value: any) => value && dispatch(updateId({ id, value }))}
+              onClick={() => !rowSelected && dispatch(selectId(id))}
             />
-          </Box>
-          <Typography variant="subtitle2" noWrap>
-            Rumas #{id}
-          </Typography>
-        </Stack>
-      </TableCell>
-      <TableCell align="left">J.Page Rumas</TableCell>
-      <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-        {isListed ? `${price} ETH` : 'N/A'}
-      </TableCell>
-      <TableCell align="left">
-        <Label
-          variant="soft"
-          color={isListed ? 'primary' : 'secondary'}
-          sx={{ textTransform: 'capitalize' }}
-        >
-          {status}
-        </Label>
-      </TableCell>
-      <TableCell align="right">
-        {input || (
-          <FloatInput
-            disabled={checkboxDisabled}
-            selected={rowSelected}
-            label="Price (ETH)"
-            initialValue={0}
-            onBlur={(value: any) => value && dispatch(updateId({ id, value }))}
-            onClick={() => !rowSelected && dispatch(selectId(id))}
-          />
-        )}
-      </TableCell>
-    </TableRow>
+          )}
+        </TableCell>
+      </TableRow>
+    </Tooltip>
   );
 };
 
