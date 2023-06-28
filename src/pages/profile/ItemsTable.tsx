@@ -1,7 +1,5 @@
 import { memo } from 'react';
 import { Card, Table, TableBody, Container, TableContainer } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
-import { selectId, unselectId } from '../../redux/slices/profile';
 import Scrollbar from '../../components/scrollbar';
 import {
   useTable,
@@ -10,7 +8,8 @@ import {
   TableEmptyRows,
   TableHeadCustom,
 } from '../../components/table';
-import UserTableRow from '../../components/table/UserTableRow';
+import ListRow from './table-rows/ListRow';
+import EditRow from './table-rows/EditRow';
 
 const TABLE_HEAD = [
   { id: 'id', label: 'Token ID', align: 'left' },
@@ -20,7 +19,18 @@ const TABLE_HEAD = [
   { id: '' },
 ];
 
-const ItemsList = ({
+const getRow = (status: string, props: any) => {
+  switch (status) {
+    case 'unlisted':
+      return <ListRow {...props} />;
+    case 'listed':
+      return <EditRow {...props} />;
+    default:
+      return null;
+  }
+};
+
+const ItemsTable = ({
   listingPrices,
   attributes,
 }: {
@@ -29,14 +39,11 @@ const ItemsList = ({
     [key: number]: { trait_type: string; value: string }[];
   };
 }) => {
-  const dispatch = useDispatch();
-  const { selectedIds } = useSelector((state: any) => state.profile);
   const tableData = Object.keys(attributes).map((id: any) => {
     const price = listingPrices[id];
 
     return {
       id,
-      collection: 'J.Page Rumas',
       price,
       attributes: attributes[id],
       status: price ? 'listed' : 'unlisted',
@@ -68,26 +75,10 @@ const ItemsList = ({
 
               <TableBody>
                 {tableData.map((row: any) => {
-                  const isSelected = selectedIds[row.id] !== undefined;
-
-                  return (
-                    <UserTableRow
-                      key={row.id}
-                      row={row}
-                      rowValue={selectedIds[row.id] || 0}
-                      selected={isSelected}
-                      onSelectRow={() => {
-                        dispatch(
-                          isSelected
-                            ? unselectId(row.id)
-                            : selectId({
-                                id: row.id,
-                                value: 0,
-                              })
-                        );
-                      }}
-                    />
-                  );
+                  return getRow(row.status, {
+                    key: row.id,
+                    ...row,
+                  });
                 })}
 
                 <TableEmptyRows
@@ -105,4 +96,4 @@ const ItemsList = ({
   );
 };
 
-export default memo(ItemsList);
+export default memo(ItemsTable);

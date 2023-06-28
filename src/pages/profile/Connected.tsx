@@ -4,7 +4,7 @@ import { views } from '../../redux/slices/profile';
 import Items from '../../components/items';
 import NoTokens from './NoTokens';
 import Toolbar from './Toolbar';
-import ItemsList from './ItemsList';
+import ItemsTable from './ItemsTable';
 
 const Connected = ({
   ownedIds,
@@ -25,7 +25,7 @@ const Connected = ({
       {view === views.GRID ? (
         <Items ids={ownedIds} prices={listingPrices} attributes={attributes} />
       ) : (
-        <ItemsList attributes={attributes} listingPrices={listingPrices} />
+        <ItemsTable attributes={attributes} listingPrices={listingPrices} />
       )}
     </>
   ) : (

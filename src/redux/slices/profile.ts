@@ -35,12 +35,13 @@ const slice = createSlice({
       };
     },
     selectId(state, action) {
+      const selectedIds = { ...state.selectedIds };
+
+      selectedIds[action.payload] = 0;
+
       return {
         ...state,
-        selectedIds: {
-          ...state.selectedIds,
-          [action.payload.id]: action.payload.value,
-        },
+        selectedIds,
       };
     },
     unselectId(state, action) {
