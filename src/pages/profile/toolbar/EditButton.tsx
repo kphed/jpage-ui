@@ -1,13 +1,10 @@
-import { memo, useEffect, useCallback } from 'react';
-import { useDispatch } from 'react-redux';
-import { usePrepareContractWrite, useContractWrite, useWaitForTransaction } from 'wagmi';
+import { memo } from 'react';
+import { usePrepareContractWrite } from 'wagmi';
 import { rumasFrontPage } from 'src/contracts/constants';
-import { batchEditConfig } from 'src/contracts/frontPage';
-import { transactionStateChangeHandler } from 'src/contracts/utils';
-import { setInfo, setSuccess, setError, clearSnackbar } from 'src/redux/slices/snackbar';
+import { editConfig, batchEditConfig } from 'src/contracts/frontPage';
 import PreparedButton from './PreparedButton';
 
-const EditButton = ({ ids, prices }: any) => {
+const BatchEditButton = ({ ids, prices, refetch }: any) => {
   const { config, error: configError }: any = usePrepareContractWrite(
     batchEditConfig(
       rumasFrontPage,
@@ -15,38 +12,27 @@ const EditButton = ({ ids, prices }: any) => {
       prices.map((price: any) => `${price}`)
     )
   );
-  const { data, error, status, write, reset }: any = useContractWrite(config);
-  const { data: waitData, error: waitError }: any = useWaitForTransaction({
-    hash: data?.hash,
-  });
-  const dispatch = useDispatch();
-  const onTransactionStateChange = useCallback(
-    () =>
-      transactionStateChangeHandler({
-        tx: { status, data, error, waitError, waitData },
-        snackbar: { dispatch, setInfo, setSuccess, setError, clearSnackbar },
-      }),
-    [dispatch, data, error, status, waitData, waitError]
-  );
-  const hasError = !!(
-    error ||
-    waitError ||
-    configError ||
-    !ids.length ||
-    !prices.length ||
-    ids.length !== prices.length
-  );
 
-  // Reset the transaction if the user rejects the transaction
-  if (error && error.shortMessage === 'User rejected the request.') {
-    reset();
-  }
-
-  useEffect(() => {
-    (async () => onTransactionStateChange())();
-  }, [onTransactionStateChange]);
-
-  return <PreparedButton hasError={hasError} contractWrite={write} />;
+  return config ? (
+    <PreparedButton configError={configError} contractWriteConfig={config} refetch={refetch} />
+  ) : null;
 };
+
+const SingleEditButton = ({ id, price, refetch }: any) => {
+  const { config, error: configError }: any = usePrepareContractWrite(
+    editConfig(rumasFrontPage, id, price)
+  );
+
+  return config ? (
+    <PreparedButton configError={configError} contractWriteConfig={config} refetch={refetch} />
+  ) : null;
+};
+
+const EditButton = ({ ids, prices, refetch }: any) =>
+  ids.length === 1 ? (
+    <SingleEditButton id={ids[0]} price={prices[0]} refetch={refetch} />
+  ) : (
+    <BatchEditButton ids={ids} prices={prices} refetch={refetch} />
+  );
 
 export default memo(EditButton);

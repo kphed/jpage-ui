@@ -1,7 +1,13 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Stack, Checkbox, TableRow, TableCell, Typography, Box, Tooltip } from '@mui/material';
-import { batchActions, selectId, unselectId, updateId } from '../../../redux/slices/profile';
+import {
+  batchActions,
+  selectId,
+  unselectId,
+  updateId,
+  clearIds,
+} from '../../../redux/slices/profile';
 import Label from '../../../components/label';
 import RumasImage from '../../collection-item/RumasImage';
 import FloatInput from './FloatInput';
@@ -29,8 +35,17 @@ const Row = ({ id, attributes, price, status, input }: any) => {
   const shell = attributes[4].value;
   const hat = attributes[5].value;
 
+  useEffect(() => {
+    if (rowDisabled && rowSelected) {
+      dispatch(clearIds());
+    }
+  }, [dispatch, rowDisabled, rowSelected]);
+
   return (
-    <Tooltip title={rowDisabled ? `Cannot ${batchAction} Ruma #${id}` : ''} followCursor>
+    <Tooltip
+      title={rowDisabled ? `Cannot ${batchAction.toLowerCase()} Rumas #${id}` : ''}
+      followCursor
+    >
       <TableRow hover selected={rowSelected}>
         <TableCell padding="checkbox">
           <Checkbox disabled={rowDisabled} checked={rowSelected} onClick={onSelectRow} />
@@ -72,7 +87,9 @@ const Row = ({ id, attributes, price, status, input }: any) => {
               selected={rowSelected}
               label="Price (ETH)"
               initialValue={0}
-              onBlur={(value: any) => value && dispatch(updateId({ id, value }))}
+              onBlur={(value: any) =>
+                value ? dispatch(updateId({ id, value })) : dispatch(unselectId(id))
+              }
               onClick={() => !rowSelected && dispatch(selectId(id))}
             />
           )}

@@ -1,7 +1,7 @@
 import { AbiCoder } from 'ethers';
 import { formatUnits } from 'viem';
 
-export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
+export const transactionStateChangeHandler = async ({ tx, snackbar, successCallback }: any) => {
   const { status, data, error, waitData, waitError } = tx;
   const { dispatch, setInfo, setSuccess, setError, clearSnackbar } = snackbar;
 
@@ -15,6 +15,8 @@ export const transactionStateChangeHandler = async ({ tx, snackbar }: any) => {
         externalLinkText: 'Etherscan',
       })
     );
+
+    successCallback();
   } else if (error || waitError) {
     const errorShortMessage = error && error.shortMessage;
     const waitErrorShortMessage = waitError && waitError.shortMessage;

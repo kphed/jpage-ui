@@ -1,5 +1,7 @@
 import { parseEther } from 'viem';
 
+const parseEtherValue = (value: `${number}`) => (value ? parseEther(value) : BigInt(0));
+
 export const mintConfig: any = (contractAddress: `0x${string}`, mintPrice: `${number}`) => ({
   address: contractAddress,
   abi: [
@@ -12,7 +14,7 @@ export const mintConfig: any = (contractAddress: `0x${string}`, mintPrice: `${nu
     },
   ],
   functionName: 'mint',
-  value: parseEther(mintPrice),
+  value: parseEtherValue(mintPrice),
 });
 
 export const batchMintConfig: any = (
@@ -38,7 +40,7 @@ export const batchMintConfig: any = (
   ],
   args: [quantity],
   functionName: 'batchMint',
-  value: BigInt(quantity) * parseEther(mintPrice),
+  value: BigInt(quantity) * parseEtherValue(mintPrice),
 });
 
 export const listConfig = (contractAddress: `0x${string}`, id: number, price: `${number}`) => ({
@@ -64,14 +66,10 @@ export const listConfig = (contractAddress: `0x${string}`, id: number, price: `$
     },
   ],
   functionName: 'list',
-  args: [id, parseEther(price)],
+  args: [id, parseEtherValue(price)],
 });
 
-export const batchListConfig = (
-  contractAddress: `0x${string}`,
-  ids: number[],
-  prices: any
-) => ({
+export const batchListConfig = (contractAddress: `0x${string}`, ids: number[], prices: any) => ({
   address: contractAddress,
   abi: [
     {
@@ -94,7 +92,7 @@ export const batchListConfig = (
     },
   ],
   functionName: 'batchList',
-  args: [ids, prices.map((price: `${number}`) => parseEther(price))],
+  args: [ids, prices.map((price: `${number}`) => parseEtherValue(price))],
 });
 
 export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice: `${number}`) => ({
@@ -120,14 +118,10 @@ export const editConfig = (contractAddress: `0x${string}`, id: number, newPrice:
     },
   ],
   functionName: 'edit',
-  args: [id, parseEther(newPrice)],
+  args: [id, parseEtherValue(newPrice)],
 });
 
-export const batchEditConfig = (
-  contractAddress: `0x${string}`,
-  ids: number[],
-  newPrices: any
-) => ({
+export const batchEditConfig = (contractAddress: `0x${string}`, ids: number[], newPrices: any) => ({
   address: contractAddress,
   abi: [
     {
@@ -150,7 +144,7 @@ export const batchEditConfig = (
     },
   ],
   functionName: 'batchEdit',
-  args: [ids, newPrices.map((newPrice: any) => parseEther(newPrice))],
+  args: [ids, newPrices.map((newPrice: any) => parseEtherValue(newPrice))],
 });
 
 export const cancelConfig = (contractAddress: `0x${string}`, id: number) => ({
@@ -214,7 +208,7 @@ export const buyConfig: any = (contractAddress: `0x${string}`, id: number, price
   ],
   functionName: 'buy',
   args: [id],
-  value: parseEther(price),
+  value: parseEtherValue(price),
 });
 
 export const batchBuyConfig: any = (
@@ -240,7 +234,7 @@ export const batchBuyConfig: any = (
   ],
   functionName: 'buy',
   args: [ids],
-  value: parseEther(totalPrice),
+  value: parseEtherValue(totalPrice),
 });
 
 export const transferConfig = (contractAddress: `0x${string}`, to: `0x${string}`, id: number) => ({
@@ -326,7 +320,7 @@ export const makeOfferConfig = (
     },
   ],
   function: 'makeOffer',
-  args: [parseEther(offer), quantity],
+  args: [parseEtherValue(offer), quantity],
 });
 
 export const cancelOfferConfig = (
@@ -356,7 +350,7 @@ export const cancelOfferConfig = (
     },
   ],
   function: 'cancelOffer',
-  args: [parseEther(offer), quantity],
+  args: [parseEtherValue(offer), quantity],
 });
 
 export const takeOfferConfig = (
@@ -392,5 +386,5 @@ export const takeOfferConfig = (
     },
   ],
   function: 'takeOffer',
-  args: [ids, maker, parseEther(offer)],
+  args: [ids, maker, parseEtherValue(offer)],
 });

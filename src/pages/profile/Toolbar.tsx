@@ -29,7 +29,7 @@ const getButton = (action: string, props: any) => {
   }
 };
 
-const Toolbar = () => {
+const Toolbar = ({ refetch }: any) => {
   const dispatch = useDispatch();
   const { batchAction, view, selectedIds } = useSelector((state: any) => state.profile);
   const isGridView = view === views.GRID;
@@ -74,6 +74,7 @@ const Toolbar = () => {
           {getButton(batchAction, {
             ids: Object.keys(selectedIds),
             prices: Object.values(selectedIds),
+            refetch,
           })}
         </Stack>
       ) : null}

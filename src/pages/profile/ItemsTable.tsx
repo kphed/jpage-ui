@@ -57,7 +57,7 @@ const ItemsTable = ({
       status: price ? 'listed' : 'unlisted',
     };
   });
-  const { page, order, orderBy, rowsPerPage, selected, onSelectAllRows, onSort } = useTable();
+  const { page, order, orderBy, rowsPerPage, selected, onSort } = useTable();
   const rowHeight = 72;
 
   return (
@@ -73,12 +73,7 @@ const ItemsTable = ({
                 rowCount={tableData.length}
                 numSelected={selected.length}
                 onSort={onSort}
-                onSelectAllRows={(checked: boolean) =>
-                  onSelectAllRows(
-                    checked,
-                    tableData.map((row: any) => row.id)
-                  )
-                }
+                onSelectAllRows={() => {}}
               />
 
               <TableBody>
