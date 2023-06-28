@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Stack, Checkbox, TableRow, TableCell, Typography, Box } from '@mui/material';
-import { batchActions, selectId, unselectId } from '../../../redux/slices/profile';
+import { batchActions, selectId, unselectId, updateId } from '../../../redux/slices/profile';
 import Label from '../../../components/label';
 import RumasImage from '../../collection-item/RumasImage';
+import FloatInput from './FloatInput';
 
 const styles = {
   avatarContainer: {
@@ -18,7 +19,8 @@ const Row = ({ id, attributes, price, status, input }: any) => {
   const isListed = status === 'listed';
   const checkboxDisabled =
     (batchAction === batchActions.LIST && isListed) ||
-    (batchAction === batchActions.EDIT && !isListed);
+    (batchAction === batchActions.EDIT && !isListed) ||
+    (batchAction === batchActions.CANCEL && !isListed);
   const rowSelected = selectedIds[id] !== undefined;
   const onSelectRow = () => (rowSelected ? dispatch(unselectId(id)) : dispatch(selectId(id)));
   const color = attributes[0].value;
@@ -62,7 +64,18 @@ const Row = ({ id, attributes, price, status, input }: any) => {
           {status}
         </Label>
       </TableCell>
-      <TableCell align="right">{input}</TableCell>
+      <TableCell align="right">
+        {input || (
+          <FloatInput
+            disabled={checkboxDisabled}
+            selected={rowSelected}
+            label="Price (ETH)"
+            initialValue={0}
+            onBlur={(value: any) => value && dispatch(updateId({ id, value }))}
+            onClick={() => !rowSelected && dispatch(selectId(id))}
+          />
+        )}
+      </TableCell>
     </TableRow>
   );
 };

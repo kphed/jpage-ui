@@ -1,5 +1,7 @@
 import { memo } from 'react';
+import { useSelector } from 'react-redux';
 import { Card, Table, TableBody, Container, TableContainer } from '@mui/material';
+import { batchActions } from '../../redux/slices/profile';
 import Scrollbar from '../../components/scrollbar';
 import {
   useTable,
@@ -10,6 +12,7 @@ import {
 } from '../../components/table';
 import ListRow from './table-rows/ListRow';
 import EditRow from './table-rows/EditRow';
+import CancelRow from './table-rows/CancelRow';
 
 const TABLE_HEAD = [
   { id: 'id', label: 'Token ID', align: 'left' },
@@ -19,11 +22,15 @@ const TABLE_HEAD = [
   { id: '' },
 ];
 
-const getRow = (status: string, props: any) => {
+const getRow = (action: string, status: string, props: any) => {
   switch (status) {
     case 'unlisted':
       return <ListRow {...props} />;
     case 'listed':
+      if (action === batchActions.CANCEL) {
+        return <CancelRow {...props} />;
+      }
+
       return <EditRow {...props} />;
     default:
       return null;
@@ -39,6 +46,7 @@ const ItemsTable = ({
     [key: number]: { trait_type: string; value: string }[];
   };
 }) => {
+  const { batchAction } = useSelector((state: any) => state.profile);
   const tableData = Object.keys(attributes).map((id: any) => {
     const price = listingPrices[id];
 
@@ -75,7 +83,7 @@ const ItemsTable = ({
 
               <TableBody>
                 {tableData.map((row: any) => {
-                  return getRow(row.status, {
+                  return getRow(batchAction, row.status, {
                     key: row.id,
                     ...row,
                   });

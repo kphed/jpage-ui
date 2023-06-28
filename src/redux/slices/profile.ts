@@ -32,6 +32,7 @@ const slice = createSlice({
       return {
         ...state,
         batchAction: action.payload,
+        selectedIds: {},
       };
     },
     selectId(state, action) {
