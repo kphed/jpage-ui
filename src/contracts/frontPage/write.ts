@@ -232,7 +232,7 @@ export const batchBuyConfig: any = (
       type: 'function',
     },
   ],
-  functionName: 'buy',
+  functionName: 'batchBuy',
   args: [ids],
   value: parseEtherValue(totalPrice),
 });
