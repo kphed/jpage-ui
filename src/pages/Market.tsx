@@ -12,6 +12,7 @@ import {
 } from '../contracts/frontPage';
 import { allListingsConfig } from '../contracts/frontPageReader';
 import MarketItems from './market/MarketItems';
+import Toolbar from './market/Toolbar';
 
 const Market = () => {
   const [attributes, setAttributes] = useState({});
@@ -48,7 +49,10 @@ const Market = () => {
       {isLoading || loadingAttributes ? (
         <LoadingScreen />
       ) : (
-        <MarketItems listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
+        <>
+          <Toolbar />
+          <MarketItems listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
+        </>
       )}
     </Container>
   );
