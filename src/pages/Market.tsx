@@ -1,7 +1,7 @@
 import { memo, useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Container } from '@mui/material';
-import { useContractRead, useContractEvent } from 'wagmi';
+import { useAccount, useContractRead, useContractEvent } from 'wagmi';
 import { views } from '../redux/slices/market';
 import LoadingScreen from '../components/loading-screen/LoadingScreen';
 import { rumasFrontPage, rumasFrontPageReader } from '../contracts/constants';
@@ -18,19 +18,21 @@ import MarketItems from './market/MarketItems';
 import ItemsTable from './market/ItemsTable';
 
 const LoadedMarket = ({ listingIds, listingPrices, attributes }: any) => {
+  const { address } = useAccount();
   const { view } = useSelector((state: any) => state.market);
+  const connectedListView = address && view === views.LIST;
 
   return (
     <>
-      <Toolbar />
-      {view === views.GRID ? (
+      {address ? <Toolbar address={address} /> : null}
+      {connectedListView ? (
+        <ItemsTable listingPrices={listingPrices} attributes={attributes} />
+      ) : (
         <MarketItems
           listingIds={listingIds}
           listingPrices={listingPrices}
           attributes={attributes}
         />
-      ) : (
-        <ItemsTable listingPrices={listingPrices} attributes={attributes} />
       )}
     </>
   );

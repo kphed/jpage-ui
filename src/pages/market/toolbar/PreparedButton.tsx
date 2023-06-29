@@ -40,7 +40,7 @@ const PreparedButton = ({ configError, contractWriteConfig, refetch }: any) => {
       disabled={hasError}
       onClick={write}
     >
-      Submit
+      Buy
     </Button>
   );
 };

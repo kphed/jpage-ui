@@ -1,8 +1,10 @@
 import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useBalance } from 'wagmi';
+import { parseEther } from 'viem';
 import { Box, Stack, Button } from '@mui/material';
 import Iconify from '../../components/Iconify';
-import Select from './toolbar/Select';
+import BuyButton from './toolbar/BuyButton';
 import { views, setView } from '../../redux/slices/market';
 
 const styles = {
@@ -13,11 +15,31 @@ const styles = {
 
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
-const Toolbar = () => {
+const ToolbarButton = ({ address, ids, totalPrice }: any) => {
+  const { data: balance, isFetched } = useBalance({ address });
+  const sufficientBalance = balance && isFetched && parseEther(totalPrice) <= balance.value;
+
+  console.log('sufficientBalance', sufficientBalance);
+
+  return sufficientBalance ? (
+    <BuyButton ids={ids} totalPrice={totalPrice} />
+  ) : (
+    <Button style={{ width: '200px' }} size="large" type="submit" variant="contained" disabled>
+      Insufficient Balance
+    </Button>
+  );
+};
+
+const Toolbar = ({ address }: any) => {
   const dispatch = useDispatch();
-  const { view } = useSelector((state: any) => state.market);
+  const { view, selectedIds } = useSelector((state: any) => state.market);
   const isGridView = view === views.GRID;
   const isListView = view === views.LIST;
+  const ids = Object.keys(selectedIds);
+  const totalPrice = `${Object.values(selectedIds).reduce(
+    (total: any, price: any) => total + parseFloat(price),
+    0
+  )}`;
 
   return (
     <Box
@@ -48,14 +70,9 @@ const Toolbar = () => {
         </Button>
       </Stack>
       {isListView ? (
-        <Stack
-          style={{ display: 'flex', width: '100%' }}
-          direction="row"
-          justifyContent="flex-end"
-          spacing={1}
-        >
-          <Select />
-        </Stack>
+        <Box style={{ display: 'flex', width: '100%' }} justifyContent="flex-end">
+          <ToolbarButton address={address} ids={ids} totalPrice={totalPrice} />
+        </Box>
       ) : null}
     </Box>
   );
