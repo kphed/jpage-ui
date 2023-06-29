@@ -14,7 +14,7 @@ const styles = {
 
 const Row = ({ id, attributes, price }: any) => {
   const dispatch = useDispatch();
-  const { selectedIds } = useSelector((state: any) => state.profile);
+  const { selectedIds } = useSelector((state: any) => state.market);
   const rowSelected = selectedIds[id] !== undefined;
   const onSelectRow = () =>
     rowSelected ? dispatch(unselectId(id)) : dispatch(selectId({ id, price }));
