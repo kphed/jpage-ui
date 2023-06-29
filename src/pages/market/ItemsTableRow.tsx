@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Stack, Checkbox, TableRow, TableCell, Typography, Box } from '@mui/material';
-import { selectId, unselectId } from '../../redux/slices/profile';
+import { selectId, unselectId } from '../../redux/slices/market';
 import Label from '../../components/label';
 import RumasImage from '../collection-item/RumasImage';
 
@@ -16,7 +16,8 @@ const Row = ({ id, attributes, price }: any) => {
   const dispatch = useDispatch();
   const { selectedIds } = useSelector((state: any) => state.profile);
   const rowSelected = selectedIds[id] !== undefined;
-  const onSelectRow = () => (rowSelected ? dispatch(unselectId(id)) : dispatch(selectId(id)));
+  const onSelectRow = () =>
+    rowSelected ? dispatch(unselectId(id)) : dispatch(selectId({ id, price }));
   const color = attributes[0].value;
   const background = attributes[2].value;
   const face = attributes[3].value;

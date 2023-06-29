@@ -38,7 +38,7 @@ const slice = createSlice({
     selectId(state, action) {
       const selectedIds = { ...state.selectedIds };
 
-      selectedIds[action.payload] = 0;
+      selectedIds[action.payload.id] = action.payload.price;
 
       return {
         ...state,
