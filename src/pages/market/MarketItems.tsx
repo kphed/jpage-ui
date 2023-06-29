@@ -3,18 +3,18 @@ import Items from '../../components/items';
 import NoListings from './NoListings';
 
 const MarketItems = ({
-  listedIds,
-  listedPrices,
+  listingIds,
+  listingPrices,
   attributes,
 }: {
-  listedIds: number[];
-  listedPrices: { [key: number]: `${number}` };
+  listingIds: number[];
+  listingPrices: { [key: number]: `${number}` };
   attributes: {
     [key: number]: { trait_type: string; value: string }[];
   };
 }) => {
-  return listedIds.length ? (
-    <Items ids={listedIds} prices={listedPrices} attributes={attributes} />
+  return listingIds.length ? (
+    <Items ids={listingIds} prices={listingPrices} attributes={attributes} />
   ) : (
     <NoListings />
   );

@@ -35,9 +35,29 @@ const slice = createSlice({
         selectedIds: {},
       };
     },
+    selectId(state, action) {
+      const selectedIds = { ...state.selectedIds };
+
+      selectedIds[action.payload] = 0;
+
+      return {
+        ...state,
+        selectedIds,
+      };
+    },
+    unselectId(state, action) {
+      const selectedIds = { ...state.selectedIds };
+
+      delete selectedIds[action.payload];
+
+      return {
+        ...state,
+        selectedIds,
+      };
+    },
   },
 });
 
-export const { setView, setAction } = slice.actions;
+export const { setView, setAction, selectId, unselectId } = slice.actions;
 
 export default slice.reducer;

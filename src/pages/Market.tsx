@@ -1,7 +1,9 @@
 import { memo, useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { Container } from '@mui/material';
 import { useContractRead, useContractEvent } from 'wagmi';
-import LoadingScreen from 'src/components/loading-screen/LoadingScreen';
+import { views } from '../redux/slices/market';
+import LoadingScreen from '../components/loading-screen/LoadingScreen';
 import { rumasFrontPage, rumasFrontPageReader } from '../contracts/constants';
 import { decodeAllListings, formatListingPrices, fetchAttributes } from '../contracts/utils';
 import {
@@ -11,8 +13,28 @@ import {
   buyEventConfig,
 } from '../contracts/frontPage';
 import { allListingsConfig } from '../contracts/frontPageReader';
-import MarketItems from './market/MarketItems';
 import Toolbar from './market/Toolbar';
+import MarketItems from './market/MarketItems';
+import ItemsTable from './market/ItemsTable';
+
+const LoadedMarket = ({ listingIds, listingPrices, attributes }: any) => {
+  const { view } = useSelector((state: any) => state.market);
+
+  return (
+    <>
+      <Toolbar />
+      {view === views.GRID ? (
+        <MarketItems
+          listingIds={listingIds}
+          listingPrices={listingPrices}
+          attributes={attributes}
+        />
+      ) : (
+        <ItemsTable listingPrices={listingPrices} attributes={attributes} />
+      )}
+    </>
+  );
+};
 
 const Market = () => {
   const [attributes, setAttributes] = useState({});
@@ -23,21 +45,21 @@ const Market = () => {
   }: any = useContractRead(allListingsConfig(rumasFrontPageReader));
   const decodedListingsData: { id: bigint; price: bigint; seller: `0x${string}` }[] | undefined =
     listingsData ? decodeAllListings(listingsData.data) : [];
-  const listedPrices: { [key: number]: `${number}` } =
+  const listingPrices: { [key: number]: `${number}` } =
     decodedListingsData && formatListingPrices(decodedListingsData);
-  const listedIds: number[] = Object.keys(listedPrices).map((id: string) => parseInt(id, 10));
-  const loadingAttributes = listedIds.length && !Object.keys(attributes).length;
+  const listingIds: number[] = Object.keys(listingPrices).map((id: string) => parseInt(id, 10));
+  const loadingAttributes = listingIds.length && !Object.keys(attributes).length;
   const eventHandler = () => refetch();
 
   useEffect(() => {
-    if (listedIds.length && !Object.keys(attributes).length) {
+    if (listingIds.length && !Object.keys(attributes).length) {
       (async () => {
-        const res = await fetchAttributes(listedIds);
+        const res = await fetchAttributes(listingIds);
 
         setAttributes(res);
       })();
     }
-  }, [listedIds, attributes]);
+  }, [listingIds, attributes]);
 
   useContractEvent(listEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
@@ -49,10 +71,11 @@ const Market = () => {
       {isLoading || loadingAttributes ? (
         <LoadingScreen />
       ) : (
-        <>
-          <Toolbar />
-          <MarketItems listedIds={listedIds} listedPrices={listedPrices} attributes={attributes} />
-        </>
+        <LoadedMarket
+          listingIds={listingIds}
+          listingPrices={listingPrices}
+          attributes={attributes}
+        />
       )}
     </Container>
   );
