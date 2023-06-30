@@ -11,6 +11,10 @@ import {
   editEventConfig,
   cancelEventConfig,
   buyEventConfig,
+  batchListEventConfig,
+  batchEditEventConfig,
+  batchCancelEventConfig,
+  batchBuyEventConfig,
 } from '../contracts/frontPage';
 import { allListingsConfig } from '../contracts/frontPageReader';
 import Toolbar from './market/Toolbar';
@@ -67,6 +71,10 @@ const Market = () => {
   useContractEvent(editEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(cancelEventConfig(rumasFrontPage, eventHandler));
   useContractEvent(buyEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(batchListEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(batchEditEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(batchCancelEventConfig(rumasFrontPage, eventHandler));
+  useContractEvent(batchBuyEventConfig(rumasFrontPage, eventHandler));
 
   return (
     <Container maxWidth={false}>

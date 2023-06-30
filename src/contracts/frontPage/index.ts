@@ -17,9 +17,13 @@ import {
   mintEventConfig,
   batchMintEventConfig,
   listEventConfig,
+  batchListEventConfig,
   editEventConfig,
+  batchEditEventConfig,
   cancelEventConfig,
+  batchCancelEventConfig,
   buyEventConfig,
+  batchBuyEventConfig,
 } from './events';
 
 export {
@@ -41,7 +45,11 @@ export {
   mintEventConfig,
   batchMintEventConfig,
   listEventConfig,
+  batchListEventConfig,
   editEventConfig,
+  batchEditEventConfig,
   cancelEventConfig,
+  batchCancelEventConfig,
   buyEventConfig,
+  batchBuyEventConfig,
 };
