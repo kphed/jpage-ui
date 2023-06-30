@@ -15,14 +15,12 @@ const styles = {
 
 const activeButtonProps: any = { color: 'inherit', variant: 'contained', sx: styles.activeButton };
 
-const ToolbarButton = ({ address, ids, totalPrice }: any) => {
+const ToolbarButton = ({ address, ids, totalPrice, refetch }: any) => {
   const { data: balance, isFetched } = useBalance({ address });
   const sufficientBalance = balance && isFetched && parseEther(totalPrice) <= balance.value;
 
-  console.log('sufficientBalance', sufficientBalance);
-
   return sufficientBalance ? (
-    <BuyButton ids={ids} totalPrice={totalPrice} />
+    <BuyButton ids={ids} totalPrice={totalPrice} refetch={refetch} />
   ) : (
     <Button style={{ width: '200px' }} size="large" type="submit" variant="contained" disabled>
       Insufficient Balance
@@ -30,7 +28,7 @@ const ToolbarButton = ({ address, ids, totalPrice }: any) => {
   );
 };
 
-const Toolbar = ({ address }: any) => {
+const Toolbar = ({ address, refetch }: any) => {
   const dispatch = useDispatch();
   const { view, selectedIds } = useSelector((state: any) => state.market);
   const isGridView = view === views.GRID;
@@ -71,7 +69,7 @@ const Toolbar = ({ address }: any) => {
       </Stack>
       {isListView ? (
         <Box style={{ display: 'flex', width: '100%' }} justifyContent="flex-end">
-          <ToolbarButton address={address} ids={ids} totalPrice={totalPrice} />
+          <ToolbarButton address={address} ids={ids} totalPrice={totalPrice} refetch={refetch} />
         </Box>
       ) : null}
     </Box>

@@ -33,7 +33,7 @@ const LoadedConnected = ({ ownedIds, view, listingPrices, attributes, refetch }:
 
 const Connected = ({ address }: { address: `0x${string}` }) => {
   const { view } = useSelector((state: any) => state.profile);
-  const [attributes, setAttributes] = useState({});
+  const [attributes, setAttributes]: any = useState({});
   const {
     data: ownedIdsData,
     isLoading: ownedIdsIsLoading,
@@ -60,7 +60,10 @@ const Connected = ({ address }: { address: `0x${string}` }) => {
   };
 
   useEffect(() => {
-    if (ownedIds.length && !Object.keys(attributes).length) {
+    // Check whether owned IDs and attributes are mismatched before (re)fetching
+    const hasMismatchedIds = ownedIds.length && !ownedIds.every((id: any) => attributes[id]);
+
+    if (ownedIds.length && hasMismatchedIds) {
       (async () => {
         setAttributes(await fetchAttributes(ownedIds));
       })();

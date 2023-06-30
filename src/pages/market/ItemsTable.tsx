@@ -25,7 +25,7 @@ const ItemsTable = ({
     [key: number]: { trait_type: string; value: string }[];
   };
 }) => {
-  const tableData = Object.keys(attributes).map((id: any) => {
+  const tableData = Object.keys(listingPrices).map((id: any) => {
     const price = listingPrices[id];
 
     return {
@@ -55,7 +55,7 @@ const ItemsTable = ({
 
               <TableBody>
                 {tableData.map((row: any) => (
-                  <ItemsTableRow id={row.id} attributes={row.attributes} price={row.price} />
+                  <ItemsTableRow key={row.id} id={row.id} attributes={row.attributes} price={row.price} />
                 ))}
 
                 <TableEmptyRows

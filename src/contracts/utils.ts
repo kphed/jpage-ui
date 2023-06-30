@@ -16,9 +16,7 @@ export const transactionStateChangeHandler = async ({ tx, snackbar, successCallb
       })
     );
 
-    if (successCallback) {
-      successCallback();
-    }
+    if (successCallback) successCallback();
   } else if (error || waitError) {
     const errorShortMessage = error && error.shortMessage;
     const waitErrorShortMessage = waitError && waitError.shortMessage;

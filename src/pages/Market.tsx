@@ -21,14 +21,14 @@ import Toolbar from './market/Toolbar';
 import MarketItems from './market/MarketItems';
 import ItemsTable from './market/ItemsTable';
 
-const LoadedMarket = ({ listingIds, listingPrices, attributes }: any) => {
+const LoadedMarket = ({ listingIds, listingPrices, attributes, refetch }: any) => {
   const { address } = useAccount();
   const { view } = useSelector((state: any) => state.market);
   const connectedListView = address && view === views.LIST;
 
   return (
     <>
-      {address ? <Toolbar address={address} /> : null}
+      {address ? <Toolbar address={address} refetch={refetch} /> : null}
       {connectedListView ? (
         <ItemsTable listingPrices={listingPrices} attributes={attributes} />
       ) : (
@@ -43,7 +43,7 @@ const LoadedMarket = ({ listingIds, listingPrices, attributes }: any) => {
 };
 
 const Market = () => {
-  const [attributes, setAttributes] = useState({});
+  const [attributes, setAttributes]: any = useState({});
   const {
     data: listingsData,
     refetch,
@@ -58,7 +58,9 @@ const Market = () => {
   const eventHandler = () => refetch();
 
   useEffect(() => {
-    if (listingIds.length && !Object.keys(attributes).length) {
+    const hasMismatchedIds = listingIds.length && !listingIds.every((id: any) => attributes[id]);
+
+    if (listingIds.length && hasMismatchedIds) {
       (async () => {
         const res = await fetchAttributes(listingIds);
 
@@ -85,6 +87,7 @@ const Market = () => {
           listingIds={listingIds}
           listingPrices={listingPrices}
           attributes={attributes}
+          refetch={refetch}
         />
       )}
     </Container>
