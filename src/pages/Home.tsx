@@ -14,7 +14,7 @@ const CARDS = [
     icon: ' /assets/icons/home/ic_make_brand.svg',
     title: 'Hyper Cost-Efficient',
     description:
-      'Save up to 80% on transaction gas costs when you use JPO tokens in place of their ERC-721 counterparts.',
+      'Save up to 90% on transaction gas costs when you use JPO tokens in place of their ERC-721 counterparts.',
   },
   {
     icon: ' /assets/icons/home/ic_development.svg',
