@@ -1,7 +1,13 @@
 import { AbiCoder } from 'ethers';
 import { formatUnits } from 'viem';
 
-export const transactionStateChangeHandler = async ({ tx, snackbar, successCallback }: any) => {
+export const transactionStateChangeHandler = async ({
+  tx,
+  snackbar,
+  successCallback,
+  explorerLinkHost,
+  explorerLinkText,
+}: any) => {
   const { status, data, error, waitData, waitError } = tx;
   const { dispatch, setInfo, setSuccess, setError, clearSnackbar } = snackbar;
 
@@ -11,8 +17,10 @@ export const transactionStateChangeHandler = async ({ tx, snackbar, successCallb
     dispatch(
       setSuccess({
         text: `Transaction successful!`,
-        externalLink: `https://etherscan.io/tx/${waitData.transactionHash}`,
-        externalLinkText: 'Etherscan',
+        externalLink: `https://${explorerLinkHost || 'etherscan.io'}/tx/${
+          waitData.transactionHash
+        }`,
+        externalLinkText: explorerLinkText || 'Etherscan',
       })
     );
 
@@ -31,7 +39,10 @@ export const transactionStateChangeHandler = async ({ tx, snackbar, successCallb
       setError({
         text: errorShortMessage || waitErrorShortMessage,
         ...(data
-          ? { externalLink: `https://etherscan.io/tx/${data.hash}`, externalLinkText: 'Etherscan' }
+          ? {
+              externalLink: `https://${explorerLinkHost || 'etherscan.io'}.io/tx/${data.hash}`,
+              externalLinkText: explorerLinkText || 'Etherscan',
+            }
           : {}),
       })
     );

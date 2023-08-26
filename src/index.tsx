@@ -9,6 +9,7 @@ import { mainnet, base } from 'wagmi/chains';
 import { alchemyProvider } from 'wagmi/providers/alchemy';
 import { infuraProvider } from 'wagmi/providers/infura';
 import { publicProvider } from 'wagmi/providers/public';
+import { jsonRpcProvider } from 'wagmi/providers/jsonRpc';
 import App from './App';
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
@@ -19,6 +20,9 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
         process.env.NODE_ENV !== 'production'
           ? 'XnkzWqO3JbuJmw5n0rvsc0dftWOerxOk'
           : 'pr98FKjypoAURhIxrrRZwvKpBpJq2QDu',
+    }),
+    alchemyProvider({
+      apiKey: 'AUc0cKMZTd5kpyK56rmXy4AIQTww55vU',
     }),
     infuraProvider({
       apiKey:

@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Grid, Container, Box, Typography, Stack, Button, Divider } from '@mui/material';
-import { useContractRead } from 'wagmi';
+import { Grid, Container, Box, Typography, Stack, Divider } from '@mui/material';
+import { useContractRead, useContractEvent, useAccount } from 'wagmi';
 import { formatEther } from 'viem/utils';
 import Image from '../components/Image';
 import Label from '../components/label';
@@ -9,9 +9,11 @@ import Header from './PlainHeader';
 import Main from '../layouts/Main';
 import LoadingScreen from '../components/loading-screen/LoadingScreen';
 import QuantityIncrementer from './friend/QuantityIncrementer';
+import BuyButton from './friend/BuyButton';
+import SellButton from './friend/SellButton';
 
 const BASE_API_URL = 'https://egap.j.page/friend';
-const FS_CONTRACT = '0xD8DeE88460b21895cc11c5f80A3acc90546A3fB8';
+const FS_CONTRACT = '0xD3ea793905002DDe94dfD4217A5887720a51e8EC';
 const FS_CONTRACT_ABI = [
   {
     inputs: [
@@ -354,34 +356,64 @@ const HandleNoFriend = ({ hasError }: { hasError: boolean }) =>
   hasError ? <NoFriend /> : <LoadingScreen />;
 
 const Friend = () => {
+  const { address } = useAccount();
   const { username } = useParams();
   const [hasError, setHasError]: any = useState(false);
   const [friend, setFriend]: any = useState({});
   const [quantity, setQuantity]: any = useState(1);
   const friendExists = Object.keys(friend).length !== 0;
-  const { data: user }: any = useContractRead({
+  const { data: user, refetch: refetchUser }: any = useContractRead({
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'users',
     args: [friend.address],
   });
   const [supply, spotPrice]: any = user || [];
-  const { data: buyInfo, isFetching: buyInfoIsLoading }: any = useContractRead({
+  const { data: buyInfo, refetch: refetchBuyInfo }: any = useContractRead({
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'getBuyInfo',
     args: [spotPrice, BigInt(quantity)],
   });
-  const { data: sellInfo, isFetching: sellInfoIsLoading }: any = useContractRead({
+  const { data: sellInfo, refetch: refetchSellInfo }: any = useContractRead({
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'getSellInfo',
     args: [spotPrice, BigInt(quantity)],
   });
+  const { data: balance, refetch: refetchBalance }: any = useContractRead({
+    address: FS_CONTRACT,
+    abi: FS_CONTRACT_ABI,
+    functionName: 'balanceOf',
+    args: [friend.address, address],
+  });
   const buyPrice = buyInfo ? buyInfo[1] : BigInt(0);
   const sellPrice = sellInfo ? sellInfo[1] : BigInt(0);
   const formattedBuyPrice = buyInfo ? formatEther(buyPrice).substring(0, 10) : '0.000000000';
   const formattedSellPrice = sellInfo ? formatEther(sellPrice).substring(0, 10) : '0.00000000';
+
+  useContractEvent({
+    address: FS_CONTRACT,
+    abi: FS_CONTRACT_ABI,
+    eventName: 'BuyShares',
+    chainId: 8453,
+    listener: () => {
+      refetchUser();
+      refetchBuyInfo();
+      refetchSellInfo();
+    },
+  });
+  useContractEvent({
+    address: FS_CONTRACT,
+    abi: FS_CONTRACT_ABI,
+    eventName: 'SellShares',
+    chainId: 8453,
+    listener: () => {
+      refetchUser();
+      refetchBuyInfo();
+      refetchSellInfo();
+    },
+  });
 
   useEffect(() => {
     if (!friendExists && !hasError) {
@@ -391,8 +423,6 @@ const Friend = () => {
 
           setFriend(JSON.parse(data));
         } catch (err) {
-          console.log(err);
-
           setHasError(true);
         }
       })();
@@ -417,16 +447,22 @@ const Friend = () => {
             <Stack spacing={3} sx={styles.stack}>
               <Stack spacing={2}>
                 <Stack>
-                  <Typography component="div" sx={styles.collectionTypography}>
+                  <Typography
+                    component="div"
+                    sx={styles.collectionTypography}
+                    onClick={() =>
+                      window.open(`https://twitter.com/${friend.twitterUsername}`, '_blank')
+                    }
+                  >
                     @{friend.twitterUsername}
                   </Typography>
                   <Typography variant="h3">{friend.twitterName}</Typography>
                   <Stack direction="row">
                     <Label variant="soft" color="info" sx={{ ...styles.mintDetails, mr: 1 }}>
-                      {supply.toString()} Supply
+                      {supply ? supply.toString() : '0'} Total Supply
                     </Label>
                     <Label variant="soft" color="success" sx={styles.mintDetails}>
-                      0 Owned By You
+                      {balance ? balance.toString() : '0'} Owned By You
                     </Label>
                   </Stack>
                 </Stack>
@@ -436,12 +472,18 @@ const Friend = () => {
                 </Stack>
               </Stack>
               <Stack direction="column" spacing={2}>
-                <Button fullWidth size="large" type="submit" variant="contained">
-                  Buy ({formattedBuyPrice} ETH)
-                </Button>
-                <Button fullWidth size="large" type="submit" variant="contained" color="error">
-                  Sell ({formattedSellPrice} ETH)
-                </Button>
+                <BuyButton
+                  friendAddress={friend.address}
+                  sharesAmount={quantity}
+                  sharesValue={buyPrice}
+                  buttonText={`Buy (${formattedBuyPrice} ETH)`}
+                />
+                <SellButton
+                  friendAddress={friend.address}
+                  sharesAmount={quantity}
+                  sharesValue={sellPrice}
+                  buttonText={`Sell (${formattedSellPrice} ETH)`}
+                />
               </Stack>
               <Divider sx={styles.divider} />
               <Description1 />
