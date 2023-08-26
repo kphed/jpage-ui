@@ -1,6 +1,6 @@
 import { useRoutes } from 'react-router-dom';
 import DashboardLayout from '../layouts';
-import { Home, Mint, Profile, CollectionItem, Market } from './elements';
+import { Home, Mint, Profile, CollectionItem, Market, FriendShares } from './elements';
 
 export default function Router() {
   return useRoutes([
@@ -32,6 +32,10 @@ export default function Router() {
       path: '/collection/rumas/:tokenId',
       element: <DashboardLayout />,
       children: [{ path: '', element: <CollectionItem /> }],
+    },
+    {
+      path: '/friend/:username',
+      element: <FriendShares />,
     },
   ]);
 }

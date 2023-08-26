@@ -43,7 +43,7 @@ const HeaderContent = memo(({ isDesktop, onOpenNav }: any) => (
       justifyContent="flex-end"
       spacing={styles.stack}
     >
-      <ConnectButton />
+      <ConnectButton chainStatus="none" />
     </Stack>
   </>
 ));
