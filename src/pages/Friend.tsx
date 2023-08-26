@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Grid, Container, Box, Typography, Stack, Divider } from '@mui/material';
-import { useContractRead, useContractEvent, useAccount } from 'wagmi';
+import { useContractRead, useContractEvent, useAccount, useNetwork } from 'wagmi';
 import { formatEther } from 'viem/utils';
 import Image from '../components/Image';
 import Label from '../components/label';
@@ -347,8 +347,10 @@ const Description3 = () => (
 );
 
 const NoFriend = () => (
-  <Box style={{ display: 'flex' }} justifyContent="center">
-    <Typography align="center">Friend does not exist.</Typography>
+  <Box style={{ display: 'flex', marginTop: '24px' }} justifyContent="center">
+    <Typography align="center">
+      Friend does not have FriendTech account or wrong chain (please use Base).
+    </Typography>
   </Box>
 );
 
@@ -356,6 +358,7 @@ const HandleNoFriend = ({ hasError }: { hasError: boolean }) =>
   hasError ? <NoFriend /> : <LoadingScreen />;
 
 const Friend = () => {
+  const { chain } = useNetwork();
   const { address } = useAccount();
   const { username } = useParams();
   const [hasError, setHasError]: any = useState(false);
@@ -435,7 +438,13 @@ const Friend = () => {
     }
   }, [username, friend, friendExists, hasError]);
 
-  return !friendExists ? (
+  useEffect(() => {
+    if (chain && chain.id !== 8453) {
+      setHasError(true);
+    }
+  }, [chain]);
+
+  return hasError || !friendExists ? (
     <HandleNoFriend hasError={hasError} />
   ) : (
     <Main>
