@@ -474,7 +474,7 @@ const Friend = () => {
                   <Typography variant="h3">{friend.twitterName}</Typography>
                   <Stack direction="row">
                     <Label variant="soft" color="info" sx={{ ...styles.mintDetails, mr: 1 }}>
-                      {supply ? supply.toString() : '0'} Total Supply
+                      {supply ? supply.toString() : '0'} Total Shares
                     </Label>
                     <Label variant="soft" color="success" sx={styles.mintDetails}>
                       {balance ? balance.toString() : '0'} Owned By You
@@ -482,7 +482,9 @@ const Friend = () => {
                   </Stack>
                 </Stack>
                 <Stack direction="column" spacing={2}>
-                  <Typography variant="h5">Shares Amount</Typography>
+                  <Typography variant="h5">
+                    Current Price: {spotPrice ? formatEther(spotPrice) : '0'} ETH
+                  </Typography>
                   <QuantityIncrementer quantity={quantity} setQuantity={setQuantity} />
                 </Stack>
               </Stack>
