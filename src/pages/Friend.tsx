@@ -423,7 +423,13 @@ const Friend = () => {
 
           setFriend(JSON.parse(data));
         } catch (err) {
-          setHasError(true);
+          try {
+            const data = await (await fetch(`${BASE_API_URL}/by-user/${username}`)).json();
+
+            setFriend(JSON.parse(data));
+          } catch (err2) {
+            setHasError(true);
+          }
         }
       })();
     }
