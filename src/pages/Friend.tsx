@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Grid, Container, Box, Typography, Stack, Divider } from '@mui/material';
-import { useContractRead, useContractEvent, useAccount, useNetwork } from 'wagmi';
+import { useContractRead, useContractEvent, useAccount, useNetwork, usePublicClient } from 'wagmi';
 import { formatEther } from 'viem/utils';
 import Image from '../components/Image';
 import Label from '../components/label';
@@ -62,6 +62,12 @@ const FS_CONTRACT_ABI = [
         type: 'address',
       },
       {
+        indexed: true,
+        internalType: 'address',
+        name: 'recipient',
+        type: 'address',
+      },
+      {
         indexed: false,
         internalType: 'uint256',
         name: 'shares',
@@ -90,6 +96,12 @@ const FS_CONTRACT_ABI = [
         indexed: true,
         internalType: 'address',
         name: 'user',
+        type: 'address',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'recipient',
         type: 'address',
       },
       {
@@ -328,9 +340,9 @@ const Description2 = () => (
       NEW AND IMPROVED
     </Typography>
     <Typography paragraph>
-      FriendShares improves upon FriendTech with a friendlier price curve (each share bought or sold
-      only impacts the price by 0.01%), increases the amount earned by your friends (they now
-      receive 8% instead of 5%), and refunds excess ETH when buying shares.
+      FriendShares improves upon FriendTech with more accessible pricing (cheap starting price and
+      each share bought or sold only impacts the price by 0.01%), increases the amount earned by
+      your friends (they now receive 8% instead of 5%), and refunds excess ETH when buying shares.
     </Typography>
   </>
 );
@@ -366,6 +378,7 @@ const Friend = () => {
   const [quantity, setQuantity]: any = useState(1);
   const friendExists = Object.keys(friend).length !== 0;
   const { data: user, refetch: refetchUser }: any = useContractRead({
+    chainId: 8453,
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'users',
@@ -373,18 +386,21 @@ const Friend = () => {
   });
   const [supply, spotPrice]: any = user || [];
   const { data: buyInfo, refetch: refetchBuyInfo }: any = useContractRead({
+    chainId: 8453,
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'getBuyInfo',
     args: [spotPrice, BigInt(quantity)],
   });
   const { data: sellInfo, refetch: refetchSellInfo }: any = useContractRead({
+    chainId: 8453,
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'getSellInfo',
     args: [spotPrice, BigInt(quantity)],
   });
   const { data: balance, refetch: refetchBalance }: any = useContractRead({
+    chainId: 8453,
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'balanceOf',

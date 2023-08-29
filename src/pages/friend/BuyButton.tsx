@@ -59,6 +59,12 @@ const FS_CONTRACT_ABI = [
         type: 'address',
       },
       {
+        indexed: true,
+        internalType: 'address',
+        name: 'recipient',
+        type: 'address',
+      },
+      {
         indexed: false,
         internalType: 'uint256',
         name: 'shares',
@@ -87,6 +93,12 @@ const FS_CONTRACT_ABI = [
         indexed: true,
         internalType: 'address',
         name: 'user',
+        type: 'address',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'recipient',
         type: 'address',
       },
       {
@@ -295,6 +307,7 @@ const FS_CONTRACT_ABI = [
 const BuyButton = ({ friendAddress, sharesAmount, sharesValue, buttonText }: any) => {
   const { address } = useAccount();
   const { config, error: configError }: any = usePrepareContractWrite({
+    chainId: 8453,
     address: FS_CONTRACT,
     abi: FS_CONTRACT_ABI,
     functionName: 'buyShares',
