@@ -3,27 +3,6 @@ import { alpha, styled } from '@mui/material/styles';
 import { Box, Card, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
 import Image from '../components/Image';
 
-const CARDS = [
-  {
-    icon: ' /assets/icons/home/ic_design.svg',
-    title: 'Backwards & Forwards Compatible',
-    description:
-      'Both new and existing ERC-721 NFT collections can reduce gas costs for users and builders with J.Page Overlay.',
-  },
-  {
-    icon: ' /assets/icons/home/ic_make_brand.svg',
-    title: 'Hyper Cost-Efficient',
-    description:
-      'Save up to 90% on transaction gas costs when you use JPO tokens in place of their ERC-721 counterparts.',
-  },
-  {
-    icon: ' /assets/icons/home/ic_development.svg',
-    title: 'P2P Marketplaces',
-    description:
-      'Every JPO contract is a fully on-chain, zero-fee marketplace; buy and sell without ever relying on 3rd-parties (not even us).',
-  },
-];
-
 const StyledRoot = styled('div')(({ theme }) => ({
   padding: theme.spacing(10, 0),
   [theme.breakpoints.up('md')]: {
@@ -101,12 +80,18 @@ const Home = () => (
         <Box style={styles.box} justifyContent="center" alignItems="center">
           <Box style={styles.typographyBox}>
             <Typography sx={styles.headerTypography}>
-              Make any ERC-721 NFT more cost-efficient and extensible with J.Page Overlay, a
-              rent-free public good that mints NFT-secured tokens with a tiny gas footprint.
+              Crypto infrastructure, apps, and services.
             </Typography>
           </Box>
         </Box>
         <Stack spacing={1.5} direction="row" style={styles.chipStack}>
+          <Chip
+            onClick={() => window.open('https://github.com/jpvge', '_blank')}
+            color="default"
+            avatar={<Avatar srcSet="/assets/icons/apps/ic_github.svg" style={styles.chipAvatar} />}
+            style={styles.chipFontBold}
+            label="GitHub"
+          />
           <Chip
             onClick={() => window.open('/mint')}
             color="primary"
@@ -114,7 +99,7 @@ const Home = () => (
               <Avatar srcSet="/assets/icons/components/ic_art.svg" style={styles.chipAvatar} />
             }
             style={styles.chipFontBold}
-            label="Beta"
+            label="Mint"
           />
           <Chip
             color="warning"
@@ -131,17 +116,6 @@ const Home = () => (
           />
         </Stack>
       </Stack>
-
-      <Box
-        gap={styles.cardBox}
-        display="grid"
-        alignItems="center"
-        gridTemplateColumns={styles.gridTemplateColumns}
-      >
-        {CARDS.map((card, index) => (
-          <HomeCard card={card} index={index} />
-        ))}
-      </Box>
     </Container>
   </StyledRoot>
 );
