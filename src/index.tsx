@@ -14,24 +14,23 @@ import App from './App';
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
   [mainnet, base],
-  [
-    alchemyProvider({
-      apiKey:
-        process.env.NODE_ENV !== 'production'
-          ? 'XnkzWqO3JbuJmw5n0rvsc0dftWOerxOk'
-          : 'pr98FKjypoAURhIxrrRZwvKpBpJq2QDu',
-    }),
-    alchemyProvider({
-      apiKey: 'AUc0cKMZTd5kpyK56rmXy4AIQTww55vU',
-    }),
-    infuraProvider({
-      apiKey:
-        process.env.NODE_ENV !== 'production'
-          ? 'b3c6bd7130034bb1ac6b0606ab2beec6'
-          : 'bec7d7e8d25a4f528de5ce822a70791c',
-    }),
-    publicProvider(),
-  ]
+  process.env.NODE_ENV !== 'production'
+    ? [
+        jsonRpcProvider({
+          rpc: () => ({
+            http: 'http://localhost:8545',
+          }),
+        }),
+      ]
+    : [
+        alchemyProvider({
+          apiKey: 'pr98FKjypoAURhIxrrRZwvKpBpJq2QDu',
+        }),
+        infuraProvider({
+          apiKey: 'bec7d7e8d25a4f528de5ce822a70791c',
+        }),
+        publicProvider(),
+      ]
 );
 
 const { connectors } = getDefaultWallets({

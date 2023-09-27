@@ -17,18 +17,16 @@ const Details = () => (
       of up to 80%.`}
     </Typography>
     <Typography paragraph>
-      Our gas benchmarks can be viewed{' '}
+      NOTE: J.Page Overlay has been renamed to WERC721 (Wrapped ERC721). You can learn more {' '}
       <Link
         component={RouterLink}
-        to="https://docs.j.page/j.page-overlay-jpo/gas-benchmarks"
+        to="https://docs.j.page/werc721"
         target="_blank"
         rel="noopener noreferrer"
         sx={{ display: 'contents' }}
       >
         here
-      </Link>{' '}
-      (with more on the way) to see how JPO stacks up against the most popular and efficient ERC-721
-      implementations (e.g. ERC721A).
+      </Link>.
     </Typography>
     <Typography paragraph>
       Witness the future, today, by minting and/or trading Rumas via our NFT marketplace on June 16
