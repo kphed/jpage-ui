@@ -1,7 +1,6 @@
 import { memo } from 'react';
 import { alpha, styled } from '@mui/material/styles';
-import { Box, Card, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
-import Image from '../components/Image';
+import { Box, Container, Typography, Stack, Chip, Avatar } from '@mui/material';
 
 const StyledRoot = styled('div')(({ theme }) => ({
   padding: theme.spacing(10, 0),
@@ -40,37 +39,11 @@ const styles = {
   },
 };
 
-const StyledCard = memo(
-  styled(Card)(({ theme }) => ({
-    backgroundColor: theme.palette.background.default,
-    textAlign: 'center',
-    padding: theme.spacing(10, 5),
-    [theme.breakpoints.up('md')]: {
-      boxShadow: 'none',
-    },
-  }))
-);
-
 const TwitterStyledChip = memo(
   styled(Chip)(() => ({
     backgroundColor: '#28a8e7',
   }))
 );
-
-const HomeCard = memo(({ card, index }: any) => (
-  <StyledCard
-    key={card.title}
-    sx={{
-      ...(index === 1 && styles.boxShadow),
-    }}
-  >
-    <Image src={card.icon} alt={card.title} sx={styles.cardImage} />
-    <Typography variant="h5" sx={styles.cardTitle}>
-      {card.title}
-    </Typography>
-    <Typography sx={styles.cardDescription}>{card.description}</Typography>
-  </StyledCard>
-));
 
 const Home = () => (
   <StyledRoot>
@@ -93,16 +66,7 @@ const Home = () => (
             label="GitHub"
           />
           <Chip
-            onClick={() => window.open('/mint')}
-            color="primary"
-            avatar={
-              <Avatar srcSet="/assets/icons/components/ic_art.svg" style={styles.chipAvatar} />
-            }
-            style={styles.chipFontBold}
-            label="Mint"
-          />
-          <Chip
-            color="warning"
+            color="success"
             onClick={() => window.open('https://docs.j.page', '_blank')}
             avatar={<Avatar srcSet="/assets/icons/files/ic_file.svg" style={styles.chipAvatar} />}
             style={{ ...styles.chipFontBold, color: '#fff' }}
