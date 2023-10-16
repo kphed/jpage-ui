@@ -16,6 +16,7 @@ const { chains, publicClient, webSocketPublicClient } = configureChains(
   process.env.NODE_ENV !== 'production'
     ? [publicProvider()]
     : [
+        publicProvider(),
         alchemyProvider({
           apiKey: 'pr98FKjypoAURhIxrrRZwvKpBpJq2QDu',
         }),
