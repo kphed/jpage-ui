@@ -6,8 +6,8 @@ import LoadingScreen from 'src/components/loading-screen/LoadingScreen';
 import Label from '../../components/label';
 import Details from './Details';
 import Description from './Description';
+import Complete from './Complete';
 import Attributes from './Attributes';
-import MintButton from './MintButton';
 import QuantityIncrementer from './QuantityIncrementer';
 import {
   rumasFrontPage,
@@ -32,7 +32,7 @@ const styles = {
 };
 
 const MintDetails = () => {
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
   const { address } = useAccount();
   const {
     data: nextId,
@@ -91,13 +91,11 @@ const MintDetails = () => {
           <QuantityIncrementer quantity={quantity} setQuantity={setQuantity} nextId={nextId} />
         </Stack>
       </Stack>
-      {!address ? (
-        <Button fullWidth size="large" type="submit" variant="contained" disabled>
-          Mint
-        </Button>
-      ) : (
-        <MintButton address={address} quantity={quantity} />
-      )}
+      <Button fullWidth size="large" type="submit" variant="contained" disabled>
+        Mint Ended
+      </Button>
+      <Divider sx={styles.divider} />
+      <Complete />
       <Divider sx={styles.divider} />
       <Description />
       <Divider sx={styles.divider} />

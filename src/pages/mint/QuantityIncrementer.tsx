@@ -44,7 +44,7 @@ const QuantityIncrementer = ({ quantity, setQuantity, nextId }: Props) => {
         size="small"
         color="inherit"
         onClick={onDecrease}
-        disabled={decreaseDisabled}
+        disabled
         sx={decreaseDisabled ? styles.buttonDisabled : styles.buttonEnabled}
       >
         <Iconify icon="eva:minus-fill" width={16} />
@@ -56,7 +56,7 @@ const QuantityIncrementer = ({ quantity, setQuantity, nextId }: Props) => {
         size="small"
         color="inherit"
         onClick={onIncrease}
-        disabled={increaseDisabled}
+        disabled
         sx={increaseDisabled ? styles.buttonDisabled : styles.buttonEnabled}
       >
         <Iconify icon="eva:plus-fill" width={16} />
